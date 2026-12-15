@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 450" width="800" height="450">
+  <defs><rect id="c" width="19" height="19" rx="5"/></defs>
+  <rect width="800" height="450" fill="#eaf1fb"/>
+  <circle cx="130" cy="95" r="70" fill="#ffffff" opacity=".55"/>
+  <circle cx="690" cy="360" r="90" fill="#ffffff" opacity=".55"/>
+  <rect x="275" y="46" width="250" height="370" rx="28" fill="#000" opacity=".06"/>
+  <rect x="275" y="40" width="250" height="370" rx="28" fill="#ffffff"/>
+  <rect x="284" y="52" width="232" height="340" rx="14" fill="#f2f2f7"/>
+  <!-- ghost landing spot -->
+  <g fill="#5ac8fa" opacity=".22">
+    <use href="#c" xlink:href="#c" x="488" y="300"/><use href="#c" xlink:href="#c" x="488" y="322"/>
+    <use href="#c" xlink:href="#c" x="488" y="344"/><use href="#c" xlink:href="#c" x="488" y="366"/>
+  </g>
+  <!-- stacked rows -->
+  <g>
+    <use href="#c" xlink:href="#c" x="290" y="366" fill="#0a84ff"/><use href="#c" xlink:href="#c" x="312" y="366" fill="#0a84ff"/>
+    <use href="#c" xlink:href="#c" x="334" y="366" fill="#30d158"/><use href="#c" xlink:href="#c" x="356" y="366" fill="#30d158"/>
+    <use href="#c" xlink:href="#c" x="378" y="366" fill="#ffd60a"/><use href="#c" xlink:href="#c" x="400" y="366" fill="#ffd60a"/>
+    <use href="#c" xlink:href="#c" x="422" y="366" fill="#ff9f0a"/><use href="#c" xlink:href="#c" x="444" y="366" fill="#bf5af2"/>
+    <use href="#c" xlink:href="#c" x="466" y="366" fill="#bf5af2"/>
+    <use href="#c" xlink:href="#c" x="290" y="344" fill="#5ac8fa"/><use href="#c" xlink:href="#c" x="312" y="344" fill="#0a84ff"/>
+    <use href="#c" xlink:href="#c" x="334" y="344" fill="#30d158"/><use href="#c" xlink:href="#c" x="356" y="344" fill="#ff6b6b"/>
+    <use href="#c" xlink:href="#c" x="378" y="344" fill="#ffd60a"/><use href="#c" xlink:href="#c" x="400" y="344" fill="#ff9f0a"/>
+    <use href="#c" xlink:href="#c" x="422" y="344" fill="#ff9f0a"/><use href="#c" xlink:href="#c" x="444" y="344" fill="#bf5af2"/>
+    <use href="#c" xlink:href="#c" x="466" y="344" fill="#ff6b6b"/>
+    <use href="#c" xlink:href="#c" x="290" y="322" fill="#5ac8fa"/><use href="#c" xlink:href="#c" x="312" y="322" fill="#5ac8fa"/>
+    <use href="#c" xlink:href="#c" x="334" y="322" fill="#30d158"/>
+    <use href="#c" xlink:href="#c" x="422" y="322" fill="#ff6b6b"/><use href="#c" xlink:href="#c" x="444" y="322" fill="#ff6b6b"/>
+    <use href="#c" xlink:href="#c" x="466" y="322" fill="#bf5af2"/>
+    <use href="#c" xlink:href="#c" x="312" y="300" fill="#0a84ff"/><use href="#c" xlink:href="#c" x="444" y="300" fill="#ff9f0a"/>
+  </g>
+  <!-- falling I piece -->
+  <g fill="#5ac8fa">
+    <use href="#c" xlink:href="#c" x="488" y="190"/><use href="#c" xlink:href="#c" x="488" y="212"/>
+    <use href="#c" xlink:href="#c" x="488" y="234"/><use href="#c" xlink:href="#c" x="488" y="256"/>
+  </g>
+  <!-- falling T piece -->
+  <g fill="#bf5af2">
+    <use href="#c" xlink:href="#c" x="356" y="124"/><use href="#c" xlink:href="#c" x="378" y="124"/>
+    <use href="#c" xlink:href="#c" x="400" y="124"/><use href="#c" xlink:href="#c" x="378" y="146"/>
+  </g>
+  <!-- soft decorations -->
+  <g opacity=".5">
+    <use href="#c" xlink:href="#c" x="150" y="250" fill="#ffd60a"/><use href="#c" xlink:href="#c" x="172" y="250" fill="#ffd60a"/>
+    <use href="#c" xlink:href="#c" x="150" y="272" fill="#ffd60a"/><use href="#c" xlink:href="#c" x="172" y="272" fill="#ffd60a"/>
+    <use href="#c" xlink:href="#c" x="600" y="110" fill="#ff9f0a"/><use href="#c" xlink:href="#c" x="622" y="110" fill="#ff9f0a"/>
+    <use href="#c" xlink:href="#c" x="644" y="110" fill="#ff9f0a"/><use href="#c" xlink:href="#c" x="644" y="88" fill="#ff9f0a"/>
+  </g>
+</svg>

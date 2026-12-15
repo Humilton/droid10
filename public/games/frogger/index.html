@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Frogger 青蛙过河 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/frogger/"><meta property="og:type" content="website"><meta property="og:title" content="Frogger 青蛙过河 - Free Online Game | droid10"><meta property="og:description" content="Dodge the traffic, ride the logs across the river, and fill all five home pads. Three lives — cars and water both cost one."><meta property="og:url" content="https://droid10.com/games/frogger/"><meta property="og:image" content="https://droid10.com/images/frogger.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Frogger", "alternateName": "青蛙过河", "description": "Dodge the traffic, ride the logs across the river, and fill all five home pads. Three lives — cars and water both cost one.", "url": "https://droid10.com/games/frogger/", "image": "https://droid10.com/images/frogger.jpg", "genre": "Arcade", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Dodge the traffic, ride the logs across the river, and fill all five home pads. Three lives — cars and water both cost one.">
+<link rel="stylesheet" href="../../styles.css"><style>
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--gold:#ffd24a;--gold2:#ffc933;--gold-dark:#a86f0a;--brown:#5a3d0a;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--green-dark:#6f8a64;--soft:rgba(90,61,10,.8);--shadow:rgba(60,70,50,.16);--blue:#0071e3}
+html,body{overscroll-behavior-y:none;overflow-x:clip}
+html{background:var(--paper2)}
+html,body{margin:0;padding:0;color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue","PingFang SC",Roboto,Arial,sans-serif}
+body{display:block;background:transparent}
+[hidden]{display:none!important}
+.fr-bg{position:fixed;inset:0;z-index:-1;background:var(--paper2) url(images/bg-frogger.webp) center bottom/cover no-repeat}
+@media (prefers-color-scheme:dark){.fr-bg::after{content:"";position:absolute;inset:0;background:rgba(10,16,10,.45)}}
+/* shared styles.css traps */
+#status{flex:none}
+canvas{background:transparent}
+#score,#best{background:none;border:0;border-radius:0;padding:0}
+.fr-shell{display:block;max-width:480px;margin:0 auto;padding:8px 12px;box-sizing:border-box;min-height:100dvh}
+.fr-shell a{text-decoration:none}
+.fr-shell button{min-height:0;min-width:0;font-family:inherit;box-shadow:none}
+.fr-halo{text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+/* top bars (transparent) */
+.fr-top{position:relative;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;margin:0 0 8px;align-self:stretch;width:100%;max-width:none;height:44px;min-height:0;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.fr-top .back{position:relative;z-index:1;color:var(--brown);font-size:15px;font-weight:700;white-space:nowrap;text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+.fr-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800;color:var(--brown);pointer-events:none;text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+.fr-right{display:flex;align-items:center;gap:6px;position:relative;z-index:1}
+.fr-right .auth-area{display:flex;align-items:center;gap:6px;margin:0;padding:0}
+.fr-right .auth-area [data-auth-action="register"]{display:none}
+.fr-right .auth-area button,.fr-right .auth-area a{min-height:0;min-width:0;padding:6px 12px;font-size:14px;border-radius:999px;line-height:1.2}
+.fr-coin{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 6px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid #8a5a12;color:var(--brown);font-weight:800;font-size:14px;box-sizing:border-box;white-space:nowrap}
+.fr-coin img{width:20px;height:20px;display:block}
+.fr-ib{width:36px;height:36px;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(255,255,255,.5);color:var(--brown);font-size:16px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;font-family:inherit}
+.fr-ib img{width:100%;height:100%;display:block}
+.fr-ib:active{opacity:.6}
+/* mode screen */
+.fr-modes{padding-bottom:24px}
+.fr-banner{text-align:center;margin:4px 0 14px}
+.fr-name{margin:0;padding:0;font-size:44px;line-height:1.1;font-weight:900;letter-spacing:-1px;color:var(--brown);text-shadow:0 2px 0 rgba(255,255,255,.85),0 0 14px rgba(255,255,255,.95)}
+.fr-name span{color:var(--gold-dark)}
+.fr-tag{margin:8px auto 0;max-width:420px;font-size:14px;line-height:1.45;color:var(--brown);background:rgba(255,253,245,.82);border-radius:16px;padding:8px 12px}
+.fr-modelist{display:flex;flex-direction:column;gap:12px;margin:0 0 12px}
+.fr-mode{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;border-radius:20px;background:#fff;padding:14px 16px;border:2px solid transparent;box-shadow:0 2px 8px var(--shadow)!important;cursor:pointer;color:var(--brown);font-family:inherit}
+.fr-mode:active{transform:translateY(1px)}
+.fr-mode.easy{border-color:var(--green)}.fr-mode.normal{border-color:var(--gold2)}.fr-mode.hard{border-color:var(--orange)}
+.fr-mode-main{flex:1;min-width:0}
+.fr-mode-name{display:block;font-size:22px;font-weight:900;color:var(--brown)}
+.fr-mode.easy .fr-mode-name{color:var(--green-dark)}.fr-mode.normal .fr-mode-name{color:var(--gold-dark)}.fr-mode.hard .fr-mode-name{color:var(--red)}
+.fr-mode-desc{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:2px}
+.fr-mode-side{flex:none;text-align:right}
+.fr-stars{display:flex;gap:2px;justify-content:flex-end}
+.fr-star{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:22px;line-height:1;color:var(--gold2)}
+.fr-star img{width:100%;height:100%;display:block}
+.fr-star.off{filter:grayscale(1);opacity:.35}
+.fr-mode-best{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:var(--soft)}
+.fr-mode-best img{width:16px;height:16px;display:block}
+.fr-totals{text-align:center;margin:6px 0 0}
+.fr-totals span{display:inline-block;font-size:13px;font-weight:800;background:rgba(255,253,245,.85);border-radius:999px;padding:6px 14px;color:var(--brown)}
+/* game screen */
+.fr-hud{display:flex;align-items:center;gap:10px;min-height:44px}
+.fr-stat{display:flex;flex-direction:column;min-width:0}
+#score{font-size:32px;line-height:34px;font-weight:900;color:#fff;text-shadow:-2px 0 var(--brown),2px 0 var(--brown),0 -2px var(--brown),0 2px var(--brown),-1.5px -1.5px 0 var(--brown),1.5px -1.5px 0 var(--brown),-1.5px 1.5px 0 var(--brown),1.5px 1.5px 0 var(--brown)}
+.fr-bestline{font-size:12px;line-height:14px;font-weight:700;color:var(--brown);text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+.fr-timepill{margin-left:auto;display:inline-flex;align-items:baseline;gap:2px;height:30px;line-height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.7);border:2px solid rgba(90,61,10,.5);font-weight:900;font-size:15px;color:var(--brown);box-sizing:border-box}
+.fr-timepill.low{background:#ffe3e0;border-color:var(--red);color:#b3261e;animation:frPulse .7s ease-in-out infinite}
+@keyframes frPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.fr-hudbtns{display:flex;gap:8px}
+.fr-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px;font-size:13px;line-height:18px;font-weight:800;color:var(--brown);white-space:nowrap;text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+.fr-hearts{display:inline-flex;gap:3px}
+.fr-hearts i{font-style:normal;color:var(--red);opacity:.25;font-size:16px;filter:grayscale(.8)}
+.fr-hearts i.on{opacity:1;filter:none}
+.fr-stage{position:relative;margin:0 auto;width:min(100%,max(200px,calc((100vh - 380px) * 0.8462)));width:min(100%,max(200px,calc((100dvh - 380px) * 0.8462)))}
+#froggerCanvas{display:block;width:100%;height:auto;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:none;cursor:pointer}
+.fr-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:60px;min-height:0;min-width:0;padding:0;border:0;border-radius:20px;background:var(--blue);color:#fff;font-size:21px;font-weight:700;box-shadow:0 8px 20px rgba(0,113,227,.4)!important;cursor:pointer;z-index:2}
+.fr-start:active{transform:translate(-50%,-50%) scale(.97)}
+.fr-dpad{display:flex;justify-content:center;gap:10px;margin:8px 0 0}
+.fr-dp{width:48px;height:48px;min-height:0;min-width:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.fr-dp:active{background:rgba(255,255,255,.85)}
+#status{display:block;min-height:34px;margin:6px 0 0;padding:0;background:none;border:0;font-size:13px;line-height:17px;font-weight:700;color:var(--brown);text-align:center;text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9)}
+/* panels */
+.fr-overlay{position:fixed;inset:0;z-index:50;background:rgba(60,45,10,.45);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.fr-card{background:#fff;color:var(--brown);border-radius:24px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);box-sizing:border-box}
+.fr-menu{width:100%;max-width:340px}
+.fr-card h2{margin:0 0 10px;padding:0;font-size:22px;font-weight:900;color:var(--brown);text-align:center}
+.fr-btn{display:block;width:100%;height:48px;min-height:0;min-width:0;padding:0 12px;border-radius:999px;border:2px solid var(--gold2);background:#fff;color:var(--brown);font-size:16px;font-weight:800;cursor:pointer;margin:8px 0;font-family:inherit;box-shadow:0 2px 8px var(--shadow)}
+.fr-btn.fr-pri{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gold-dark);color:var(--brown)}
+.fr-btn:active{transform:translateY(2px)}
+.fr-row{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;font-weight:800;font-size:15px}
+.fr-sw{position:relative;width:56px;height:30px;min-height:0;min-width:0;padding:0;border:0;border-radius:999px;background:rgba(90,61,10,.22);cursor:pointer}
+.fr-sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.fr-sw[aria-checked="true"]{background:var(--gold2)}
+.fr-sw[aria-checked="true"]::after{left:29px}
+.fr-helpcard{width:100%;max-width:400px;max-height:88dvh;overflow:auto;font-size:13.5px;line-height:1.4}
+.fr-helpcard ul{margin:0 0 8px;padding-left:18px}
+.fr-helpcard li{margin:0 0 5px}
+.fr-over{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:90%;max-height:94%;overflow:auto;padding:12px 14px;border-radius:20px;z-index:3;text-align:center}
+.fr-over h2{font-size:18px;margin:0 0 4px}
+.fr-rec{font-size:15px;font-weight:900;color:var(--orange);margin:0 0 2px}
+.fr-orow{display:flex;align-items:center;justify-content:center;gap:12px}
+.fr-oscore{font-size:34px;line-height:38px;font-weight:900;color:var(--brown)}
+.fr-ostars{display:flex;gap:2px}
+.fr-ostar{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:26px;line-height:1;color:var(--gold2);filter:grayscale(1);opacity:.3;transform:scale(.85);transition:all .25s}
+.fr-ostar img{width:100%;height:100%;display:block}
+.fr-ostar.on{filter:none;opacity:1;transform:scale(1.1)}
+.fr-ocoins{margin:6px 0 2px;font-size:12.5px;line-height:1.5;font-weight:700;color:var(--brown)}
+.fr-ocoins div{display:flex;align-items:center;justify-content:center;gap:4px}
+.fr-ocoins img,.fr-obest img{width:16px;height:16px;display:inline-block;vertical-align:middle}
+.fr-obest{font-size:12.5px;font-weight:800;color:var(--soft);margin-top:2px}
+.fr-over-btns{display:flex;gap:8px;margin-top:6px}
+.fr-over-btns .fr-btn{flex:1;margin:0;height:42px;font-size:14px;padding:0 6px}
+@media (max-width:480px){
+.fr-top{margin-bottom:38px}
+.fr-title{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fr-top .fr-ib{min-width:36px;min-height:36px}
+.fr-name{font-size:38px}
+}
+@media (min-width:481px){.fr-title{max-width:calc(100% - 300px)}}
+@media (min-width:600px){
+.fr-shell{padding:16px}
+.fr-stage{width:min(100%,max(200px,calc((100vh - 410px) * 0.8462)));width:min(100%,max(200px,calc((100dvh - 410px) * 0.8462)))}
+}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script></head><body>
+<div class="fr-bg" aria-hidden="true"></div>
+<div class="fr-shell">
+
+<!-- ===== Mode select ===== -->
+<section id="modeScreen" class="fr-modes">
+<header class="fr-top"><a class="back" href="/games/" data-i18n="back">‹ All games</a><span class="fr-title" data-i18n="title">Frogger</span>
+<div class="fr-right"><div class="auth-area"></div><span class="fr-coin"><img src="images/ui/coin.webp" alt="" onerror="this.style.display='none'"><b class="fr-coinnum" id="modeCoinVal">0</b></span></div></header>
+<div class="fr-banner"><h1 class="fr-name" data-i18n="title">Frogger</h1><p class="fr-tag" data-i18n="tagline">Dodge the traffic, ride the logs across the river, and fill all five home pads. Three lives — cars, water, and the clock all cost one.</p></div>
+<div id="modeList" class="fr-modelist"></div>
+<div class="fr-totals"><span id="totalsTxt"></span></div>
+</section>
+
+<!-- ===== Gameplay ===== -->
+<section id="gameScreen" hidden>
+<header class="fr-top"><div class="fr-right" style="left:0"><button id="pauseBtn" class="fr-ib" type="button" aria-label="Pause" data-i18n-aria="pauseAria"><img src="images/ui/pause.webp" alt="" onerror="this.parentNode.textContent='II'"></button></div>
+<span class="fr-title" id="frTitle">Normal · 0</span>
+<div class="fr-right"><span class="fr-coin"><img src="images/ui/coin.webp" alt="" onerror="this.style.display='none'"><b class="fr-coinnum" id="coinVal">0</b></span><button id="muteBtn" class="fr-ib" type="button" aria-label="Sound" data-i18n-aria="muteAria"><img src="images/ui/sound-on.webp" alt="" onerror="this.parentNode.textContent='♪'"></button></div></header>
+<div class="fr-hud"><div class="fr-stat"><span id="score">0</span><span class="fr-bestline"><span data-i18n="best">Best</span> <span id="best">0</span></span></div>
+<div class="fr-timepill" id="timePill"><span id="timeVal">45</span><span data-i18n="sec">s</span></div>
+<div class="fr-hudbtns"><button id="restartBtn" class="fr-ib" type="button" aria-label="Restart" data-i18n-aria="restartAria">↻</button><button id="helpBtn" class="fr-ib" type="button" aria-label="Help" data-i18n-aria="helpAria" aria-expanded="false">?</button></div></div>
+<div class="fr-info"><span class="fr-hearts" id="hearts" role="img" aria-label="Lives"></span><span id="levelTxt">Round 1</span><span id="homesTxt">Homes 0/5</span></div>
+<div class="fr-stage" id="stage"><canvas id="froggerCanvas" width="440" height="520" aria-label="Frogger game canvas" data-i18n-aria="canvasAria"></canvas>
+<button id="startBtn" class="fr-start" type="button" data-i18n="start">Start</button>
+<div id="overPanel" class="fr-card fr-over" role="dialog" hidden><h2 data-i18n="overTitle">Game over</h2><div id="overText"></div><div class="fr-over-btns"><button id="againBtn" class="fr-btn fr-pri" type="button" data-i18n="playAgain">Play again</button><button id="modesBtn" class="fr-btn" type="button" data-i18n="backModes">Back to Modes</button></div></div>
+</div>
+<div class="fr-dpad">
+<button id="dpadLeft" class="fr-dp" type="button" aria-label="Left" data-i18n-aria="aLeft"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#5a3d0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="dpadUp" class="fr-dp" type="button" aria-label="Up" data-i18n-aria="aUp"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="#5a3d0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="dpadDown" class="fr-dp" type="button" aria-label="Down" data-i18n-aria="aDown"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#5a3d0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="dpadRight" class="fr-dp" type="button" aria-label="Right" data-i18n-aria="aRight"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#5a3d0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<p id="status">Press Start</p>
+</section>
+
+<!-- ===== Pause menu ===== -->
+<div id="pauseMenu" class="fr-overlay" role="dialog" aria-modal="true" hidden><div class="fr-card fr-menu">
+<h2 data-i18n="paused">Paused</h2>
+<button id="resumeBtn" class="fr-btn fr-pri" type="button" data-i18n="resume">Resume</button>
+<button id="pauseRestartBtn" class="fr-btn" type="button" data-i18n="restart">Restart</button>
+<button id="pauseModesBtn" class="fr-btn" type="button" data-i18n="backModes">Back to Modes</button>
+<div class="fr-row"><span data-i18n="music">Music</span><button id="musicSw" class="fr-sw" type="button" role="switch" aria-checked="true" aria-label="Music" data-i18n-aria="music"></button></div>
+<div class="fr-row"><span data-i18n="sound">Sound</span><button id="soundSw" class="fr-sw" type="button" role="switch" aria-checked="true" aria-label="Sound" data-i18n-aria="sound"></button></div>
+</div></div>
+
+<!-- ===== How to play ===== -->
+<div id="helpPanel" class="fr-overlay" role="dialog" aria-modal="true" hidden><div class="fr-card fr-helpcard">
+<h2 data-i18n="helpTitle">How to play</h2>
+<ul><li data-i18n="h1"></li><li data-i18n="h2"></li><li data-i18n="h3"></li><li data-i18n="h4"></li><li data-i18n="h5"></li><li data-i18n="h6"></li><li data-i18n="h7"></li><li data-i18n="h8"></li></ul>
+<button id="helpClose" class="fr-btn fr-pri" type="button" data-i18n="gotIt">Got it</button>
+</div></div>
+
+</div>
+<script src="../../auth.js?v=10"></script>
+<script src="game.js?v=3"></script></body></html>

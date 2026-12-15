@@ -1,0 +1,3 @@
+# dev.droid10.com is a staging site: do not index.
+User-agent: *
+Disallow: /

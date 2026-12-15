@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3g91j1srhm7wa.js"
+3:I[33499,["$2"],"LangProvider"]
+4:I[4121,["$2"],"default"]
+5:I[13642,["$2"],"default"]
+6:I[39756,["$2"],"default"]
+7:I[37457,["$2"],"default"]
+8:"/_next/static/chunks/379joz852d_72.js"
+9:I[29306,["$2","$8"],"default"]
+12:"/_next/static/chunks/0ckxx306-gy49.js"
+13:I[67110,["$2","$12"],"default"]
+14:I[97367,["$2"],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+1c:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/2ehe2pk_vm_er.css","style"]
+b:X
+e:X
+e:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Product\",\"name\":\"Pixel 9 Pro\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Google\"},\"description\":\"Pixel 9 Pro display: 1280×2856, 6.3 inches, 497 ppi, 480 dpi.\",\"additionalProperty\":[{\"@type\":\"PropertyValue\",\"name\":\"widthPx\",\"value\":1280},{\"@type\":\"PropertyValue\",\"name\":\"heightPx\",\"value\":2856},{\"@type\":\"PropertyValue\",\"name\":\"ppi\",\"value\":497},{\"@type\":\"PropertyValue\",\"name\":\"densityDpi\",\"value\":480}],\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://tool.droid10.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Devices\",\"item\":\"https://tool.droid10.com/devices/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Pixel 9 Pro\",\"item\":\"https://tool.droid10.com/devices/pixel-9-pro/\"}]}]}"}}],["$","$L13",null,{"d":{"slug":"pixel-9-pro","name":"Pixel 9 Pro","brand":"Google","widthPx":1280,"heightPx":2856,"diagonalIn":6.3,"densityDpi":480,"released":"2024","notes":"LTPO OLED, 1–120 Hz. Uses the same density bucket as the Pixel 9 Pro XL."},"ppi":496.7806663772943,"dp":{"widthDp":427,"heightDp":952,"dpi":480,"shipped":true},"bucket":"xxhdpi","ratio":"160:357","siblings":[{"slug":"pixel-9","name":"Pixel 9","brand":"Google","widthPx":1080,"heightPx":2424,"diagonalIn":6.3,"densityDpi":480,"released":"2024"},{"slug":"pixel-9-pro-xl","name":"Pixel 9 Pro XL","brand":"Google","widthPx":1344,"heightPx":2992,"diagonalIn":6.8,"densityDpi":480,"released":"2024"},{"slug":"pixel-9-pro-fold","name":"Pixel 9 Pro Fold","brand":"Google","widthPx":2076,"heightPx":2152,"diagonalIn":8,"densityDpi":480,"released":"2024","notes":"Inner folding display; the outer screen is 1080×2424."},{"slug":"pixel-8-pro","name":"Pixel 8 Pro","brand":"Google","widthPx":1344,"heightPx":2992,"diagonalIn":6.7,"densityDpi":480,"released":"2023"}]}]],[["$","script","script-0",{"src":"/_next/static/chunks/0ckxx306-gy49.js","async":true}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$b"}}]]
+f:[["children",{"s":{"n":"slug","t":"d","k":"pixel-9-pro","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@10","v":"$e","s":"$b"},"c":"$Q11"}]]
+c:[["children",{"s":"devices","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ehe2pk_vm_er.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3g91j1srhm7wa.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","script",null,{"async":true,"src":"https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');"}}]]}],["$","body",null,{"children":["$","$L3",null,{"children":["$","$L4",null,{"name":"Droid10","footer":["$","$L5",null,{}],"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L9",null,{}],[]]}]}]}]}],null]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pixel 9 Pro DPI and screen resolution (1280×2856, 497 ppi) | Droid10"}],["$","meta","1",{"name":"description","content":"Pixel 9 Pro screen details: 1280×2856 pixels, 6.3-inch panel, 497 ppi, 480 dpi (xxhdpi) and a 427×952 dp viewport."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://tool.droid10.com/devices/pixel-9-pro/"}],["$","meta","4",{"property":"og:title","content":"Droid10 — Android Screen Density, DPI & Resolution Tools"}],["$","meta","5",{"property":"og:description","content":"Free Android screen tools: DPI and resolution lookup for a curated set of phones, a density bucket calculator, dp/px converter and aspect-ratio helper. Nothing is uploaded — every calculation runs in your browser."}],["$","meta","6",{"property":"og:url","content":"https://tool.droid10.com/"}],["$","meta","7",{"property":"og:site_name","content":"Droid10"}],["$","meta","8",{"property":"og:image","content":"https://tool.droid10.com/assets/droidtools-hero.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Droid10 — Android Screen Density, DPI & Resolution Tools"}],["$","meta","14",{"name":"twitter:description","content":"Free Android screen tools: DPI and resolution lookup for a curated set of phones, a density bucket calculator, dp/px converter and aspect-ratio helper. Nothing is uploaded — every calculation runs in your browser."}],["$","meta","15",{"name":"twitter:image","content":"https://tool.droid10.com/assets/droidtools-hero.jpg"}],["$","link","16",{"rel":"icon","href":"/assets/droidtools-logo.png"}],["$","link","17",{"rel":"apple-touch-icon","href":"/assets/droidtools-logo.png"}],["$","$L1c","18",{}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$b"}},"a":"$@1e","u":"$@1f","b":"GsUiP-MWrUUQHoeBkv_CD"}
+16:null
+b:300
+1f:true
+b:C
+1e:0
+10:"$undefined"
+d:"$undefined"
+a:"$undefined"
+1d:"$undefined"
+17:"$undefined"

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rope Cut Farm 割绳子农场 - Free Online Game | droid10</title>
+<meta name="description" content="Swipe to cut the ropes and drop the apple into the piglet&#x27;s mouth across 50 farm levels plus endless mode. Collect 3 stars per level, float apples on bubbles, dodge thorn spikes and wooden planks."><link rel="canonical" href="https://droid10.com/games/rope-cut/"><meta property="og:type" content="website"><meta property="og:title" content="Rope Cut Farm 割绳子农场 - Free Online Game | droid10"><meta property="og:description" content="Swipe to cut the ropes and drop the apple into the piglet&#x27;s mouth across 50 farm levels plus endless mode. Collect 3 stars per level, float apples on bubbles, dodge thorn spikes and wooden planks."><meta property="og:url" content="https://droid10.com/games/rope-cut/"><meta property="og:image" content="https://droid10.com/images/rope-cut.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Rope Cut Farm", "alternateName": "割绳子农场", "description": "Swipe to cut the ropes and drop the apple into the piglet's mouth across 50 farm levels plus endless mode. Collect 3 stars per level, float apples on bubbles, dodge thorn spikes and wooden planks.", "url": "https://droid10.com/games/rope-cut/", "image": "https://droid10.com/images/rope-cut.jpg", "genre": "Puzzle", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<style>
+html, body { overscroll-behavior-y: none; }
+/* shared-stylesheet trap overrides */
+#status{flex:none;font-size:38px;color:var(--brown)}
+canvas{background:transparent}
+#score{background:none;border:0;border-radius:0;padding:0;color:var(--brown)}
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--gold:#ffd24a;--gold2:#ffc933;--gold-dark:#c98a12;--brown:#5a3d0a;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--green-dark:#6f8a64;--ink-soft:rgba(90,61,10,.65);--shadow:rgba(60,70,50,.13)}
+html,body{margin:0;height:100%;background:#f6f1d6;color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:block;overflow:hidden}
+#rc-app{position:relative;height:100vh;height:100dvh;width:100vw;max-width:56.25vh;max-width:56.25dvh;margin:0 auto;overflow:hidden;box-sizing:border-box}
+.rc-screen{position:absolute;inset:0;box-sizing:border-box}
+.rc-screen[hidden],#rc-pop[hidden],#rc-missing[hidden]{display:none}
+#rc-map{overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;-webkit-overflow-scrolling:touch;background:linear-gradient(rgba(255,253,245,.88),rgba(246,241,214,.92)),url(images/bg.webp?v=1) center/cover}
+.rc-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 8px;background:linear-gradient(rgba(255,253,245,.97),rgba(255,253,245,.82))}
+.rc-grow{flex:1}
+.rc-backbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:2px solid var(--gold2);color:var(--brown);font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 2px 8px var(--shadow)}
+.rc-coin{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 6px;border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--gold2));border:2px solid var(--brown);font-weight:900;font-size:15px;color:var(--brown)}
+.rc-coin img{width:22px;height:22px}
+.rc-gname{font-size:38px;font-weight:900;letter-spacing:-1px;text-align:center;margin:10px 0 14px;color:var(--brown)}
+.rc-gname span{color:var(--gold-dark)}
+.rc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:18px;font-weight:800;color:var(--brown);margin:10px 0;padding:0 18px;box-sizing:border-box}
+.rc-btn small{font-size:13px;font-weight:700;opacity:.75}
+.rc-btn img{width:22px;height:22px}
+.rc-primary{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gold-dark);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.rc-primary:active{transform:translateY(2px);border-bottom-width:2px}
+.rc-secondary{background:#fff;border:2px solid var(--gold2);box-shadow:0 2px 8px var(--shadow)}
+.rc-ghost{background:transparent;color:var(--ink-soft);font-size:15px;min-height:44px;width:auto;margin:4px auto}
+.rc-sec{font-size:20px;font-weight:800;margin:24px 0 10px}
+.rc-sec small{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.rc-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rc-level{border-radius:20px;background:#fff;padding:10px 4px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px var(--shadow);border:2px solid transparent;min-width:0}
+.rc-level b{display:block;font-size:22px;line-height:26px;height:26px}
+.rc-level em{display:block;font-style:normal;font-size:11px;font-weight:700;line-height:13px;height:26px;overflow:hidden;color:var(--ink-soft);padding:0 2px}
+.rc-level span{font-size:11px;font-weight:800}
+.rc-sr{display:flex;justify-content:center;gap:2px;margin:3px 0}
+.rc-sm{width:18px;height:18px}
+.rc-lockic{width:22px;height:22px;opacity:.55;vertical-align:middle}
+.rc-locked{background:rgba(90,61,10,.07);color:rgba(90,61,10,.35);box-shadow:none}
+.rc-locked em,.rc-locked span,.rc-locked .rc-sr{opacity:.4}
+.rc-foot{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+/* game screen */
+#rc-game{touch-action:none;background:#cfe8b8 url(images/bg.webp?v=1) center/cover;user-select:none;-webkit-user-select:none}
+#rc-cv{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;border-radius:0;box-shadow:none;background:transparent}
+#rc-hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 0;pointer-events:none;color:var(--brown);font-weight:800;text-shadow:0 0 3px #fffbe8,0 0 7px #fffbe8,0 1px 2px #fffbe8;background:none;box-shadow:none;border:0}
+#rc-hud>div{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#rc-hud button{pointer-events:auto;font:inherit;color:inherit;text-shadow:inherit}
+.rc-round{width:44px;height:44px;border-radius:50%;border:2px solid rgba(90,61,10,.28);background:rgba(255,253,245,.38);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rc-round img{width:24px;height:24px}
+#rc-lname{flex:1;text-align:center;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rc-hearts{display:flex;gap:2px}
+#rc-hearts img,#rc-hstars img{width:22px;height:22px}
+.rc-dim{opacity:.28}
+#rc-hstars{display:flex;gap:2px}
+#score{flex:1;font-size:16px;text-align:center}
+.rc-hintbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:64px;height:46px;border-radius:23px;border:2px solid rgba(201,138,18,.55);background:rgba(255,229,138,.42);font-size:12px;line-height:15px;padding:0 10px;cursor:pointer}
+.rc-price{display:inline-flex;align-items:center;gap:2px;font-size:13px}
+.rc-price img{width:14px;height:14px}
+.rc-off{filter:grayscale(1);opacity:.6}
+.rc-red{color:#d12f20}
+#rc-coinpill{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 5px;border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--gold2));border:2px solid var(--brown);text-shadow:none;font-size:14px}
+#rc-coinpill img{width:20px;height:20px}
+/* popups */
+#rc-pop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(90,61,10,.35);z-index:20;padding:20px;box-sizing:border-box}
+.rc-card{width:100%;max-width:320px;background:#fff;border-radius:28px;padding:22px 20px 14px;text-align:center;box-shadow:0 10px 30px rgba(60,70,50,.3);box-sizing:border-box}
+.rc-card h2{margin:0 0 10px;font-size:24px;font-weight:900}
+.rc-card p{margin:6px 0;font-size:16px;font-weight:700}
+.rc-bigstars{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.rc-big{width:54px;height:54px}
+.rc-coinline{display:flex;align-items:center;justify-content:center;gap:6px}
+.rc-coinline img{width:24px;height:24px}
+.rc-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin:6px 0;padding:0 18px;border-radius:16px;border:2px solid rgba(90,61,10,.12);background:var(--paper);font:inherit;font-size:16px;font-weight:800;color:var(--brown);cursor:pointer;box-sizing:border-box}
+.rc-row img{width:20px;height:20px;vertical-align:middle}
+.rc-row b{color:var(--gold-dark)}
+#rc-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 36px);transform:translateX(-50%);max-width:86vw;padding:10px 18px;border-radius:999px;background:var(--brown);color:#fff8e0;font-size:14px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#rc-toast.rc-show{opacity:1}
+#rc-missing{position:fixed;left:8px;right:8px;top:8px;z-index:50;background:#e0594b;color:#fff;padding:8px 12px;border-radius:12px;font-size:12px}
+</style></head>
+<body>
+<main id="rc-app">
+  <section id="rc-map" class="rc-screen"></section>
+  <section id="rc-game" class="rc-screen" hidden>
+    <canvas id="rc-cv"></canvas>
+    <div id="rc-hud">
+      <div><button id="rc-pausebtn" class="rc-round" type="button"></button><span id="rc-lname"></span><span id="rc-coinpill"></span></div>
+      <div><span id="rc-hstars"></span><span id="score"></span><button id="rc-hint" type="button"></button></div>
+      <div><span id="rc-hearts"></span></div>
+    </div>
+    <div id="rc-pop" hidden></div>
+  </section>
+</main>
+<div id="rc-toast"></div>
+<div id="rc-missing" hidden></div>
+<script src="/auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=2"></script>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Farm Rhythm 节奏农场 - Free Online Game | droid10</title>
+<meta name="description" content="Tap the animal notes on the beat — a farm-concert rhythm game with 50 levels across 5 concert worlds and an endless mode."><link rel="canonical" href="https://droid10.com/games/farm-rhythm/"><meta property="og:type" content="website"><meta property="og:title" content="Farm Rhythm 节奏农场 - Free Online Game | droid10"><meta property="og:description" content="Tap the animal notes on the beat — a farm-concert rhythm game with 50 levels across 5 concert worlds and an endless mode."><meta property="og:url" content="https://droid10.com/games/farm-rhythm/"><meta property="og:image" content="https://droid10.com/images/farm-rhythm.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Farm Rhythm", "alternateName": "节奏农场", "description": "Tap the animal notes on the beat — a farm-concert rhythm game with 50 levels across 5 concert worlds and an endless mode.", "url": "https://droid10.com/games/farm-rhythm/", "image": "https://droid10.com/images/farm-rhythm.jpg", "genre": "Music", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<link rel="stylesheet" href="/styles.css">
+<style>
+html, body { overscroll-behavior-y: none; }
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--gold:#ffd24a;--gold2:#ffc933;--gd:#c98a12;--brown:#5a3d0a;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--gg:#6f8a64;--soft:rgba(90,61,10,.65);--sh:rgba(60,70,50,.13)}
+#status{flex:none;font-size:38px;color:var(--brown)}
+canvas{background:transparent}
+#score{background:none;border:0;border-radius:0;padding:0;color:var(--brown)}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--brown);background:linear-gradient(180deg,#fffdf5 0%,#f6f1d6 78%,#e9e2c0 100%);min-height:100vh;overflow-x:hidden}
+body.fr-in{background:#2a1d12;overflow:hidden}
+.fr-top{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;padding:10px 16px}
+.fr-back{color:var(--brown);font-weight:800;text-decoration:none;background:#fff;border:2px solid var(--gold2);border-radius:999px;padding:8px 14px;font-size:15px}
+.auth-area [data-auth-action="register"]{display:none}
+.fr-wrap{max-width:520px;margin:0 auto;padding:4px 16px 70px}
+.fr-banner{width:100%;aspect-ratio:16/9;border-radius:22px;object-fit:cover;display:block;box-shadow:0 4px 14px var(--sh)}
+.fr-name{font-size:40px;font-weight:900;letter-spacing:-1px;text-align:center;margin:14px 0 2px}.fr-name span{color:var(--gd)}
+.fr-sub{text-align:center;color:var(--soft);font-size:15px;margin:0 0 14px}
+.fr-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0 4px}
+.fr-coin{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid var(--brown);border-radius:999px;padding:3px 12px 3px 5px;font-weight:900;font-size:16px;color:var(--brown);text-shadow:none}
+.fr-coin img{width:24px;height:24px}
+.fr-b{display:block;width:100%;min-height:52px;border:0;border-radius:999px;cursor:pointer;font-size:18px;font-weight:800;color:var(--brown);margin:8px 0;font-family:inherit}
+.fr-b.p{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gd);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.fr-b.p:active{transform:translateY(2px);border-bottom-width:2px}
+.fr-b.s{background:#fff;border:2px solid var(--gold2);box-shadow:0 2px 8px var(--sh)}
+.fr-b.g{background:transparent;color:var(--soft);font-size:15px;min-height:44px}
+#frEnd{width:auto;margin:0;padding:0 22px;min-height:44px;font-size:16px}
+#frEnd.lock{opacity:.5}
+.fr-sec{font-size:19px;font-weight:800;margin:24px 0 10px}
+.fr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fr-lv{border-radius:20px;background:#fff;padding:10px 4px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px var(--sh);border:2px solid transparent;color:var(--brown);font-family:inherit;display:flex;flex-direction:column;align-items:center;min-width:0}
+.fr-lv b{font-size:22px;line-height:26px;height:26px}.fr-lv em{font-style:normal;font-size:11px;font-weight:700;min-height:28px;line-height:14px;overflow:hidden;padding:0 2px}
+.fr-lv span img{width:15px;height:15px;margin:0 1px}.fr-lv span img.dim{filter:grayscale(1);opacity:.25}
+.fr-lv small{font-size:11px;font-weight:800}
+.fr-lv.easy{border-color:var(--green)}.fr-lv.easy small{color:var(--gg)}
+.fr-lv.mid{border-color:var(--gold2)}.fr-lv.mid small{color:var(--gd)}
+.fr-lv.hard{border-color:var(--orange)}.fr-lv.hard small{color:var(--red)}
+.fr-lv.lock{background:rgba(90,61,10,.07);color:rgba(90,61,10,.4);box-shadow:none}
+#frGame{position:fixed;top:0;bottom:0;left:50%;width:min(100%,560px);transform:translateX(-50%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#2a1d12}
+#frGame[hidden]{display:none}
+#frCv{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;border-radius:0;box-shadow:none}
+.fr-hud{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 0;pointer-events:none;font-weight:800;text-shadow:0 0 3px #fff8e0,0 0 7px #fff8e0,0 0 12px rgba(255,248,224,.8)}
+.fr-hr,.fr-hr2{display:flex;align-items:center;gap:10px}.fr-hr2{margin-top:6px;font-size:15px;justify-content:space-between;padding:0 4px}
+.fr-hr>span:nth-child(2){flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-hud .fr-coin{text-shadow:none}
+.fr-ib{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:2px solid rgba(201,138,18,.7);background:rgba(255,253,245,.4);color:var(--brown);font-size:14px;font-weight:900;cursor:pointer;padding:0}
+#score{font-size:20px;font-weight:900}
+#status{position:absolute;left:0;right:0;top:36%;text-align:center;font-weight:900;text-shadow:0 0 6px #fff8e0,0 0 14px #fff8e0;pointer-events:none}
+.fr-keys{position:absolute;left:0;right:0;bottom:calc(82px + env(safe-area-inset-bottom,0px));text-align:center;font-size:10px;font-weight:700;color:var(--brown);text-shadow:0 0 4px #fff8e0,0 0 8px #fff8e0;pointer-events:none}
+.fr-cards{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+.fr-card{flex:1;height:62px;border-radius:16px;background:rgba(255,253,245,.94);border:2px solid var(--gold2);display:flex;align-items:center;gap:6px;padding:4px 7px;cursor:pointer;min-width:0;color:var(--brown)}
+.fr-card>img{width:34px;height:34px;flex:none}.fr-card div{display:flex;flex-direction:column;min-width:0;font-size:12px;font-weight:800;line-height:16px}
+.fr-card .pr{display:flex;align-items:center;gap:3px;font-size:13px}.fr-card .pr img{width:15px;height:15px}
+.fr-card.off{filter:grayscale(1);opacity:.55;cursor:default}.fr-card.poor .pr{color:#d33}
+.fr-card.on{border-color:var(--gd);box-shadow:0 0 0 3px rgba(255,210,74,.7)}
+.fr-panel{position:absolute;inset:0;background:rgba(40,25,10,.55);display:flex;align-items:center;justify-content:center;z-index:5}
+.fr-panel[hidden]{display:none}
+.fr-pc{background:var(--paper);border-radius:26px;padding:20px 20px 12px;width:min(88%,350px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);max-height:94%;overflow:auto}
+.fr-pc h2{margin:0 0 8px;font-size:26px}.fr-pc p{margin:4px 0;font-size:13px;color:var(--soft)}
+.fr-stars{display:flex;justify-content:center;gap:6px;margin:6px 0}.fr-stars img{width:56px;height:56px;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.fr-stars img.dim{filter:grayscale(1);opacity:.25}.fr-stars img.pre{opacity:0;transform:scale(.2)}
+.fr-st{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px;font-weight:700;margin:8px 0;text-align:left}.fr-st span{display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:5px 9px}
+.fr-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;max-width:90%}
+@media (prefers-reduced-motion:reduce){.fr-stars img{transition:none}}
+</style></head><body>
+<div id="frLevels">
+ <header class="fr-top"><a class="fr-back" id="frBack" href="/games/">‹ All games</a><div class="auth-area"></div></header>
+ <div class="fr-wrap">
+  <img class="fr-banner" src="images/farm-rhythm.webp" alt="">
+  <h1 class="fr-name" id="frName">Farm <span>Rhythm</span></h1><p class="fr-sub" id="frSub"></p>
+  <div class="fr-bar"><span class="fr-coin"><img src="images/icon-coin.webp" alt=""><b id="frCoinM">0</b></span><button class="fr-b p" id="frEnd" type="button"></button></div>
+  <div id="frMap"></div>
+ </div>
+</div>
+<div id="frGame" hidden>
+ <canvas id="frCv"></canvas>
+ <div class="fr-hud">
+  <div class="fr-hr"><button class="fr-ib" id="frPause" type="button">❚❚</button><span id="frLv"></span><span class="fr-coin"><img src="images/icon-coin.webp" alt=""><b id="frCoin">0</b></span></div>
+  <div class="fr-hr2"><span id="frAcc"></span><b id="score">0</b><span id="frCombo"></span><span id="frPU"></span></div>
+ </div>
+ <div id="status"></div>
+ <div class="fr-keys" id="frKeys"></div>
+ <div class="fr-cards" id="frCards"></div>
+ <div class="fr-panel" id="frPanel" hidden></div>
+</div>
+<script src="/auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=2"></script>
+</body></html>

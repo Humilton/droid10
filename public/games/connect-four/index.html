@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connect Four 四子棋 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/connect-four/"><meta property="og:type" content="website"><meta property="og:title" content="Connect Four 四子棋 - Free Online Game | droid10"><meta property="og:description" content="Drop discs and line up four in a row before your opponent does. Play against the computer or a friend."><meta property="og:url" content="https://droid10.com/games/connect-four/"><meta property="og:image" content="https://droid10.com/images/connect-four.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Connect Four", "alternateName": "四子棋", "description": "Drop discs and line up four in a row before your opponent does. Play against the computer or a friend.", "url": "https://droid10.com/games/connect-four/", "image": "https://droid10.com/images/connect-four.jpg", "genre": "Strategy", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Drop discs and line up four in a row before your opponent does. Play against the computer or a friend.">
+<link rel="stylesheet" href="../../styles.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<style>
+:root{--gold:#ffd24a;--gold2:#ffc933;--goldd:#c98a12;--brown:#5a3d0a;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--greend:#6f8a64;--soft:rgba(90,61,10,.65);--sh:rgba(60,70,50,.13);--tx:#5a3d0a;--txs:0 0 6px rgba(255,253,245,.95),0 0 2px rgba(255,253,245,.9);--board:#2f6fd6;--hole:#e4eefc;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--tx:#fff4cf;--txs:0 1px 4px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);--board:#2a62c2;--hole:#10264d}}
+html, body { overscroll-behavior-y: none; }
+html.playing,html.playing body{overflow:hidden;height:100%}
+body{margin:0;background:#f6f1d6;color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+@media (prefers-color-scheme:dark){body{background:#1b1f14}}
+[hidden]{display:none!important}
+button{margin:0;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:none}
+#bg{position:fixed;inset:0;z-index:0;background:#f6f1d6 url(images/bg-connect-four.webp) center/cover no-repeat}
+@media (prefers-color-scheme:dark){#bg::after{content:"";position:absolute;inset:0;background:rgba(10,14,8,.55)}}
+.screen{position:relative;z-index:1}
+/* all ico() images: default 20px (never natural 128px); contextual rules below override */
+.icimg{width:20px;height:20px;max-width:none;object-fit:contain;display:block;flex:none}
+.ic{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ib .icimg{width:24px;height:24px}
+.act .icimg{width:24px;height:24px}
+.coin .icimg{width:20px;height:20px}
+.top{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;flex:none}
+#pl .top{align-self:stretch;width:100%;box-sizing:border-box}
+/* play-page title: symmetric 120px reserve per side (right block = coin + mute is the wider one), up to 3 lines, centered */
+#pl .ttl{max-width:calc(100% - 240px);-webkit-line-clamp:3;padding:0 2px;box-sizing:border-box}
+@media (max-width:480px){
+/* small screens: icon row stays 52px; title sits on its own line right below it (still absolute, left:50% + translateX(-50%)), so coin width (1–5 digits) can never overlap it */
+#pl .top{margin-bottom:38px}
+#pl .ttl{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:calc(100% - 16px);font-size:14px;line-height:1.15;-webkit-line-clamp:2;text-align:center}
+#pl .top .ib{width:36px;height:36px;min-width:36px;min-height:36px}
+#pl .top .ib .icimg{width:22px;height:22px}
+#pl .top .coin{height:28px;padding:0 8px 0 5px;font-size:13px}
+#pl .top .coin .icimg{width:18px;height:18px}
+#pl .top .right{gap:4px}
+}
+.top .auth-area [data-auth-action="register"]{display:none}
+.back{color:var(--tx);text-shadow:var(--txs);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
+.ttl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 250px);text-align:center;font-size:15px;font-weight:900;line-height:1.12;color:var(--tx);text-shadow:var(--txs);pointer-events:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.left,.right{display:flex;align-items:center;gap:6px}
+.coin{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 6px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid #5a3d0a;color:#5a3d0a;font-weight:900;font-size:14px;box-sizing:border-box}
+.ib{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);color:var(--brown);font-size:18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ib.sm{width:32px;height:32px;font-size:15px}
+.btn{border:0;border-radius:999px;font-size:17px;font-weight:800;color:var(--brown);cursor:pointer;min-height:48px;padding:0 20px}
+.bp{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--goldd);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.bp:active{transform:translateY(2px);border-bottom-width:2px}
+.bw{background:#fff;border:2px solid var(--gold2);box-shadow:0 2px 8px var(--sh)}
+/* level page */
+#lv .wrap{max-width:640px;margin:0 auto;padding:max(6px,env(safe-area-inset-top)) 12px 40px;box-sizing:border-box}
+.acts{display:flex;gap:10px;margin:8px 0 4px}
+.act{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;padding:0 8px}
+.tier{display:flex;align-items:center;gap:8px;margin:20px 4px 8px;font-size:17px;font-weight:900;color:var(--tx);text-shadow:var(--txs)}
+.tb{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#fff;text-shadow:none;background:var(--greend)}
+.tb.t-mid{background:var(--goldd)}.tb.t-hard{background:var(--orange)}
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.lg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.lc{min-width:0;border:2px solid var(--green);border-radius:20px;background:#fff;padding:9px 4px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px var(--sh);color:var(--brown);display:flex;flex-direction:column;align-items:center;gap:3px}
+.lc.t-mid{border-color:var(--gold2)}.lc.t-hard{border-color:var(--orange)}
+.lc b{font-size:20px;line-height:1}
+.lc .nm{font-size:12px;font-weight:800;line-height:1.15;min-height:2.3em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;max-width:100%}
+.lc small{font-size:10.5px;line-height:1.2;color:var(--soft);font-weight:700}
+.lc .gl{color:var(--greend)}.lc.t-mid .gl{color:var(--goldd)}.lc.t-hard .gl{color:var(--red)}
+.sr,.lkr{display:flex;justify-content:center;min-height:18px}
+.lkr .icimg{width:20px;height:20px}
+.lc.lk{background:rgba(255,255,255,.55);color:rgba(90,61,10,.4);box-shadow:none;cursor:default;border-color:rgba(90,61,10,.12)}
+.lc.shake{animation:shake .3s}
+.st{display:inline-block;width:18px;height:18px;font-size:16px;line-height:18px;color:#ffc933;filter:grayscale(1) opacity(.35);transition:filter .3s}
+.st .icimg{width:100%;height:100%}
+.st.lit{filter:none}
+/* play page */
+#pl{height:100vh;height:100dvh;overflow:hidden;display:flex;justify-content:center}
+#pl .col{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;padding:max(0px,env(safe-area-inset-top)) 8px max(6px,env(safe-area-inset-bottom));box-sizing:border-box}
+.hud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:2px 0 4px;flex:none}
+.chip{background:rgba(255,255,255,.88);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800;color:var(--brown);display:inline-flex;align-items:center;gap:5px;max-width:100%;box-sizing:border-box}
+.chip img,.chip .dot{width:16px;height:16px}
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.stage{--gap:clamp(3px,1.4vw,7px);--pad:clamp(4px,1.8vw,9px);position:relative;width:min(100%,520px,calc(100vh - 320px));width:min(100%,520px,calc(100dvh - 320px));min-width:min(220px,100%)}
+.pre{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--gap);padding:0 var(--pad)}
+.pre i{display:block;aspect-ratio:1;visibility:hidden}.pre i.on{visibility:visible}
+.pre img,.pre .dot{width:100%;height:100%;display:block;opacity:.55}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--gap);padding:var(--pad);background:var(--board);border:0;border-radius:0;box-shadow:none;box-sizing:border-box;width:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+.cell{position:relative;aspect-ratio:1;min-width:0;min-height:0;border-radius:50%;background:var(--hole);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);cursor:pointer}
+.cell.sel{background:#fff7d6}
+.cell.hint{background:#ffe58a;animation:hp 1s ease-in-out infinite}
+.dw{position:absolute;inset:0;border-radius:50%;z-index:1}
+.dw img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.dot{display:block;width:100%;height:100%;border-radius:50%}.d1{background:#e0594b}.d2{background:#ffc933}
+.dw.fall{z-index:3;animation:drop var(--dur) cubic-bezier(.5,0,.9,.6) both}
+.cell.win .dw{z-index:4;box-shadow:0 0 0 4px #ffc933,0 0 16px 6px rgba(255,201,51,.85);animation:pulse 1s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(calc(var(--d) * -108%))}to{transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ffd24a,0 0 26px 10px rgba(255,210,74,.95);transform:scale(1.06)}}
+@keyframes hp{50%{background:#ffd24a}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.startb{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:190px;height:60px;border-radius:20px;font-size:21px;font-weight:900;z-index:5;padding:0}
+.fl{position:absolute;left:50%;top:48%;font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 0 #c98a12,0 0 12px rgba(255,201,51,.95);white-space:nowrap;pointer-events:none;z-index:6;animation:fl 1.6s ease-out forwards}
+@keyframes fl{0%{transform:translate(-50%,-30%) scale(.6);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-130%) scale(1);opacity:0}}
+.items{display:flex;gap:10px;justify-content:center;margin:6px 0 2px;flex:none}
+.it{flex:1;max-width:170px;min-height:54px;border-radius:18px;border:2px solid var(--gold2);background:#fff;color:var(--brown);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 8px;box-shadow:0 2px 8px var(--sh)}
+.it .l{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.it small{font-size:10.5px;color:var(--soft);font-weight:700}
+.it .pr{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:900}.it .pr .icimg{width:18px;height:18px}
+.it.off{background:rgba(255,255,255,.55);color:rgba(90,61,10,.4);border-color:rgba(201,138,18,.3);cursor:default;box-shadow:none}.it.off .pr{color:#d0372b}
+.tip{margin:2px 0 0;text-align:center;font-size:11.5px;color:var(--tx);text-shadow:var(--txs);flex:none}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(60,45,10,.45);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow:auto}
+.card{position:relative;background:#fff;border-radius:24px;padding:20px 18px;width:100%;max-width:340px;box-sizing:border-box;box-shadow:0 8px 30px rgba(60,45,10,.3);text-align:center;color:var(--brown);overflow:hidden}
+.card>*{position:relative}
+.card h2{margin:0 0 12px;font-size:24px;font-weight:900}
+.card .btn{display:block;width:100%;margin:8px 0}
+.card p{margin:6px 0;font-size:14px;line-height:1.4;font-weight:600}
+.card .ln{font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0}
+.card .ln .icimg{width:22px;height:22px}
+.nb{color:var(--red);font-weight:900}
+.tg{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;border:2px solid var(--gold2);border-radius:14px;background:#fff;padding:0 14px;font-size:15px;font-weight:800;color:var(--brown);cursor:pointer;margin:6px 0}
+.tg b{border-radius:999px;padding:2px 12px;background:var(--gold);font-size:13px}.tg.o b{background:rgba(90,61,10,.15)}
+.stars{display:flex;justify-content:center;margin:4px 0 8px}
+.stars .st{width:46px;height:46px;font-size:40px;line-height:46px;margin:0 4px}
+.stars .st.lit{animation:pop .5s}
+.cfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cfx i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:cf 2.4s linear infinite}
+@keyframes cf{to{transform:translateY(460px) rotate(540deg)}}
+</style></head><body>
+<div id="bg"></div>
+<main id="lv" class="screen"><div class="wrap">
+<header class="top"><a class="back" href="/games/" data-i18n="back">‹ All games</a><span class="ttl" data-i18n="title">Connect Four</span><div class="right"><div class="auth-area"></div><span class="coin"><span class="ic" data-ico="coin:●"></span><b class="coinNum">0</b></span></div></header>
+<div class="acts"><button id="endBtn" class="btn bp act" type="button"><span class="ic" data-ico="trophy:★"></span><span data-i18n="endless">Endless Mode</span></button><button id="frBtn" class="btn bw act" type="button" data-i18n="friend">Play with a Friend</button></div>
+<div id="lvGrid"></div>
+</div></main>
+<main id="pl" class="screen" hidden><div class="col">
+<header class="top"><div class="left"><button id="pauseBtn" class="ib" type="button" aria-label="Pause" data-i18n-aria="pause" data-ico="pause:II"></button></div><span class="ttl" id="plTitle"></span><div class="right"><span class="coin"><span class="ic" data-ico="coin:●"></span><b class="coinNum">0</b></span><button id="muteBtn" class="ib" type="button"></button></div></header>
+<div class="hud"><span class="chip" id="chTurn"></span><span class="chip" id="chMoves"></span><span class="chip" id="chGoal"></span><button id="helpBtn" class="ib sm" type="button" aria-label="Help" data-i18n-aria="help">?</button></div>
+<div class="mid"><div class="stage" id="stage"><div class="pre" id="pre"></div><div class="board" id="board"></div><button id="startBtn" class="btn bp startb" type="button" data-i18n="start">Start</button></div></div>
+<div class="items" id="items"></div>
+<p class="tip" data-i18n="tip"></p>
+</div></main>
+<div id="ovs">
+<div class="ov" id="pauseOv" hidden><div class="card"><h2 data-i18n="paused">Paused</h2>
+<button class="btn bp" type="button" data-act="resume" data-i18n="resume">Resume</button>
+<button class="btn bw" type="button" data-act="restart" data-i18n="restart">Restart</button>
+<button class="btn bw" type="button" data-act="levels" data-i18n="toLevels">Back to Levels</button>
+<button class="tg" type="button" data-act="tgMusic"><span data-i18n="music">Music</span><b id="tgM"></b></button>
+<button class="tg" type="button" data-act="tgSound"><span data-i18n="sound">Sound</span><b id="tgS"></b></button></div></div>
+<div class="ov" id="helpOv" hidden><div class="card"><h2 data-i18n="help">How to play</h2><p data-i18n="h1"></p><p data-i18n="h2"></p><p id="h3"></p><button class="btn bp" type="button" data-act="helpClose" data-i18n="gotIt">Got it</button></div></div>
+<div class="ov" id="resOv" hidden><div class="card" id="resCard"></div></div>
+</div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=4"></script></body></html>

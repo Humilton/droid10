@@ -1,0 +1,233 @@
+/* Fruit Match Farm — web / app shell */
+:root {
+  --brand-dark: #31491f;
+  --brand: #4a6438;
+  --grass: #b9d78a;
+  --sky: #eaf1c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #18210f;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  color: #3d4a3c;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background: linear-gradient(180deg, #6db9ef 0%, #bfe6ff 55%, #8ecb6a 100%);
+}
+
+/* 站内布局：竖版游戏列居中占满高度；关卡页/首页时顶栏占 44px，游戏列下移。 */
+#stage {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  width: min(100vw, calc(100dvh * .5625));
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--grass);
+  isolation: isolate;
+}
+body[data-scene="levels"] #stage,
+body[data-scene="home"] #stage {
+  top: 44px;
+  width: min(100vw, calc((100dvh - 44px) * .5625));
+  height: calc(100vh - 44px);
+  height: calc(100dvh - 44px);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+/* 应用内隐私政策：DOM 覆盖层 + 本地 iframe，不跳出 App。 */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: #f6f4e9;
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.sheet-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.sheet-close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sheet-close:active {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.sheet-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #f6f4e9;
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 加载层 */
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 50% 18%, #cfe9f5 0%, rgba(207, 233, 245, 0) 60%),
+    linear-gradient(180deg, #a6dbf1 0%, #d9f0ec 45%, #8cc47a 100%);
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+
+.loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 10px 26px rgba(38, 62, 40, 0.32);
+}
+
+.loading-title {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c4633;
+  letter-spacing: 0.2px;
+}
+
+.loading-text {
+  font-size: 13px;
+  color: #40604a;
+}
+
+.loading-bar {
+  width: 132px;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgba(44, 70, 51, 0.16);
+  overflow: hidden;
+}
+
+.loading-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: #46775a;
+  animation: loading-slide 1.15s ease-in-out infinite;
+}
+
+@keyframes loading-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+.error-box {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 520px);
+  max-height: 80vh;
+  overflow: auto;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fffdf5;
+  color: #3d4a3c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  z-index: 9;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.error-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.error-box pre {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error-box p {
+  margin: 0;
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar span {
+    animation: none;
+    width: 100%;
+  }
+}

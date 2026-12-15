@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Invaders 太空入侵者 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/space-invaders/"><meta property="og:type" content="website"><meta property="og:title" content="Space Invaders 太空入侵者 - Free Online Game | droid10"><meta property="og:description" content="Move your cannon, shoot down the descending alien fleet, and hide behind shields that wear out. Clear a wave to face a faster fleet."><meta property="og:url" content="https://droid10.com/games/space-invaders/"><meta property="og:image" content="https://droid10.com/images/space-invaders.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Space Invaders", "alternateName": "太空入侵者", "description": "Move your cannon, shoot down the descending alien fleet, and hide behind shields that wear out. Clear a wave to face a faster fleet.", "url": "https://droid10.com/games/space-invaders/", "image": "https://droid10.com/images/space-invaders.jpg", "genre": "Arcade", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Move your cannon, shoot down the descending alien fleet, and hide behind shields that wear out. Clear a wave to face a faster fleet.">
+<link rel="stylesheet" href="../../styles.css"><style>
+:root{--si-paper:#fffdf5;--si-card:#fffdf5;--si-ink:#5a3d0a;--si-mut:rgba(90,61,10,.68);--si-chip:#f6f1d6;--si-line:#e7dccb;--si-gold:#ffd24a;--si-gold2:#ffc933;--si-goldd:#c98a12;--si-night:#050816;--n:450px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--si-card:#1b2347;--si-ink:#f6efd8;--si-mut:rgba(246,239,216,.72);--si-chip:#2a3466;--si-line:#34407a}}
+html, body { overscroll-behavior-y: none; overflow-x: clip; }
+[hidden]{display:none!important}
+body{margin:0;padding:0;display:block;min-height:0;background:var(--si-night);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{min-height:0;min-width:0;font-family:inherit;box-shadow:none;-webkit-tap-highlight-color:transparent}
+/* shared-stylesheet trap overrides */
+#status{flex:none}
+canvas{background:transparent}
+#score,#best{background:none;border:0;border-radius:0;padding:0}
+.si-bg{position:fixed;inset:0;z-index:-1;background:#050816 url(images/bg-space.webp) center/cover no-repeat}
+/* top bar (shared by both screens) */
+.sn-top{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0;align-self:stretch;width:100%;max-width:none;height:48px;padding:0 10px;box-sizing:border-box;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sn-back{position:relative;z-index:2;color:#ffe58a;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;text-shadow:0 0 6px #050816,0 1px 2px #050816}
+.sn-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 460px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;font-weight:700;color:#fff;text-align:center;text-shadow:0 0 6px #050816,0 0 12px #050816,0 1px 2px #050816;pointer-events:none}
+.sn-top .auth-area{position:relative;z-index:2;display:flex;align-items:center;gap:6px;margin:0;padding:0}
+.sn-top .auth-area [data-auth-action="register"]{display:none}
+.sn-top .auth-area button,.sn-top .auth-area a{min-height:0;min-width:0;height:30px;padding:0 12px;font-size:13px;line-height:1;border-radius:999px}
+.si-tr,.si-tl{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
+.si-coin{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 5px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid #8a5a12;color:#5a3d0a;font-size:14px;font-weight:800;line-height:1;white-space:nowrap;box-sizing:border-box}
+.si-coin img{width:18px;height:18px;display:block}
+.si-icon{width:36px;height:36px;min-height:0;min-width:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(5,8,22,.38);color:#fff;font-size:17px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none;font-family:inherit}
+.si-icon:active{opacity:.6}
+.si-icon img{width:26px;height:26px;display:block;pointer-events:none}
+.si-icon svg{display:block;width:19px;height:19px;pointer-events:none}
+/* level screen */
+.si-lvwrap{max-width:560px;margin:0 auto;padding:0 12px 34px;box-sizing:border-box}
+.si-banner{text-align:center;margin:10px 0 4px}
+.si-name{margin:0;font-size:42px;line-height:1.05;font-weight:900;letter-spacing:-1px;color:#fff;text-shadow:0 0 18px rgba(255,210,74,.35),0 3px 0 #050816}
+.si-name span{color:#ffd24a}
+.si-intro{margin:8px auto 14px;max-width:440px;font-size:14px;line-height:1.5;color:#dbe6ff;text-align:center;text-shadow:0 1px 3px #050816}
+.si-endless{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,340px);height:52px;margin:0 auto 6px;padding:0 18px;border:0;border-bottom:4px solid var(--si-goldd);border-radius:999px;background:linear-gradient(180deg,var(--si-gold),var(--si-gold2));color:#5a3d0a;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.si-endless img{width:20px;height:20px}
+.si-endless:active{transform:translateY(2px);border-bottom-width:2px}
+.si-endless.lock{background:rgba(10,20,56,.8);color:#dbe6ff;border:2px solid #3a4a86;box-shadow:none;font-size:14px}
+.si-foot{text-align:center;margin:10px 0 0;font-size:13px;font-weight:700;color:#ffe58a;text-shadow:0 1px 3px #050816}
+.si-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+.si-tier{grid-column:1/-1;margin:14px 2px 0;font-size:13px;font-weight:800;color:#ffe58a;text-shadow:0 1px 3px #050816}
+.si-lv{--c:#7bd88f;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:8px 2px 7px;border:2px solid var(--c);border-radius:16px;background:rgba(10,20,56,.8);color:#fff;font-size:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.si-lv.d2{--c:#ffc933}.si-lv.d3{--c:#ff9a52}.si-lv.d4{--c:#ff5f57}
+.si-lv b{font-size:19px;line-height:1;color:#fff}
+.si-lv .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:22px;max-width:100%;font-size:9.5px;line-height:11px;color:#dbe6ff;text-align:center}
+.si-lv .st{display:flex;gap:1px}.si-lv .st img{width:12px;height:12px;display:block}
+.si-lv .bs{font-size:9.5px;line-height:12px;color:#ffe58a;height:12px}
+.si-lv .bs img{width:12px;height:12px;display:block}
+.si-lv.lock{opacity:.5;filter:grayscale(.8);cursor:default}
+.si-lv:not(.lock):active{transform:scale(.96)}
+.si-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;max-width:90%;padding:10px 16px;border-radius:999px;background:#fffdf5;color:#5a3d0a;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center}
+/* gameplay screen */
+.si-gs{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain}
+.si-gtop .sn-title{max-width:calc(100% - 440px)}
+.si-game{width:100%;max-width:520px;box-sizing:border-box;padding:0 10px 10px}
+.si-hud{display:flex;align-items:flex-end;gap:18px;min-height:40px}
+.si-stat{display:flex;flex-direction:column;min-width:0}
+.si-lab{font-size:10.5px;line-height:12px;color:#dbe6ff;white-space:nowrap;text-shadow:0 0 5px #050816,0 1px 2px #050816}
+#score,#best{display:block;font-weight:800;color:#fff;text-shadow:0 0 4px #050816,0 0 8px #050816,1px 1px 0 #050816,-1px -1px 0 #050816,1px -1px 0 #050816,-1px 1px 0 #050816}
+#score{font-size:30px;line-height:30px}
+#best{font-size:17px;line-height:30px;color:#ffe58a}
+.si-hearts{margin-left:auto;display:flex;align-items:center;gap:4px;padding-bottom:3px}
+.si-heart{width:24px;height:24px;display:block;font-size:22px;line-height:24px;color:#ef4444;text-align:center}
+.si-heart.off{filter:grayscale(1);opacity:.25}
+.si-info{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px;margin-top:2px;font-size:13px;color:#dbe6ff;text-shadow:0 0 5px #050816,0 1px 2px #050816}
+.si-info b{color:#fff;font-weight:800}
+.cv-wrap{position:relative;margin:6px auto 0;touch-action:none;width:min(100%,max(200px,calc((100vh - var(--n)) * 0.75)));width:min(100%,max(200px,calc((100dvh - var(--n)) * 0.75)))}
+#invadersCanvas{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none;background:transparent;touch-action:none;cursor:pointer}
+.start-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:flex;align-items:center;justify-content:center;width:190px;height:60px;padding:0;border:0;border-bottom:4px solid #0a4fa8;border-radius:20px;background:linear-gradient(180deg,#4aa8ff,#0a74e8);color:#fff;font-size:21px;font-weight:800;box-shadow:0 8px 24px rgba(0,113,227,.4);cursor:pointer}
+.start-btn:active{transform:translate(-50%,-50%) scale(.97)}
+.si-ov{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:2;width:min(92%,330px);box-sizing:border-box;padding:12px 12px 12px;border-radius:20px;background:var(--si-card);color:var(--si-ink);border:2px solid var(--si-gold2);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}
+.si-ov-t{font-size:22px;line-height:26px;font-weight:900;color:var(--si-ink)}
+.si-ov-s{font-size:12px;color:var(--si-mut);margin-top:2px}
+.si-ov-sc{font-size:17px;font-weight:800;margin-top:4px;color:var(--si-ink)}
+.si-ov-b{font-size:13px;color:var(--si-mut);margin-top:2px}
+.si-rec{display:inline-block;padding:1px 8px;border-radius:999px;background:#ff7a45;color:#fff;font-weight:800;font-size:12px}
+.si-ov-stars{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+.si-ov-stars img,.si-ov-stars span{width:34px;height:34px;display:block;font-size:30px;line-height:34px;color:#ffc933}
+.si-ov-stars .dim{opacity:.35;filter:grayscale(1)}
+.si-ov-stars .pop{animation:si-pop .35s ease-out}
+@keyframes si-pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.si-ov-c{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:7px 0 4px}
+.si-ov-c span{padding:2px 8px;border-radius:999px;background:var(--si-chip);font-size:12px;font-weight:700;color:var(--si-ink)}
+.si-ov-u{font-size:13px;font-weight:800;color:#c98a12;margin-top:4px}
+.si-ov-btns{display:flex;gap:6px;margin-top:8px}
+.si-ov-btns button{flex:1;height:40px;padding:0 6px;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer}
+.si-btn-p{border:0;border-bottom:3px solid var(--si-goldd);background:linear-gradient(180deg,var(--si-gold),var(--si-gold2));color:#5a3d0a}
+.si-btn-s{border:2px solid var(--si-gold2);background:var(--si-chip);color:var(--si-ink)}
+.si-btn-p:active{transform:translateY(1px)}
+.si-ov-btns.col{flex-direction:column}
+.si-ov-btns.col button{flex:none}
+.si-ov-btns .row{display:flex;gap:6px}.si-ov-btns .row button{flex:1;height:38px;padding:0 6px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer}
+.si-help{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;background:var(--si-card);color:var(--si-ink);border:2px solid var(--si-gold2);overflow:hidden}
+.si-help-h{display:flex;align-items:center;justify-content:space-between;flex:none}
+.si-help h2{margin:0 0 4px;font-size:15px;line-height:20px;color:var(--si-ink)}
+.si-help ul{margin:0;padding-left:18px;font-size:12px;line-height:1.4;color:var(--si-ink);overflow:auto;flex:1;overscroll-behavior:contain}
+.si-help li{margin:0 0 3px}
+.si-help-x{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--si-chip);color:var(--si-ink);font-size:14px;font-weight:800;cursor:pointer}
+.si-help .si-btn-p{align-self:center;margin-top:8px;height:38px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer;flex:none}
+.controls{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;margin:8px 0 0}
+.controls button{height:48px;padding:0;border:0;border-bottom:3px solid rgba(90,61,10,.25);border-radius:14px;background:rgba(255,253,245,.9);color:#5a3d0a;font-size:20px;font-weight:800;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.controls button[data-key="fire"]{background:linear-gradient(180deg,#ffd24a,#ffc933);border-bottom-color:#c98a12;font-size:17px}
+.controls button:active{opacity:.75}
+.si-status{margin-top:6px;height:18px;line-height:18px;font-size:13px;color:#dbe6ff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 5px #050816,0 1px 2px #050816}
+/* pause menu */
+.si-pm{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,22,.62)}
+.si-pm-card{width:min(100%,320px);box-sizing:border-box;padding:18px 16px 16px;border-radius:24px;background:var(--si-card);color:var(--si-ink);border:2px solid var(--si-gold2);box-shadow:0 12px 34px rgba(0,0,0,.5);text-align:center}
+.si-pm-card h2{margin:0 0 12px;font-size:24px;font-weight:900;color:var(--si-ink)}
+.si-pm-card .si-btn-p,.si-pm-card .si-btn-s{display:block;width:100%;height:46px;margin:8px 0 0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer}
+.si-pm-sw{display:flex;gap:8px;margin-top:12px}
+.si-sw{flex:1;height:40px;padding:0 6px;border:2px solid var(--si-line);border-radius:999px;background:transparent;color:var(--si-ink);font-size:13px;font-weight:800;cursor:pointer}
+.si-sw[aria-checked="true"]{border-color:var(--si-gold2);background:var(--si-chip)}
+@media (max-width:640px){
+.sn-top{margin-bottom:0}
+.si-gtop{margin-bottom:38px}
+.si-gtop .sn-title{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.si-lvwrap .sn-title,#levelScreen .sn-title{display:none}
+.si-icon{min-width:36px;min-height:36px}
+}
+@media (max-width:480px){
+:root{--n:376px}
+.si-name{font-size:34px}
+.si-grid{gap:6px}
+.si-lvwrap{padding:0 8px 28px}
+.si-game{padding:0 8px 8px}
+.si-help ul{font-size:11.5px}
+}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script></head><body>
+<div class="si-bg" aria-hidden="true"></div>
+
+<div id="levelScreen">
+<header class="sn-top"><a class="sn-back" href="/games/" data-i18n="back">‹ All games</a><span class="sn-title" data-i18n="title">Space Invaders</span><div class="si-tr"><div class="auth-area"></div><span class="si-coin"><img src="images/ui/coin.webp" data-fb="●" alt="" width="18" height="18"><b id="coinVal">0</b></span></div></header>
+<main class="si-lvwrap">
+<div class="si-banner"><h1 class="si-name"><span data-i18n="nameA" style="color:#fff">Space </span><span data-i18n="nameB">Invaders</span></h1></div>
+<p class="si-intro" data-i18n="intro">Move your cannon, shoot down the descending alien fleet, hide behind the shields, and clear every wave. Watch for the red bonus UFO!</p>
+<button type="button" id="endlessBtn" class="si-endless lock"><img id="endlessIcon" src="images/ui/lock.webp" data-fb="🔒" alt="" width="20" height="20"><span id="endlessText" data-i18n="endlessLock">Clear Level 50 to unlock</span></button>
+<div class="si-foot" id="lvFoot"></div>
+<div class="si-grid" id="levelGrid"></div>
+</main>
+<div class="si-toast" id="toast" role="status" hidden></div>
+</div>
+
+<div id="gameScreen" class="si-gs" hidden>
+<header class="sn-top si-gtop"><div class="si-tl"><button type="button" id="pauseBtn" class="si-icon" aria-label="Pause" data-i18n-aria="pause"><img src="images/ui/pause.webp" data-fb="II" alt="" width="26" height="26"></button><button type="button" id="restartBtn" class="si-icon" aria-label="Restart" data-i18n-aria="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button></div><span class="sn-title" id="gameTitle"></span><div class="si-tr"><span class="si-coin"><img src="images/ui/coin.webp" data-fb="●" alt="" width="18" height="18"><b id="coinVal2">0</b></span><button type="button" id="helpBtn" class="si-icon" aria-label="Help" data-i18n-aria="help" aria-expanded="false">?</button><button type="button" id="muteBtn" class="si-icon" aria-label="Sound" data-i18n-aria="mute"></button></div></header>
+<section class="si-game">
+<div class="si-hud">
+<div class="si-stat"><span class="si-lab" data-i18n="score">Score</span><span id="score">0</span></div>
+<div class="si-stat"><span class="si-lab" data-i18n="best">Best</span><span id="best">0</span></div>
+<span id="lives" class="si-hearts" role="img" aria-label="Lives: 3"><img class="si-heart" src="images/ui/heart.webp" data-fb="♥" alt=""><img class="si-heart" src="images/ui/heart.webp" data-fb="♥" alt=""><img class="si-heart" src="images/ui/heart.webp" data-fb="♥" alt=""></span>
+</div>
+<div class="si-info"><span><span data-i18n="leftPre">Invaders left</span> <b id="invadersLeft">50</b><span data-i18n="leftPost"></span></span><span><b id="level">Level 1</b> · <span id="levelName"></span></span></div>
+<div class="cv-wrap">
+<canvas id="invadersCanvas" width="480" height="640" aria-label="Space Invaders game canvas" data-i18n-aria="canvasLabel"></canvas>
+<button type="button" id="startBtn" class="start-btn" data-i18n="start">Start</button>
+<div id="endOverlay" class="si-ov" role="dialog" aria-label="Game result" data-i18n-aria="endAria" hidden><div id="endText"></div><div class="si-ov-btns"><button type="button" id="newBtn" class="si-btn-p" data-i18n="newRound">New round</button><button type="button" id="closeBtn" class="si-btn-s" data-i18n="close">Close</button></div></div>
+<div id="clearPanel" class="si-ov" role="dialog" aria-label="Level clear" data-i18n-aria="clearAria" hidden><div id="clearText"></div><div class="si-ov-btns col"><button type="button" id="nextBtn" class="si-btn-p" data-i18n="next" style="height:42px">Next level</button><div class="row"><button type="button" id="replayBtn" class="si-btn-s" data-i18n="replay">Replay</button><button type="button" id="levelsBtn" class="si-btn-s" data-i18n="toLevels">Back to Levels</button></div></div></div>
+<div id="helpPanel" class="si-help" role="dialog" aria-label="How to play" data-i18n-aria="helpTitle" hidden>
+<div class="si-help-h"><h2 data-i18n="helpTitle">How to play</h2><button type="button" id="helpClose" class="si-help-x" aria-label="Close" data-i18n-aria="close">✕</button></div>
+<ul><li data-i18n="h1"></li><li data-i18n="h1b"></li><li data-i18n="h2"></li><li data-i18n="h2b"></li><li data-i18n="h3"></li><li data-i18n="h3b"></li><li data-i18n="h4"></li><li data-i18n="h4b"></li><li data-i18n="h5"></li><li data-i18n="h6"></li><li data-i18n="h6b"></li><li data-i18n="h6c"></li></ul>
+<button type="button" id="gotItBtn" class="si-btn-p" data-i18n="gotIt">Got it</button>
+</div>
+</div>
+<div class="controls" aria-label="On-screen controls" data-i18n-aria="controlsLabel"><button type="button" data-key="left" aria-label="Move left" data-i18n-aria="left">◀</button><button type="button" data-key="fire" aria-label="Fire" data-i18n-aria="fireAria" data-i18n="fire">● Fire</button><button type="button" data-key="right" aria-label="Move right" data-i18n-aria="right">▶</button></div>
+<div id="status" class="si-status" aria-live="polite">Press Start</div>
+</section>
+<div id="pauseMenu" class="si-pm" role="dialog" aria-label="Paused" data-i18n-aria="pausedTitle" hidden>
+<div class="si-pm-card"><h2 data-i18n="pausedTitle">Paused</h2>
+<button type="button" id="resumeBtn" class="si-btn-p" data-i18n="resume">Resume</button>
+<button type="button" id="pauseRestartBtn" class="si-btn-s" data-i18n="pRestart">Restart</button>
+<button type="button" id="pauseLevelsBtn" class="si-btn-s" data-i18n="toLevels">Back to Levels</button>
+<div class="si-pm-sw"><button type="button" id="musicSw" class="si-sw" role="switch" aria-checked="true"></button><button type="button" id="soundSw" class="si-sw" role="switch" aria-checked="true"></button></div>
+</div></div>
+</div>
+
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=5"></script></body></html>

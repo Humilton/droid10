@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spacebar Clicker — How Fast Can You Click? | Droid10</title>
+<meta name="description" content="Play the free Spacebar Clicker game online: pick 5, 10, 30 or 60 seconds, smash the spacebar or tap as fast as you can, and get your CPS score and rank. A fast clicker game and CPS test for phone and PC, no download.">
+<link rel="canonical" href="https://droid10.com/games/spacebar-clicker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spacebar Clicker — How Fast Can You Click?">
+<meta property="og:description" content="Free spacebar clicker game and CPS test. Smash the spacebar or tap for 5, 10, 30 or 60 seconds and see your clicks per second and rank.">
+<meta property="og:url" content="https://droid10.com/games/spacebar-clicker/">
+<meta property="og:image" content="https://droid10.com/images/spacebar-clicker.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<style>
+:root{--sc-cream:#FAF6EC;--sc-ink:#1F3A3A;--sc-green:#2E7D5B;--sc-green2:#3FA46F;--sc-gold:#F5B301;--sc-gold2:#FFD24A;--sc-soft:rgba(31,58,58,.62);--sc-sh:rgba(46,90,70,.16)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;color:var(--sc-ink);background:linear-gradient(180deg,#FAF6EC 0%,#F3EEDC 70%,#E7EFD9 100%);min-height:100vh;overflow-x:hidden}
+button{font-family:inherit}
+.sc-wrap{max-width:640px;margin:0 auto;padding:0 16px 56px}
+.sc-top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.sc-back{color:var(--sc-ink);font-weight:800;text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center;margin-right:auto}
+.sc-mute{width:36px;height:36px;flex:none;border-radius:50%;border:1.5px solid #DCE5CF;background:#fff;color:var(--sc-ink);cursor:pointer;padding:0;display:grid;place-items:center}
+.sc-mute svg{width:18px;height:18px;display:block}
+.sc-lang{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #DCE5CF;background:#fff;color:var(--sc-ink);cursor:pointer;font-size:13px;font-weight:800}
+.sc-hero{text-align:center;padding:6px 0 2px}
+.sc-hero h1{margin:0;font-size:clamp(32px,8vw,46px);font-weight:900;letter-spacing:-.5px}
+.sc-hero p{margin:6px 0 0;color:var(--sc-soft);font-size:15px}
+.sc-durs{display:flex;gap:8px;justify-content:center;margin:20px 0 14px;flex-wrap:wrap}
+.sc-dur{min-width:72px;min-height:48px;padding:8px 14px;border-radius:999px;border:2px solid #DCE5CF;background:#fff;color:var(--sc-ink);font-size:16px;font-weight:800;cursor:pointer}
+.sc-dur.on{background:var(--sc-green);border-color:var(--sc-green);color:#fff;box-shadow:0 4px 12px var(--sc-sh)}
+.sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.sc-stat{background:#fff;border-radius:18px;padding:12px 6px;text-align:center;box-shadow:0 2px 10px var(--sc-sh)}
+.sc-stat b{display:block;font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.1}
+.sc-stat span{font-size:12px;font-weight:700;color:var(--sc-soft);letter-spacing:.4px}
+.sc-bar{height:12px;border-radius:999px;background:#E9E4CF;overflow:hidden;margin:0 0 16px}
+.sc-bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--sc-green2),var(--sc-gold));transition:width .1s linear}
+.sc-key{display:block;width:100%;min-height:190px;border:0;border-radius:28px;cursor:pointer;background:linear-gradient(180deg,#FFFDF5,#F1EAD2);border-bottom:10px solid var(--sc-green);box-shadow:0 14px 30px var(--sc-sh),inset 0 0 0 3px #E3DCC0;color:var(--sc-ink);padding:24px 16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.sc-key:active,.sc-key.down{transform:translateY(6px);border-bottom-width:4px}
+.sc-key .big{display:block;font-size:clamp(26px,7vw,38px);font-weight:900;letter-spacing:2px}
+.sc-key .sub{display:block;margin-top:8px;font-size:15px;font-weight:700;color:var(--sc-soft)}
+.sc-key.done{opacity:.75}
+.sc-result{margin:18px 0 0;background:#fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 6px 20px var(--sc-sh)}
+.sc-result .rank{font-size:clamp(28px,7vw,40px);font-weight:900;color:var(--sc-green)}
+.sc-result .line{margin:8px 0 0;font-size:16px;font-weight:700}
+.sc-result .best{margin:6px 0 0;color:var(--sc-soft);font-size:14px;font-weight:700}
+.sc-again{display:block;width:100%;min-height:56px;margin:16px 0 0;border:0;border-radius:999px;cursor:pointer;font-size:18px;font-weight:900;color:#4A3500;background:linear-gradient(180deg,var(--sc-gold2),var(--sc-gold));border-bottom:4px solid #C98A12;box-shadow:0 6px 16px rgba(245,179,1,.35)}
+.sc-again:active{transform:translateY(2px);border-bottom-width:2px}
+.sc-seo{margin:36px 0 0;background:rgba(255,255,255,.72);border-radius:24px;padding:22px 20px;box-shadow:0 2px 10px var(--sc-sh);line-height:1.65;font-size:15px}
+.sc-seo h2{margin:18px 0 8px;font-size:20px}
+.sc-seo h2:first-child{margin-top:0}
+.sc-seo p{margin:0 0 10px}
+.sc-seo ul{margin:0 0 10px;padding-left:20px}
+.sc-seo li{margin:4px 0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sc-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sc-bar i{transition:none}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Spacebar Clicker", "url": "https://droid10.com/games/spacebar-clicker/", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body>
+<div class="sc-wrap">
+  <header class="sc-top">
+    <a class="sc-back" href="/games/">‹ <span data-i18n="back">All games</span></a>
+    <div class="auth-area"></div>
+    <button class="sc-lang" id="sc-lang" type="button" aria-label="Switch language">中文</button>
+    <button class="sc-mute" id="sc-mute" type="button" aria-label="Mute"><svg id="sc-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><svg id="sc-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg></button>
+  </header>
+
+  <div class="sc-hero">
+    <h1 data-i18n="title">Spacebar Clicker</h1>
+    <p data-i18n="tagline">How fast can you click? Smash the spacebar or tap the big key.</p>
+  </div>
+
+  <div class="sc-durs" id="sc-durs" role="group" aria-label="Duration">
+    <button class="sc-dur" type="button" data-dur="5">5s</button>
+    <button class="sc-dur on" type="button" data-dur="10">10s</button>
+    <button class="sc-dur" type="button" data-dur="30">30s</button>
+    <button class="sc-dur" type="button" data-dur="60">60s</button>
+  </div>
+
+  <div class="sc-stats">
+    <div class="sc-stat"><b id="sc-count">0</b><span data-i18n="clicks">CLICKS</span></div>
+    <div class="sc-stat"><b id="sc-time">10.0</b><span data-i18n="seconds">SECONDS LEFT</span></div>
+    <div class="sc-stat"><b id="sc-cps">0.0</b><span>CPS</span></div>
+  </div>
+  <div class="sc-bar"><i id="sc-barfill"></i></div>
+
+  <button class="sc-key" id="sc-key" type="button">
+    <span class="big" data-i18n="keybig">SPACEBAR</span>
+    <span class="sub" id="sc-keysub">Press space or tap here to start</span>
+  </button>
+
+  <section class="sc-result" id="sc-result" hidden>
+    <div class="rank" id="sc-rank"></div>
+    <p class="line" id="sc-resultline"></p>
+    <p class="best" id="sc-bestline"></p>
+    <button class="sc-again" id="sc-again" type="button" data-i18n="again">Play again</button>
+  </section>
+
+  <article class="sc-seo" id="sc-seo-en">
+    <h2>How to play Spacebar Clicker</h2>
+    <p>Spacebar Clicker is a free clicker game and CPS test you can play right in your browser, on phone or PC, with no download. Pick a time limit — 5, 10, 30 or 60 seconds — then press the spacebar on your keyboard, or tap the big key on screen, as many times as you can before the timer runs out. The clock starts on your first click, so there is no countdown to waste. When time is up you get your total clicks, your CPS (clicks per second) and a rank, and your best score for each duration is saved on this device so you can chase it next time.</p>
+    <h2>What is a good CPS?</h2>
+    <p>CPS means clicks per second. On a 10 second run, most people land somewhere around 5 to 7 CPS with one finger. Around 8 CPS is fast, 10 CPS and above is very fast, and sustained scores past 12 CPS usually come from techniques like jitter clicking or using two fingers on the spacebar. Our ranks scale with your CPS: under 4 is Turtle, 4 to 6 is Rabbit, 6 to 8 is Fox, 8 to 10 is Cheetah, 10 to 12 is Falcon, and anything above 12 is Lightning. Short 5 second runs give the highest CPS, while 60 seconds tests your stamina — scores drop as your finger tires, which is exactly what makes the long mode fun.</p>
+    <h2>Tips to click faster</h2>
+    <ul>
+      <li>Use two fingers and alternate them on the spacebar, like a drum roll.</li>
+      <li>Keep your wrist relaxed and let the key bounce back up on its own.</li>
+      <li>On a phone, tap with two thumbs and hold the phone steady on a table.</li>
+      <li>Warm up with a 5 second run before trying the 30 or 60 second modes.</li>
+    </ul>
+    <h2>About clicker games</h2>
+    <p>Clicker games are built on one simple loop: click, count, beat your score. That simplicity is why the spacebar clicker and other CPS tests stay popular — anyone can start in a second, and the only opponent is your own last run. If you enjoy this one, try the other free browser games on Droid10, from 2048 and tic tac toe to bubble shooter and tower defense, all playable instantly on phone and PC.</p>
+  </article>
+  <article class="sc-seo" id="sc-seo-zh" hidden>
+    <h2>空格点击挑战怎么玩</h2>
+    <p>空格点击挑战是一款免费的点击游戏和 CPS（每秒点击次数）测试，手机和电脑浏览器里直接玩，不用下载。先选时长——5、10、30 或 60 秒——然后狂按键盘空格键，或者点按屏幕上的大按键，时间到之前能点多少点多少。第一次点击才开始计时，不浪费倒计时。结束后会显示总次数、CPS 和评级，每个时长的历史最佳会存在这台设备上，下次可以冲自己的纪录。</p>
+    <h2>CPS 多少算快？</h2>
+    <p>CPS 就是每秒点击次数。10 秒模式下，单指一般能到 5 到 7 CPS；8 CPS 算快，10 CPS 以上非常快，持续超过 12 CPS 通常要用抖动点击或双指轮按空格。评级按 CPS 分档：4 以下乌龟，4 到 6 兔子，6 到 8 狐狸，8 到 10 猎豹，10 到 12 猎鹰，12 以上闪电。5 秒模式 CPS 最高，60 秒拼耐力，手指累了速度会掉，这正是长模式好玩的地方。</p>
+    <h2>点得更快的技巧</h2>
+    <ul>
+      <li>双指轮流按空格，像打鼓一样交替。</li>
+      <li>手腕放松，让按键自己弹回来。</li>
+      <li>手机上用双拇指点，把手机稳稳放在桌上。</li>
+      <li>先用 5 秒热身，再挑战 30 秒和 60 秒。</li>
+    </ul>
+    <h2>关于点击游戏</h2>
+    <p>点击游戏的玩法就一个循环：点、计数、破纪录。简单，所以空格点击和各种 CPS 测试一直受欢迎——一秒就能开始，对手只有上一次的自己。喜欢的话可以再试试 Droid10 上其它免费小游戏，2048、井字棋、泡泡射手、塔防，手机电脑都能直接玩。</p>
+  </article>
+</div>
+
+<script src="/auth.js?v=10"></script>
+<script>
+(function(){
+'use strict';
+function detectLang(){
+  try{ var q=new URLSearchParams(location.search).get('lang'); if(q==='zh'||q==='en') return q; }catch(e){}
+  try{ var a=localStorage.getItem('droid10_lang'); if(a==='zh'||a==='en') return a; }catch(e){}
+  try{ var b=localStorage.getItem('playmini_lang'); if(b==='zh'||b==='en') return b; }catch(e){}
+  return (navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en';
+}
+var ZH=detectLang()==='zh';
+var T={
+ en:{title:'Spacebar Clicker',doctitle:'Spacebar Clicker — How Fast Can You Click? | Droid10',desc:'Play the free Spacebar Clicker game online: pick 5, 10, 30 or 60 seconds, smash the spacebar or tap as fast as you can, and get your CPS score and rank.',duration:'Duration',mute:'Mute',unmute:'Unmute',langbtn:'中文',back:'All games',tagline:'How fast can you click? Smash the spacebar or tap the big key.',clicks:'CLICKS',seconds:'SECONDS LEFT',keybig:'SPACEBAR',start:'Press space or tap here to start',go:'Keep going!',again:'Play again',
+     result:function(n,s,c){return n+' clicks in '+s+'s — '+c+' CPS';},
+     best:function(n,c){return 'Your best on this duration: '+n+' clicks ('+c+' CPS)';},
+     newbest:'New personal best!',
+     ranks:[[12,'Lightning'],[10,'Falcon'],[8,'Cheetah'],[6,'Fox'],[4,'Rabbit'],[0,'Turtle']]},
+ zh:{title:'空格点击挑战',doctitle:'空格点击挑战 — 你能点多快？| Droid10',desc:'免费空格点击游戏和 CPS 测试：选 5、10、30 或 60 秒，狂按空格键或点按屏幕，看看你的每秒点击次数和评级。',duration:'选择时长',mute:'静音',unmute:'取消静音',langbtn:'EN',back:'全部游戏',tagline:'你能点多快？狂按空格键，或者点按下面的大按键。',clicks:'点击次数',seconds:'剩余秒数',keybig:'空格键',start:'按空格或点这里开始',go:'继续！别停！',again:'再来一次',
+     result:function(n,s,c){return s+' 秒点了 '+n+' 次 — CPS '+c;},
+     best:function(n,c){return '这个时长的历史最佳：'+n+' 次（CPS '+c+'）';},
+     newbest:'新纪录！',
+     ranks:[[12,'闪电'],[10,'猎鹰'],[8,'猎豹'],[6,'狐狸'],[4,'兔子'],[0,'乌龟']]}
+};
+var L=ZH?T.zh:T.en;
+function applyLang(){
+  L=ZH?T.zh:T.en;
+  document.documentElement.lang=ZH?'zh-CN':'en';
+  document.title=L.doctitle;
+  var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',L.desc);
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(L[k]) el.textContent=L[k]; });
+  document.getElementById('sc-seo-en').hidden=ZH;
+  document.getElementById('sc-seo-zh').hidden=!ZH;
+  document.getElementById('sc-durs').setAttribute('aria-label',L.duration);
+  var lb=document.getElementById('sc-lang'); lb.textContent=L.langbtn;
+  lb.setAttribute('aria-label',ZH?'Switch to English':'切换到中文');
+  if(typeof elMute!=='undefined'&&elMute) elMute.setAttribute('aria-label',muted?L.unmute:L.mute);
+  if(typeof elSub!=='undefined'&&elSub&&!running) elSub.textContent=finished?L.again:L.start;
+}
+document.getElementById('sc-lang').addEventListener('click',function(){
+  ZH=!ZH;
+  try{ localStorage.setItem('droid10_lang',ZH?'zh':'en'); localStorage.setItem('playmini_lang',ZH?'zh':'en'); }catch(e){}
+  applyLang();
+});
+
+var dur=10, count=0, running=false, finished=false, startAt=0, raf=0;
+var muted=false; try{ muted=localStorage.getItem('spacebar_clicker_muted')==='1'; }catch(e){}
+var elCount=document.getElementById('sc-count'), elTime=document.getElementById('sc-time'),
+    elCps=document.getElementById('sc-cps'), elBar=document.getElementById('sc-barfill'),
+    elKey=document.getElementById('sc-key'), elSub=document.getElementById('sc-keysub'),
+    elResult=document.getElementById('sc-result'), elRank=document.getElementById('sc-rank'),
+    elLine=document.getElementById('sc-resultline'), elBest=document.getElementById('sc-bestline'),
+    elMute=document.getElementById('sc-mute');
+function renderMute(){
+  document.getElementById('sc-ico-on').hidden=muted;
+  document.getElementById('sc-ico-off').hidden=!muted;
+  elMute.setAttribute('aria-label',muted?L.unmute:L.mute);
+}
+elMute.addEventListener('click',function(){ muted=!muted; renderMute();
+  try{ localStorage.setItem('spacebar_clicker_muted',muted?'1':'0'); }catch(e){} });
+applyLang(); renderMute();
+
+var AC=null;
+function clickSound(){ if(muted) return;
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type='square'; o.frequency.value=660+Math.random()*120;
+    g.gain.setValueAtTime(.05,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.05);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+.06);
+  }catch(e){}
+}
+function bestKey(){ return 'spacebar_clicker_best_'+dur; }
+function readBest(){ try{ var v=JSON.parse(localStorage.getItem(bestKey())||'null'); return v&&v.n?v:null; }catch(e){ return null; } }
+function rankFor(cps){ for(var i=0;i<L.ranks.length;i++){ if(cps>=L.ranks[i][0]) return L.ranks[i][1]; } return L.ranks[L.ranks.length-1][1]; }
+function render(left){
+  elCount.textContent=count;
+  elTime.textContent=Math.max(0,left).toFixed(1);
+  var elapsed=dur-left;
+  elCps.textContent=(elapsed>0.05?count/elapsed:0).toFixed(1);
+  elBar.style.width=Math.max(0,Math.min(100,left/dur*100))+'%';
+}
+function reset(){
+  count=0; running=false; finished=false; cancelAnimationFrame(raf);
+  elResult.hidden=true; elKey.classList.remove('done'); elSub.textContent=L.start;
+  render(dur);
+}
+function finish(){
+  running=false; finished=true; cancelAnimationFrame(raf);
+  var cps=count/dur;
+  elTime.textContent='0.0'; elCps.textContent=cps.toFixed(1); elBar.style.width='0%';
+  elKey.classList.add('done');
+  var prev=readBest(), isBest=!prev||count>prev.n;
+  if(isBest){ try{ localStorage.setItem(bestKey(),JSON.stringify({n:count,cps:+cps.toFixed(2)})); }catch(e){} }
+  var best=isBest?{n:count,cps:cps}:prev;
+  elRank.textContent=rankFor(cps);
+  elLine.textContent=L.result(count,dur,cps.toFixed(1))+(isBest&&prev?' · '+L.newbest:'');
+  elBest.textContent=L.best(best.n,(+best.cps).toFixed(1));
+  elResult.hidden=false;
+}
+function tick(){
+  if(!running) return;
+  var left=dur-(performance.now()-startAt)/1000;
+  if(left<=0){ render(0); finish(); return; }
+  render(left); raf=requestAnimationFrame(tick);
+}
+function press(){
+  if(finished) return;
+  if(!running){ running=true; startAt=performance.now(); elSub.textContent=L.go; raf=requestAnimationFrame(tick); }
+  count++; clickSound();
+  elCount.textContent=count;
+  elKey.classList.add('down'); setTimeout(function(){ elKey.classList.remove('down'); },60);
+}
+elKey.addEventListener('pointerdown',function(e){ e.preventDefault(); press(); });
+elKey.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'||e.key===' '){ e.preventDefault(); if(!e.repeat) press(); }
+});
+document.querySelectorAll('.sc-dur').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.sc-dur').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); dur=parseInt(b.getAttribute('data-dur'),10); reset();
+  });
+});
+document.getElementById('sc-again').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body></html>

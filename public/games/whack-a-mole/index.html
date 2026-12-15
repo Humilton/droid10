@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whack-a-Mole 打地鼠 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/whack-a-mole/"><meta property="og:type" content="website"><meta property="og:title" content="Whack-a-Mole 打地鼠 - Free Online Game | droid10"><meta property="og:description" content="Thirty seconds, nine holes, and moles that won&#x27;t sit still. How many can you whack?"><meta property="og:url" content="https://droid10.com/games/whack-a-mole/"><meta property="og:image" content="https://droid10.com/images/whack-a-mole.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Whack-a-Mole", "alternateName": "打地鼠", "description": "Thirty seconds, nine holes, and moles that won't sit still. How many can you whack?", "url": "https://droid10.com/games/whack-a-mole/", "image": "https://droid10.com/images/whack-a-mole.jpg", "genre": "Arcade", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Thirty seconds, nine holes, and moles that won&#x27;t sit still. How many can you whack?">
+<link rel="stylesheet" href="../../styles.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag()
+{dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');
+</script>
+<style>
+:root{color-scheme:light dark;--brown:#5a3d0a;--soft:rgba(90,61,10,.65);--gold:#ffd24a;--gold2:#ffc933;--goldD:#c98a12;--shadow:rgba(60,70,50,.16);--blue:#0071e3;--halo:0 0 3px #fffdf5,0 0 7px #fffdf5,0 0 12px rgba(255,253,245,.9)}
+html,body{overscroll-behavior-y:none;overflow-x:clip}
+html.ingame,html.ingame body{overflow:hidden;height:100%}
+body{margin:0;background:#f6f1d6;color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.bg{position:fixed;inset:0;z-index:0;background:#f6f1d6 url(images/bg-whack-a-mole.webp) center/cover no-repeat}
+@media (prefers-color-scheme:dark)
+{.bg::after{content:"";position:absolute;inset:0;background:rgba(10,14,8,.45)}}
+.hide{display:none!important}
+.app{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 12px 24px;box-sizing:border-box;display:flex;flex-direction:column}
+#gamePage{height:100vh;height:100dvh;padding-bottom:8px;overflow:hidden}
+.b{min-width:0;min-height:0;margin:0;padding:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}/* top bar: transparent, floats on the scene */
+header.top{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0;align-self:stretch;width:100%;max-width:none;box-sizing:border-box;padding:8px 0 0;min-height:48px;height:auto;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.top .back{color:var(--brown);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap;text-shadow:var(--halo)}
+.top .name{position:absolute;left:50%;top:calc(50% + 4px);transform:translate(-50%,-50%);max-width:calc(100% - 340px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800;color:var(--brown);text-shadow:var(--halo);pointer-events:none}
+.lvTop .name{max-width:calc(100% - 420px);font-size:17px}
+.rt{display:flex;align-items:center;gap:6px}
+.top .auth-area [data-auth-action="register"]{display:none}
+.coin{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 4px;box-sizing:border-box;border-radius:999px;border:2px solid #8a5a14;background:linear-gradient(180deg,#ffe58a,#ffc933);font-weight:800;font-size:15px;color:var(--brown)}
+.coin img{width:20px;height:20px}
+.ib{width:38px;height:38px;min-width:36px;min-height:36px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid rgba(201,138,18,.55);display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--brown);text-shadow:var(--halo)}
+.ib img{width:22px;height:22px}
+@media (max-width:480px){header.top{margin-bottom:38px}.top .name{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+@media (max-width:600px){.lvTop{margin-bottom:38px}.lvTop .name{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* levels page */
+.endless{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:42px;padding:6px 16px 6px 10px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:3px solid var(--goldD);font-weight:800;font-size:15px;color:var(--brown)}
+.endless img{width:26px;height:26px}.endless small{font-size:11px;font-weight:700;color:var(--soft)}
+.tier{--c:#9fcf8f;--h:linear-gradient(180deg,#d8ecd2,#c3dccd)}
+.tier.y{--c:#ffc933;--h:linear-gradient(180deg,#ffe58a,#ffd24a)}.tier.o{--c:#ff9a6a;--h:linear-gradient(180deg,#ffd0b5,#ffb08a)}
+.tier h3{display:flex;justify-content:space-between;align-items:center;margin:16px 08px;padding:5px 12px;border-radius:999px;background:var(--h);font-size:14px;font-weight:800}
+.tier h3 small{font-size:11px;font-weight:700;color:var(--soft)}
+.lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lv{min-width:0;box-sizing:border-box;background:#fff;border:2px solid var(--c);border-radius:16px;padding:6px 2px 5px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 2px 6px var(--shadow)}
+.lv:active{transform:translateY(1px)}
+.ln{font-size:20px;line-height:1.1}
+.lname{font-size:10px;line-height:1.15;height:23px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:700;word-break:break-word}
+.sr{display:flex;gap:1px;height:13px}.sr img{width:12px;height:12px}.sr
+img.off{filter:grayscale(1);opacity:.35}
+.lv small{font-size:9px;line-height:1.25;height:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lv.lock{background:rgba(255,255,255,.55);border-color:rgba(90,61,10,.2);box-shadow:none;cursor:default;color:rgba(90,61,10,.45)}
+.lv .lk{width:24px;height:24px;margin:2px 0 1px}
+/* game page */
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hud{display:flex;align-items:center;gap:12px;text-shadow:var(--halo)}
+.hud small{display:block;font-size:11px;font-weight:700;line-height:13px;color:var(--brown)}
+.hud b{font-size:24px;line-height:28px;font-variant-numeric:tabular-nums}
+.hud i{font-style:normal;font-size:14px;font-weight:800}
+.tbox{flex:1;min-width:0}.tbox .tl{display:flex;align-items:baseline;gap:6px}.tbox
+b{font-size:18px;line-height:20px}
+.bar{height:10px;border-radius:999px;background:rgba(90,61,10,.18);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.bwrap{position:relative;margin:0 auto;aspect-ratio:1;width:min(100%,max(220px,calc(100vh - 300px)));width:min(100%,max(220px,calc(100dvh - 300px)))}
+.board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3%;padding:0;border:0;border-radius:0;box-shadow:none;background:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.board.shake{animation:shk .15s}@keyframes shk{25%{transform:translateX(-6px)}75% {transform:translateX(6px)}}
+.hole{position:relative;touch-action:none;cursor:pointer;min-width:0}
+.pit{position:absolute;left:4%;right:4%;bottom:6%;height:40%;box-sizing:border-box;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#2a1808 0 55%,#4a2d12 100%);border:4px solid #9b6a35;z-index:1}
+.hole.bomb .pit{border-color:#e0594b;box-shadow:0 0 0 2px #e0594b}
+.clip{position:absolute;left:0;right:0;top:0;bottom:26%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.m{height:100%;width:auto;aspect-ratio:1;object-fit:contain;transform:translateY(105%);transition:transform .12s ease-out;-webkit-user-drag:none}
+.m.up{transform:none}.m.bad{height:60%;background:#8b5a2b;border-radius:50%}
+.hammer{position:absolute;left:50%;top:50%;width:70%;z-index:5;pointer-events:none;animation:hm .26s ease-in forwards}
+@keyframes hm{0%{opacity:0;transform:translate(-50%,-130%) rotate(-45deg)}35% {opacity:1}70%{opacity:1;transform:translate(-50%,-50%) rotate(10deg)}100% {opacity:0;transform:translate(-50%,-50%) rotate(10deg)}}
+.spark{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;z-index:6;pointer-events:none;animation:sp .55s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.float{position:absolute;left:50%;top:38%;z-index:7;pointer-events:none;white-space:nowrap;font-size:26px;font-weight:900;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 var(--goldD),0 0 6px rgba(90,61,10,.6);transform:translateX(-50%);animation:rise .8s ease-out forwards}
+.float.gold{color:#ffd24a;text-shadow:0 2px 0 #7a4e00,0 0 6px #7a4e00}.float.bad{color:#ff6b57;text-shadow:0 2px 0 #5a1a12,0 0 6px #fff}
+.float.combo{top:2%;font-size:18px;color:#fff3c4}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20% {opacity:1;transform:translate(-50%,0) scale(1.1)}100% {opacity:0;transform:translate(-50%,-50px)}}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:8;background:transparent;pointer-events:none}
+.startbtn{pointer-events:auto;width:190px;height:60px;border-radius:20px;background:var(--blue);color:#fff;font-size:21px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.items{display:flex;gap:10px}
+.item{flex:1;position:relative;min-height:50px;box-sizing:border-box;background:#fff;border:2px solid var(--gold2);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--brown)}
+.item .it-p{display:flex;align-items:center;gap:3px;font-size:13px}
+.item.poor{background:#e9e4d2;opacity:.75}.item.poor .it-p{color:#d33}
+.item.on{background:#fff3c4;border-color:var(--goldD)}
+.it-t{position:absolute;top:2px;right:8px;font-size:11px;color:var(--goldD)}
+.tip{margin:0;text-align:center;font-size:12px;font-weight:700;line-height:1.35;text-shadow:var(--halo)}
+/* modals */
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(40,30,10,.45)}
+.card{position:relative;width:min(340px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;color:var(--brown);border-radius:24px;padding:22px18px 18px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:24px}
+.card p{margin:0;font-size:14px;line-height:1.5;color:var(--soft);white-space:pre-line;text-align:left}
+.btn{width:100%;min-height:50px;border-radius:999px;font-size:17px;font-weight:800;color:var(--brown)}
+.btn.pri{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--goldD)}
+.btn.sec{background:#fff;border:2px solid var(--gold2)}
+.tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 16px;box-sizing:border-box;border-radius:999px;background:#f6f1d6;font-weight:800;font-size:16px;color:var(--brown)}
+.tg i{font-style:normal;padding:2px 12px;border-radius:999px;background:#c3dccd}.tg.off i{background:#e0d8c4;color:var(--soft)}
+.rows{display:flex;justify-content:center;gap:22px}.rows small{display:block;font-size:11px;font-weight:700;color:var(--soft)}.rows b{font-size:26px}
+.stars{display:flex;justify-content:center;gap:6px}
+.rs{width:52px;height:52px;filter:grayscale(1);opacity:.35;transform:scale(.8);transition:all .3s}
+.rs.lit{filter:none;opacity:1;transform:scale(1.15)}
+.nb{font-weight:900;color:var(--goldD);font-size:16px}
+.cn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800}.cn img{width:22px;height:22px}
+.cf{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(460px) rotate(540deg);opacity:0}}
+.card h2.pop{animation:pop .5s ease-out}@keyframes pop{0% {transform:scale(.5);opacity:0}70%{transform:scale(1.15)}100% {transform:scale(1);opacity:1}}
+</style></head><body>
+<div class="bg"></div>
+<main id="levelsPage" class="app">
+<header class="top lvTop"><a class="back" id="backLink" href="/games/" data-i18n="back">‹ All games</a><span class="name" data-i18n="title">Whack-a-Mole</span><div class="rt"><div class="auth-area"></div><span class="coin"><img src="images/ui/coin.webp" alt="●"><b class="coinN">0</b></span></div></header>
+<button class="b endless" type="button" data-act="endless"><img src="images/ui/trophy.webp" alt="🏆"><span data-i18n="endless">Endless Mode</span>
+<small id="eBest"></small></button>
+<div id="tiers"></div>
+</main>
+<main id="gamePage" class="app hide">
+<header class="top">
+<button class="b ib" type="button" data-act="pause" data-i18n-aria="pause" aria-label="Pause"><img src="images/ui/pause.webp" alt="II"></button>
+<span class="name" id="gname"></span>
+<div class="rt"><span class="coin"><img src="images/ui/coin.webp" alt="●"><b class="coinN">0</b></span><button class="b ib" type="button" data-act="mute" data-i18n-aria="mute" aria-label="Mute"><img id="muteImg" src="images/ui/sound-on.webp" alt="♪"></button></div>
+</header>
+<div class="stage">
+<div class="hud">
+<div><small data-i18n="score">Score</small><b id="score">0</b> <i id="target"></i>
+</div>
+<div class="tbox"><div class="tl"><small data-i18n="time">Time</small><b id="time">30</b></div><div class="bar"><i id="timeFill"></i></div></div>
+<div><small data-i18n="combo">Combo</small><b id="combo">0</b></div>
+<button class="b ib" type="button" data-act="help" data-i18n-aria="help" aria-label="Help">?</button>
+</div>
+<div class="bwrap"><div class="board" id="board"></div><div class="over" id="startOver"><button class="b startbtn" type="button" data-act="start" data-i18n="start">Start</button></div></div>
+<div class="items">
+<button class="b item" type="button" id="it_slow" data-act="slow"><span data-i18n="slow">Slow-Mo</span><span class="it-p"><img src="images/ui/coin.webp" alt="●" width="16" height="16"><b>10</b></span><span class="it-t"></span></button>
+<button class="b item" type="button" id="it_dbl" data-act="dbl"><span data-i18n="dbl">Double Score</span><span class="it-p"><img src="images/ui/coin.webp" alt="●" width="16" height="16"><b>15</b></span><span class="it-t"></span></button>
+</div>
+<p class="tip" data-i18n="tip"></p>
+</div>
+<div class="modal hide" id="pauseM"><div class="card"><h2 data-i18n="paused">Paused</h2>
+<button class="b btn pri" type="button" data-act="resume" data-i18n="resume">Resume</button>
+<button class="b btn sec" type="button" data-act="restart" data-i18n="restart">Restart</button>
+<button class="b btn sec" type="button" data-act="toLevels" data-i18n="backLv">Back to Levels</button>
+<button class="b tg" type="button" id="tgMusic" data-act="music"><span data-i18n="music">Music</span><i></i></button>
+<button class="b tg" type="button" id="tgSound" data-act="sound"><span data-i18n="sound">Sound</span><i></i></button></div></div>
+<div class="modal hide" id="helpM"><div class="card"><h2 data-i18n="helpTitle">How
+to play</h2><p data-i18n="helpText"></p><button class="b btn pri" type="button" data-act="helpClose" data-i18n="close">Close</button></div></div>
+<div class="modal hide" id="resM"><div class="card" id="resCard"></div></div>
+</main>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=4"></script></body></html>

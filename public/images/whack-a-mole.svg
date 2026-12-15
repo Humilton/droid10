@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><clipPath id="c"><rect x="330" y="140" width="140" height="92"/></clipPath></defs>
+  <rect width="800" height="450" fill="#e8f1fc"/>
+  <rect x="220" y="45" width="360" height="360" rx="48" fill="#ffffff"/>
+  <g fill="#c9ced8">
+    <ellipse cx="280" cy="105" rx="42" ry="32"/><ellipse cx="400" cy="105" rx="42" ry="32"/><ellipse cx="520" cy="105" rx="42" ry="32"/>
+    <ellipse cx="280" cy="225" rx="42" ry="32"/><ellipse cx="520" cy="225" rx="42" ry="32"/>
+    <ellipse cx="280" cy="345" rx="42" ry="32"/><ellipse cx="400" cy="345" rx="42" ry="32"/><ellipse cx="520" cy="345" rx="42" ry="32"/>
+  </g>
+  <ellipse cx="400" cy="225" rx="46" ry="35" fill="#a9b0bf"/>
+  <g clip-path="url(#c)">
+    <circle cx="370" cy="184" r="11" fill="#b87d52"/><circle cx="430" cy="184" r="11" fill="#b87d52"/>
+    <ellipse cx="400" cy="212" rx="34" ry="40" fill="#c8915f"/>
+    <circle cx="388" cy="204" r="4.5" fill="#2b2b2b"/><circle cx="412" cy="204" r="4.5" fill="#2b2b2b"/>
+    <ellipse cx="400" cy="218" rx="8" ry="6" fill="#f28b9b"/>
+  </g>
+  <path d="M356 228 A44 30 0 0 0 444 228" fill="none" stroke="#c9ced8" stroke-width="6" stroke-linecap="round"/>
+</svg>

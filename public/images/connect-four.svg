@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs><pattern id="holes" x="218" y="69" width="52" height="52" patternUnits="userSpaceOnUse"><circle cx="26" cy="26" r="21" fill="#dbe9fb"/></pattern></defs>
+<rect width="800" height="450" fill="#f2f2f7"/>
+<rect x="204" y="65" width="392" height="336" rx="30" fill="#000" opacity=".08"/>
+<rect x="204" y="57" width="392" height="336" rx="30" fill="#0071e3"/>
+<rect x="218" y="69" width="364" height="312" fill="url(#holes)"/>
+<g fill="#ffcc00">
+<circle cx="244" cy="355" r="21"/><circle cx="348" cy="355" r="21"/><circle cx="400" cy="355" r="21"/>
+<circle cx="400" cy="303" r="21"/><circle cx="452" cy="303" r="21"/><circle cx="452" cy="251" r="21"/>
+</g>
+<g fill="#ff3b30">
+<circle cx="452" cy="355" r="21"/><circle cx="556" cy="355" r="21"/>
+</g>
+<g fill="#ff3b30" stroke="#fff" stroke-width="4">
+<circle cx="296" cy="355" r="21"/><circle cx="348" cy="303" r="21"/><circle cx="400" cy="251" r="21"/><circle cx="452" cy="199" r="21"/>
+</g>
+</svg>

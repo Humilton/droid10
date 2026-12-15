@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reversi 黑白棋 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/reversi/"><meta property="og:type" content="website"><meta property="og:title" content="Reversi 黑白棋 - Free Online Game | droid10"><meta property="og:description" content="Outflank your opponent and flip their discs on the 8x8 board. Play against the computer or a friend; the most discs at the end wins."><meta property="og:url" content="https://droid10.com/games/reversi/"><meta property="og:image" content="https://droid10.com/images/reversi.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Reversi", "alternateName": "黑白棋", "description": "Outflank your opponent and flip their discs on the 8x8 board. Play against the computer or a friend; the most discs at the end wins.", "url": "https://droid10.com/games/reversi/", "image": "https://droid10.com/images/reversi.jpg", "genre": "Strategy", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Outflank your opponent and flip their discs on the 8x8 board. Play against the computer or a friend; the most discs at the end wins.">
+<link rel="stylesheet" href="../../styles.css"><style>
+html,body{overscroll-behavior-y:none;overflow-x:clip}
+html{background:#f6f1d6}
+[hidden]{display:none!important}
+canvas{background:transparent}
+body{margin:0;padding:0;display:block;min-height:0;background:transparent;color:#5a3d0a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.rv-bg{position:fixed;inset:0;z-index:-1;background:#f6f1d6 url(images/bg-reversi.webp) center/cover no-repeat}
+@media(prefers-color-scheme:dark){.rv-bg::after{content:"";position:absolute;inset:0;background:rgba(20,16,6,.45)}}
+.rv-page{position:relative;z-index:1;min-height:100dvh}
+.rv-col{width:100%;max-width:500px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box}
+.rv-top{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0;align-self:stretch;width:100%;box-sizing:border-box;height:52px;padding:0 8px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rv-top .rv-ttl,.rv-back,.rv-status #status,.rv-rec,.rv-banner,.rv-sub{text-shadow:0 0 6px #fffdf5,0 0 3px #fffdf5,0 0 10px #fffdf5}
+.rv-ttl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 330px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:15px;color:#5a3d0a}
+.rv-back{color:#5a3d0a;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+.rv-r{display:flex;align-items:center;gap:6px;min-width:0}
+.rv-top .auth-area{display:flex;align-items:center;gap:6px;margin:0;min-width:0}
+.rv-top .auth-area [data-auth-action="register"]{display:none}
+.rv-top .auth-area button,.rv-top .auth-area a{font-size:13px;font-weight:700;padding:6px 12px;min-height:0;min-width:0;border-radius:999px;border:2px solid #ffc933;background:rgba(255,255,255,.7);color:#5a3d0a;cursor:pointer;text-decoration:none}
+.rv-coin{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 4px;box-sizing:border-box;border-radius:999px;border:2px solid #8a5a12;background:linear-gradient(180deg,#ffe58a,#ffc933);color:#5a3d0a;font-weight:900;font-size:15px;white-space:nowrap}
+.rv-coin img{width:22px;height:22px;display:block}
+.rv-ib{width:40px;height:40px;min-width:36px;min-height:36px;border-radius:50%;border:2px solid #ffc933;background:rgba(255,255,255,.75);color:#5a3d0a;font-size:19px;font-weight:800;line-height:1;padding:0;box-shadow:none;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rv-top .rv-ib{background:rgba(255,255,255,.55);border-color:rgba(201,138,18,.6)}
+.rv-ib img,.rv-ico{width:24px;height:24px;display:block}
+.rv-btn{display:block;width:100%;min-height:48px;border-radius:999px;border:0;padding:0 18px;font-size:17px;font-weight:800;color:#5a3d0a;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent}
+.rv-pri{background:linear-gradient(180deg,#ffd24a,#ffc933);border-bottom:4px solid #c98a12;box-shadow:0 4px 12px rgba(201,138,18,.3)}
+.rv-sec{background:#fff;border:2px solid #ffc933}
+.rv-wrap{padding:0 16px 40px}
+.rv-banner{font-size:44px;font-weight:900;letter-spacing:-1px;text-align:center;margin:8px 0 4px;color:#5a3d0a;line-height:1.1}
+.rv-sub{text-align:center;margin:0 6px 18px;font-size:14px;line-height:1.45;color:#5a3d0a}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rv-mc{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;min-height:150px;padding:14px 8px 12px;box-sizing:border-box;background:#fff;color:#5a3d0a;border:3px solid;border-radius:20px;box-shadow:0 2px 8px rgba(60,70,50,.13);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rv-mc:active{transform:translateY(1px)}
+.rv-m-easy{border-color:#8fbf7f}.rv-m-easy .rv-mn{color:#6f8a64}
+.rv-m-normal{border-color:#ffc933}.rv-m-normal .rv-mn{color:#c98a12}
+.rv-m-hard{border-color:#ff7a45}.rv-m-hard .rv-mn{color:#e0594b}
+.rv-m-2p{border-color:#8a5a12}.rv-m-2p .rv-mn{color:#5a3d0a}
+.rv-mn{font-size:20px;font-weight:900}
+.rv-md{font-size:12px;line-height:1.3;color:rgba(90,61,10,.75)}
+.rv-ms{display:flex;gap:2px;align-items:center;min-height:24px;font-size:12px;font-weight:700}
+.rv-mb{margin-top:auto;font-size:11px;color:rgba(90,61,10,.75);display:flex;align-items:center;gap:3px;min-height:16px}
+.rv-mb img{width:16px;height:16px}
+.rv-st{width:22px;height:22px;display:inline-block;font-size:20px;line-height:22px;color:#ffc933}
+.rv-st.dim{filter:grayscale(1);opacity:.35}
+.rv-st.pop{animation:rvpop .45s ease-out}
+@keyframes rvpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.5)}100%{transform:scale(1);opacity:1}}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.rv-foot .rv-btn{width:auto;min-width:150px}
+.rv-tot{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 14px;border-radius:999px;background:#fff;border:2px solid #ffc933;font-weight:900;font-size:16px;color:#5a3d0a}
+.rv-tot img{width:22px;height:22px}
+/* game page */
+.rv-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;margin-top:4px}
+.rv-score{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #ffc933;font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#5a3d0a}
+#score{box-shadow:none}
+.rv-score b{font-weight:900;font-size:28px;min-width:1ch;color:#c98a12}
+.rv-score .sl{color:#5a3d0a;font-weight:400;font-size:22px}
+.rv-score .dot{width:18px;height:18px;border-radius:50%;display:inline-block;flex:none}
+.rv-score .dot.b{background:#111827;box-shadow:0 0 0 1.5px rgba(90,61,10,.5)}
+.rv-score .dot.w{background:#f8fafc;box-shadow:0 0 0 1.5px rgba(90,61,10,.5)}
+.rv-btns{display:flex;gap:8px}
+.rv-rec{margin:4px 12px 0;font-size:12px;font-weight:700;color:#5a3d0a;line-height:1.4;text-align:center}
+.rv-bw{position:relative;width:min(calc(100% - 24px),max(220px,calc(100dvh - 290px)));margin:8px auto 0;touch-action:none}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#166534;padding:6px;border-radius:14px;aspect-ratio:1/1;box-sizing:border-box;touch-action:none;width:100%}
+.rev-cell{background:#15803d;border:1px solid #14532d;border-radius:8px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;position:relative;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.rev-cell:disabled{cursor:default;opacity:1}
+.rev-cell.selected{box-shadow:inset 0 0 0 3px #ffd24a,0 0 8px 2px rgba(255,210,74,.95);z-index:1}
+.rev-cell.last::after{content:"";position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#ffd24a;box-shadow:0 0 0 2px #c98a12}
+.rev-cell .disc{width:78%;height:78%;border-radius:50%;display:block}
+.rev-cell .disc.black{background:#111827;box-shadow:inset -3px -4px 6px rgba(255,255,255,.25),inset 3px 4px 6px rgba(0,0,0,.6)}
+.rev-cell .disc.white{background:#f8fafc;box-shadow:inset -3px -4px 6px rgba(0,0,0,.25),inset 3px 4px 6px rgba(255,255,255,.9)}
+.rev-cell .disc.flip{animation:rvflip .6s ease both;animation-delay:var(--d,0ms)}
+.rev-cell .disc.drop{animation:rvdrop .25s ease-out both}
+@keyframes rvflip{0%{transform:perspective(220px) rotateY(90deg) scale(.85)}55%{transform:perspective(220px) rotateY(0) scale(1.14);filter:drop-shadow(0 0 7px #ffd24a) drop-shadow(0 0 3px #ffd24a)}100%{transform:none;filter:none}}
+@keyframes rvdrop{from{transform:scale(.3);opacity:.2}to{transform:none;opacity:1}}
+.rev-cell .hint-dot{width:34%;height:34%;border-radius:50%;background:#ffd24a;display:block;box-shadow:0 0 0 2px #fff6c9,0 0 10px 3px rgba(255,210,74,.9)}
+.rv-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.rv-start button{pointer-events:auto;width:190px;height:60px;min-height:0;min-width:0;border-radius:20px;border:0;background:#0071e3;color:#fff;font-size:21px;font-weight:700;padding:0;box-shadow:0 8px 22px rgba(0,113,227,.35);cursor:pointer}
+.rv-ovl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}
+.rv-ovbox{pointer-events:auto;background:#fff;border:2px solid #ffc933;border-radius:20px;padding:12px 16px;width:min(78%,260px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 24px rgba(60,40,0,.3);color:#5a3d0a}
+.rv-ovbox .t{font-size:22px;font-weight:900}
+.rv-ovbox .s{font-size:14px;font-weight:700}
+.rv-ovbox .stars{display:flex;gap:4px;min-height:26px}
+.rv-ovbox .stars .rv-st{width:26px;height:26px}
+.rv-ovbox .cn{font-size:13px;font-weight:800;color:#c98a12;text-align:center;line-height:1.3}
+.rv-ovbox .stk{font-size:12px;font-weight:700}
+.rv-ovbox .rv-btn{min-height:42px;font-size:15px;margin-top:4px}
+.rv-status{display:flex;margin:6px 12px 0;min-height:26px}
+.rv-status #status{flex:1 1 auto;margin:0;min-height:0;height:auto;text-align:center;font-size:15px;font-weight:800;color:#5a3d0a}
+.rv-float{position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:6;white-space:nowrap;pointer-events:none;font-size:28px;font-weight:900;color:#ffd24a;text-shadow:0 2px 0 #c98a12,0 0 10px #fff;animation:rvfloat 1.3s ease-out forwards}
+@keyframes rvfloat{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+.rv-mask{position:fixed;inset:0;z-index:50;background:rgba(90,61,10,.38);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.rv-pcard{background:#fff;color:#5a3d0a;border-radius:24px;padding:20px;width:min(100%,330px);max-height:88dvh;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(60,40,0,.3)}
+.rv-pcard h2{margin:0 0 2px;text-align:center;font-size:22px;font-weight:900;color:#5a3d0a}
+.rv-pcard p{margin:0;font-size:13px;line-height:1.45;color:#5a3d0a}
+.rv-trow{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;padding:2px 4px}
+.rv-sw{width:52px;height:30px;min-width:0;min-height:0;border-radius:999px;border:0;background:#d8d2bd;position:relative;padding:0;box-shadow:none;cursor:pointer}
+.rv-sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.rv-sw[aria-pressed="true"]{background:#6f8a64}
+.rv-sw[aria-pressed="true"]::after{left:25px}
+@media(max-width:480px){
+.rv-top{margin-bottom:38px}
+.rv-top .rv-ttl{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.rv-top .rv-ib{min-width:36px;min-height:36px}
+.rv-banner{font-size:38px}
+}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<script>function imgFb(i,t){var s=document.createElement('span');s.textContent=t;s.className=i.className;i.replaceWith(s);}</script></head><body>
+<div class="rv-bg"></div>
+
+<section id="modePage" class="rv-page"><div class="rv-col">
+<header class="rv-top"><a class="rv-back" href="/games/" data-i18n="back">‹ All games</a><span class="rv-ttl" data-i18n="title">Reversi</span>
+<div class="rv-r"><div class="auth-area"></div><span class="rv-coin"><img src="images/ui/coin.webp" alt="" onerror="imgFb(this,'●')"><b class="rv-cn">0</b></span></div></header>
+<div class="rv-wrap">
+<h1 class="rv-banner" data-i18n="title">Reversi</h1>
+<p class="rv-sub" data-i18n="desc">Outflank your opponent and flip their discs on the 8x8 board. Play against the computer or a friend; the most discs at the end wins.</p>
+<div id="modeGrid" class="rv-grid"></div>
+<div class="rv-foot"><button id="howBtn" class="rv-btn rv-sec" type="button" data-i18n="howTo">How to play</button><span class="rv-tot"><img src="images/ui/star.webp" alt="" onerror="imgFb(this,'★')"><b id="totStars">0</b>/6</span></div>
+</div></div></section>
+
+<section id="gamePage" class="rv-page" hidden><div class="rv-col">
+<header class="rv-top"><button id="pauseBtn" class="rv-ib" type="button" data-i18n-aria="pauseAria" aria-label="Pause"></button><span class="rv-ttl" id="gTitle"></span>
+<div class="rv-r"><span class="rv-coin"><img src="images/ui/coin.webp" alt="" onerror="imgFb(this,'●')"><b class="rv-cn">0</b></span><button id="muteBtn" class="rv-ib" type="button" data-i18n-aria="muteAria" aria-label="Sound"></button></div></header>
+<div class="rv-hud"><div id="score" class="rv-score"><span class="dot b" aria-hidden="true"></span><b id="blkN">2</b><span class="sl">/</span><span class="dot w" aria-hidden="true"></span><b id="whtN">2</b></div>
+<div class="rv-btns"><button id="restartBtn" class="rv-ib" type="button" data-i18n-aria="restartAria" aria-label="New game">↻</button><button id="modeBtn" class="rv-ib" type="button" aria-label="Switch mode">⇄</button><button id="helpBtn" class="rv-ib" type="button" data-i18n-aria="helpAria" aria-label="Help">?</button></div></div>
+<p id="record" class="rv-rec"></p>
+<div class="rv-bw" id="boardWrap"><div id="board" role="grid" aria-label="Reversi board" data-i18n-aria="boardAria"></div>
+<div class="rv-start" id="startWrap"><button id="startBtn" type="button" data-i18n="start">Start</button></div>
+<div class="rv-ovl" id="overlay" role="dialog" hidden><div class="rv-ovbox"><div class="t" id="ovTitle"></div><div class="s" id="ovScore"></div><div class="stars" id="ovStars"></div><div class="cn" id="ovCoins"></div><div class="stk" id="ovStreak"></div>
+<button id="againBtn" class="rv-btn rv-pri" type="button" data-i18n="again">Play Again</button><button id="backBtn2" class="rv-btn rv-sec" type="button" data-nosfx="1" data-i18n="backModes">Back to Modes</button></div></div></div>
+<div class="rv-status"><p id="status" aria-live="polite">Press Start</p></div>
+</div></section>
+
+<div class="rv-mask" id="pauseMenu" role="dialog" hidden><div class="rv-pcard"><h2 data-i18n="paused">Paused</h2>
+<button id="resumeBtn" class="rv-btn rv-pri" type="button" data-i18n="resume">Resume</button>
+<button id="pRestart" class="rv-btn rv-sec" type="button" data-i18n="restart">Restart</button>
+<button id="pBack" class="rv-btn rv-sec" type="button" data-nosfx="1" data-i18n="backModes">Back to Modes</button>
+<div class="rv-trow"><span data-i18n="music">Music</span><button id="swMusic" class="rv-sw" type="button" aria-pressed="true" data-i18n-aria="music" aria-label="Music"></button></div>
+<div class="rv-trow"><span data-i18n="sound">Sound</span><button id="swSound" class="rv-sw" type="button" aria-pressed="true" data-i18n-aria="sound" aria-label="Sound"></button></div></div></div>
+
+<div class="rv-mask" id="helpPanel" role="dialog" hidden><div class="rv-pcard"><h2 data-i18n="howTo">How to play</h2>
+<p data-i18n="h1">Place a disc so it traps your opponent's discs in a line — every trapped disc flips to your colour.</p>
+<p data-i18n="h2">Yellow dots show legal moves. If you have no move, your turn is skipped.</p>
+<p data-i18n="h3">When neither side can move, the side with more discs wins. You play Black.</p>
+<p data-i18n="h4">↻ starts a new game (scores are kept); ⇄ switches mode. PC: use the arrow keys to move and Enter to place.</p>
+<p data-i18n="h5">AI: Easy plays random legal moves; Normal prefers corners (+20), edges (+3), avoids squares next to corners (−8) and flips many; Hard looks two steps ahead.</p>
+<p data-i18n="h6">Stars: Easy 1, Normal 2, Hard 3 (first win only). Coins: win +10, first win another +5 per star, draw +2. 2 Players earns no stars or coins.</p>
+<p data-i18n="h7">Win 3 or more games in a row in one mode for a combo cheer.</p>
+<button id="helpClose" class="rv-btn rv-pri" type="button" data-i18n="gotIt">Got it</button></div></div>
+
+<script src="../../auth.js?v=10"></script>
+<script src="game.js?v=3"></script></body></html>

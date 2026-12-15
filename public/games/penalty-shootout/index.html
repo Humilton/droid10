@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Penalty Shootout 点球大战 - Free Online Game | droid10</title>
+<meta name="description" content="Pick your corner, time the power bar and beat the keeper. 50 levels across 5 stadiums plus endless mode — every kick counts."><link rel="canonical" href="https://droid10.com/games/penalty-shootout/"><meta property="og:type" content="website"><meta property="og:title" content="Penalty Shootout 点球大战 - Free Online Game | droid10"><meta property="og:description" content="Pick your corner, time the power bar and beat the keeper. 50 levels across 5 stadiums plus endless mode — every kick counts."><meta property="og:url" content="https://droid10.com/games/penalty-shootout/"><meta property="og:image" content="https://droid10.com/images/penalty-shootout.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Penalty Shootout", "alternateName": "点球大战", "description": "Pick your corner, time the power bar and beat the keeper. 50 levels across 5 stadiums plus endless mode — every kick counts.", "url": "https://droid10.com/games/penalty-shootout/", "image": "https://droid10.com/images/penalty-shootout.jpg", "genre": "Sports", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--gold:#ffd24a;--gold2:#ffc933;--gold-dark:#c98a12;--brown:#5a3d0a;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--green-dark:#6f8a64;--soft:rgba(90,61,10,.65);--shadow:rgba(60,70,50,.13)}
+*{box-sizing:border-box}
+html,body{overscroll-behavior-y:none;margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--brown);background:#0a1a12}
+[hidden]{display:none!important}
+#status{flex:none;font-size:38px;color:var(--brown)}
+canvas{background:transparent}
+#score{background:none;border:0;border-radius:0;padding:0;color:var(--brown)}
+.auth-area [data-auth-action="register"]{display:none}
+.ps-screen{position:fixed;inset:0}
+/* ---------- level map ---------- */
+#ps-map{overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fffdf5 0%,#f6f1d6 78%,#e9e2c0 100%)}
+#ps-map::before{content:"";position:fixed;top:-90px;right:-70px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,229,138,.55),rgba(255,229,138,0) 70%);pointer-events:none}
+.ps-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;padding:10px 16px;background:rgba(255,253,245,.92);backdrop-filter:blur(6px)}
+.ps-top a{color:var(--brown);font-weight:800;text-decoration:none;font-size:16px}
+.ps-wrap{max-width:560px;margin:0 auto;padding:6px 16px 60px;position:relative}
+.ps-ban{border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 4px 14px var(--shadow);background:#14532d}
+.ps-ban img{width:100%;height:100%;object-fit:cover;display:block}
+.ps-title{font-size:38px;font-weight:900;letter-spacing:-1px;text-align:center;margin:14px 0 2px}
+.ps-sub{text-align:center;color:var(--soft);font-size:15px;margin:0 0 12px}
+.ps-coinpill,.ps-hudcoin{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid var(--brown);border-radius:999px;padding:3px 12px 3px 6px;font-weight:900;color:var(--brown)}
+.ps-coinpill img,.ps-hudcoin img{width:22px;height:22px}
+.ps-coinpill{display:flex;width:max-content;margin:0 auto 12px}
+.ps-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:999px;cursor:pointer;font-size:18px;font-weight:800;color:var(--brown);margin:8px 0;font-family:inherit}
+.ps-primary{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gold-dark);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.ps-primary:active{transform:translateY(2px);border-bottom-width:2px}
+.ps-sec{background:#fff;border:2px solid var(--gold2);box-shadow:0 2px 8px var(--shadow)}
+.ps-dim{filter:grayscale(.8);opacity:.6}
+.ps-btn img{width:34px;height:34px}.ps-btn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.ps-btn small{font-size:12px;font-weight:700;opacity:.75}
+.ps-h{font-size:20px;font-weight:800;margin:24px 0 10px}
+.ps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ps-lv{position:relative;border-radius:18px;background:#fff;padding:10px 10px 8px;text-align:left;cursor:pointer;box-shadow:0 2px 8px var(--shadow);border:2px solid transparent;color:var(--brown);font-family:inherit;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;min-width:0}
+.ps-lv b{font-size:24px;grid-row:1/3;align-self:center}
+.ps-lv em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-lv small{font-size:11px;font-weight:700}
+.ps-lv .ps-st,.ps-lv svg{grid-column:1/3;margin-top:4px}
+.ps-st img,.ps-bigst img{width:20px;height:20px;filter:grayscale(1) opacity(.3)}.ps-st img.on,.ps-bigst img.on{filter:none}
+.ps-easy{border-color:var(--green)}.ps-easy small{color:var(--green-dark)}
+.ps-medium{border-color:var(--gold2)}.ps-medium small{color:var(--gold-dark)}
+.ps-hard{border-color:var(--orange)}.ps-hard small{color:var(--red)}
+.ps-lock{background:rgba(90,61,10,.07);color:rgba(90,61,10,.4);box-shadow:none}
+#ps-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:50;max-width:90vw;text-align:center}
+/* ---------- gameplay ---------- */
+#ps-game{background:#0a1a12;touch-action:none;display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
+#ps-stage{position:relative;height:100%;width:min(100vw,560px,calc(100dvh * .62));overflow:hidden;background:#0d3b22}
+#ps-cv{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;display:block}
+.ps-hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.7);background:none;border:0;box-shadow:none}
+.ps-hud button{pointer-events:auto}
+.ps-r1,.ps-r2{display:flex;align-items:center;gap:8px}
+.ps-r2{margin-top:6px;justify-content:space-between;font-weight:800;font-size:15px}
+.ps-ib{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.32);color:#fff;font-size:17px;font-weight:800;cursor:pointer;flex:none}
+.ps-pb{display:inline-block;width:4px;height:16px;background:#fff;border-radius:2px;margin:0 2px;vertical-align:-2px}
+#ps-lvn{flex:1;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-hudcoin{text-shadow:none;padding:2px 10px 2px 4px;font-size:15px}.ps-hudcoin img{width:20px;height:20px}
+#ps-dots{display:flex;gap:6px}
+#ps-dots i{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:transparent;display:block}
+#ps-dots i.goal{background:var(--gold);border-color:var(--gold)}#ps-dots i.miss{background:#8a8f98;border-color:#8a8f98}
+#ps-wind{font-weight:800;font-size:14px;color:#d6f0ff}
+.ps-banner{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:52px;font-weight:900;letter-spacing:1px;pointer-events:none;animation:psPop .3s ease-out}
+.ps-banner small{display:block;font-size:17px;margin-top:2px}
+.ps-banner.goal{color:#ffd24a;text-shadow:0 3px 0 #8a5a00,0 0 18px rgba(255,210,74,.8)}
+.ps-banner.bad{color:#d9c6c6;text-shadow:0 3px 0 #5a1d1d,0 0 14px rgba(0,0,0,.7)}
+@keyframes psPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.ps-bottom{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}
+.ps-bottom>*{pointer-events:auto}
+#ps-pus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ps-pu{display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:50px;border-radius:16px;border:2px solid var(--gold2);background:rgba(255,253,245,.96);color:var(--brown);cursor:pointer;text-align:left;font-family:inherit;min-width:0;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.ps-pu>img{width:30px;height:30px;flex:none}
+.ps-pu span{display:flex;flex-direction:column;min-width:0;line-height:1.2}.ps-pu b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-pu u{text-decoration:none;font-weight:800;font-size:13px;display:flex;align-items:center;gap:3px}.ps-pu u img{width:14px;height:14px}.ps-pu u.bad{color:var(--red)}
+.ps-pu.on{background:#ffe58a;border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(255,210,74,.7)}
+.ps-pu.dis{opacity:.5;filter:grayscale(.8);cursor:default}
+#ps-pend{min-height:16px;margin:5px 0 3px;text-align:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+#ps-bar{position:relative;height:16px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);margin-bottom:8px}
+#ps-mk{position:absolute;top:-6px;left:0;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#fff;border:2px solid var(--brown)}
+#ps-shoot{margin:0}.ps-shoot-w{display:block}
+#ps-shoot:disabled{background:#b9b9a8;border-bottom-color:#8d8d7c;box-shadow:none;color:#6d6d5c;cursor:default}
+#ps-keys{margin-top:6px;text-align:center;font-size:11px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px #000}
+@media(pointer:coarse){#ps-keys{display:none}}
+.ps-ov{position:absolute;inset:0;z-index:20;background:rgba(5,12,10,.72);display:flex;align-items:center;justify-content:center;padding:18px;touch-action:none}
+.ps-card{width:100%;max-width:360px;background:var(--paper);border-radius:26px;padding:20px 20px 14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);max-height:96%;overflow:auto}
+.ps-card h2{margin:4px 0 10px;font-size:28px}.ps-card p{margin:4px 0;font-size:16px}
+.ps-tr{width:84px;height:84px}
+.ps-bigst{display:flex;justify-content:center;gap:6px;margin:6px 0}.ps-bigst img{width:54px;height:54px;transition:transform .25s}.ps-bigst img.on{transform:scale(1.12)}
+.ps-tg{display:flex;gap:8px}.ps-tg .ps-btn{font-size:14px;min-height:46px}
+@media(prefers-reduced-motion:reduce){.ps-banner{animation:none}.ps-bigst img{transition:none}}
+@media(max-height:640px){.ps-pu{min-height:44px}.ps-banner{font-size:40px}}
+</style></head><body>
+<div id="ps-map" class="ps-screen">
+ <header class="ps-top"><a id="ps-home" href="/games/"></a><div class="auth-area"></div></header>
+ <div class="ps-wrap">
+  <div class="ps-ban"><img src="images/penalty-shootout.webp" alt=""></div>
+  <h1 class="ps-title" id="ps-t"></h1><p class="ps-sub" id="ps-s"></p>
+  <div class="ps-coinpill" id="ps-mc"></div>
+  <button id="ps-endless" class="ps-btn ps-primary" type="button"></button>
+  <div id="ps-worlds"></div>
+ </div>
+</div>
+<div id="ps-game" class="ps-screen" hidden>
+ <div id="ps-stage">
+  <canvas id="ps-cv"></canvas>
+  <div class="ps-hud">
+   <div class="ps-r1"><button class="ps-ib" id="ps-pausebtn" type="button" aria-label="Pause"><span class="ps-pb"></span><span class="ps-pb"></span></button><div id="ps-lvn"></div>
+    <div class="ps-hudcoin"><img src="images/icon-coin.webp" alt=""><span id="ps-coins">0</span></div><button class="ps-ib" id="ps-mute" type="button" aria-label="Mute">🔊</button></div>
+   <div class="ps-r2"><div id="ps-dots"></div><div id="ps-wind" hidden></div><div><span id="ps-score">0</span></div></div>
+  </div>
+  <div class="ps-banner" id="ps-banner" hidden></div>
+  <div class="ps-bottom">
+   <div id="ps-pus"></div><div id="ps-pend"></div>
+   <div id="ps-bar"><i id="ps-mk"></i></div>
+   <button class="ps-btn ps-primary" id="ps-shoot" type="button"></button>
+   <div id="ps-keys"></div>
+  </div>
+  <div class="ps-ov" id="ps-pause" hidden></div>
+  <div class="ps-ov" id="ps-res" hidden></div>
+ </div>
+</div>
+<div id="ps-toast" hidden></div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=2"></script>
+</body></html>

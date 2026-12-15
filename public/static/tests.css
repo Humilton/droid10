@@ -1,0 +1,149 @@
+/* 手机体检中心 /tests/ —— 与工具图标同调色：米底、深绿、金黄、墨色描边。
+   visual harmony, balanced composition, analogous palette, clear visual hierarchy,
+   value contrast, clean silhouettes, cohesive storybook style, readable at a glance,
+   palette discipline, color as information, consistency, negative space,
+   leading lines, rule of thirds. */
+:root{
+  --cream:#FAF6EC; --paper:#FFFDF6; --ink:#1F3A3A; --muted:#5C6B66;
+  --green:#1E7A46; --green-deep:#14532D; --gold:#F5B301; --gold-soft:#FDEFC3;
+  --line:#E7DFC9; --radius:18px; --side:264px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6}
+a{color:inherit}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none!important}
+
+/* ---------- 侧边栏（与全站统一：顶部五项 + 分割线 + 详细分类） ---------- */
+.ts-side{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(300px,86vw);
+  background:var(--paper);border-right:1px solid var(--line);
+  padding:14px 12px 24px;overflow-y:auto;transform:translateX(-105%);visibility:hidden;
+  transition:transform .25s ease,visibility .25s}
+.ts-side.open{transform:none;visibility:visible}
+.ts-side-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 10px}
+.ts-logo{font-size:20px;font-weight:800;text-decoration:none;letter-spacing:.02em}
+.ts-logo span{color:var(--green)}
+.ts-close{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  font-size:20px;cursor:pointer;color:var(--ink)}
+.ts-nav{display:flex;flex-direction:column;gap:2px}
+.ts-nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;
+  border-radius:12px;text-decoration:none;font-weight:600;font-size:15.5px}
+.ts-nav a:hover{background:#F3EDD8}
+.ts-nav a.active{background:var(--gold-soft);box-shadow:inset 3px 0 0 var(--gold)}
+.ts-nav a img{width:26px;height:26px;border-radius:7px;flex:none}
+.ts-nav a svg{width:26px;height:26px;flex:none}
+.ts-sep{height:1px;background:var(--line);margin:10px 6px}
+.ts-overlay{position:fixed;inset:0;z-index:40;background:rgba(31,58,58,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.ts-overlay.open{opacity:1;pointer-events:auto}
+
+/* ---------- 顶栏与主区 ---------- */
+.ts-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  min-height:56px;padding:8px 14px;background:rgba(250,246,236,.92);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ts-burger{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  font-size:19px;cursor:pointer;color:var(--ink);flex:none}
+.ts-top .ts-logo{font-size:18px}
+.ts-lang{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.ts-main{max-width:980px;margin:0 auto;padding:26px 16px 64px}
+.ts-hero{margin:6px 0 22px}
+.ts-hero h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0 0 8px;letter-spacing:.01em}
+.ts-hero p{margin:0;color:var(--muted);font-size:16px;max-width:42em}
+.ts-badge{display:inline-block;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;
+  border-radius:999px;padding:3px 11px;margin-bottom:12px;letter-spacing:.04em}
+
+/* ---------- 卡片与控件 ---------- */
+.ts-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;margin:0 0 18px;box-shadow:0 2px 10px rgba(31,58,58,.05)}
+.ts-card h2{margin:0 0 12px;font-size:20px}
+.ts-card p{margin:0 0 10px}
+.ts-muted{color:var(--muted);font-size:14.5px}
+.ts-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:11px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--green);
+  color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;
+  box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.ts-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.ts-btn.gold{background:var(--gold);color:var(--ink)}
+.ts-btn.ghost{background:#fff;color:var(--ink)}
+.ts-btn[disabled]{opacity:.45;pointer-events:none}
+.ts-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ts-status{margin-top:14px;padding:12px 16px;border-radius:12px;background:#F3EDD8;
+  font-size:15px;display:none}
+.ts-status.show{display:block}
+.ts-status.bad{background:#FBE3D5}
+.ts-big{font-size:clamp(40px,9vw,64px);font-weight:800;line-height:1.1;color:var(--green-deep)}
+.ts-meter{height:22px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.ts-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .06s linear}
+canvas.ts-stage{width:100%;display:block;border:2px solid var(--ink);border-radius:14px;background:#fff;touch-action:none}
+video.ts-stage{width:100%;display:block;border:2px solid var(--ink);border-radius:14px;background:#111}
+.ts-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.ts-kv div{background:#F7F1DE;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ts-kv b{display:block;font-size:19px;color:var(--green-deep)}
+.ts-kv span{font-size:13px;color:var(--muted)}
+.ts-steps{margin:0;padding-left:1.3em}
+.ts-steps li{margin:6px 0}
+input[type=range]{accent-color:var(--green);width:min(320px,70vw);height:32px}
+.ts-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.ts-swatch{width:56px;height:56px;border-radius:14px;border:2px solid var(--ink);cursor:pointer;padding:0}
+
+/* 触摸全屏 */
+.ts-touch-wrap{position:relative}
+.ts-touch-wrap .exit{display:none}
+.ts-touch-wrap.fs{position:fixed;inset:0;z-index:100;background:var(--paper);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ts-touch-wrap.fs canvas{width:100%;height:100%!important;border:0;border-radius:0}
+.ts-touch-wrap.fs .exit{display:block;position:absolute;top:18px;right:18px;width:52px;height:52px;
+  border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(31,58,58,.65);
+  color:#fff;font-size:24px;line-height:1;cursor:pointer;touch-action:none;z-index:2}
+
+/* 键盘 */
+.ts-kb{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding-bottom:4px}
+.ts-kb-row{display:flex;gap:6px;min-width:560px}
+.ts-key{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;
+  background:#fff;border:2px solid var(--ink);border-radius:10px;font-weight:700;font-size:13.5px;
+  box-shadow:0 3px 0 var(--ink);user-select:none;padding:2px}
+.ts-key.wide{flex:1.6}.ts-key.space{flex:5}
+.ts-key.hit{background:var(--gold)}
+.ts-key.done{background:var(--green);color:#fff}
+
+/* 体检中心卡片墙 */
+.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ts-tile{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;text-decoration:none;box-shadow:0 2px 10px rgba(31,58,58,.05);
+  transition:transform .12s,border-color .12s}
+.ts-tile:hover{transform:translateY(-2px);border-color:var(--gold)}
+.ts-tile svg{width:40px;height:40px;display:block;margin-bottom:10px}
+.ts-tile b{font-size:17px;display:block;margin-bottom:4px}
+.ts-tile span{color:var(--muted);font-size:14px;line-height:1.5;display:block}
+.ts-related{display:flex;flex-wrap:wrap;gap:8px}
+.ts-related a{border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:7px 14px;text-decoration:none;font-size:14px;font-weight:600}
+.ts-related a:hover{border-color:var(--gold);background:var(--gold-soft)}
+.ts-foot{color:var(--muted);font-size:13.5px;text-align:center;margin-top:34px}
+
+/* 全屏纯色 */
+.ts-full{position:fixed;inset:0;z-index:100;display:none;cursor:pointer;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.ts-full.show{display:block}
+.ts-full .exit{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.85);background:rgba(31,58,58,.65);color:#fff;
+  font-size:24px;line-height:1;cursor:pointer;touch-action:none}
+
+@media (min-width:1024px){
+  .ts-side{transform:none;visibility:visible;width:var(--side);transition:none}
+  .ts-burger,.ts-close,.ts-overlay,.ts-top .ts-logo{display:none}
+  .ts-top{margin-left:var(--side);border-bottom:0;background:transparent}
+  .ts-main{margin-left:var(--side);padding:14px 34px 72px}
+}
+@media (max-width:560px){
+  .ts-card{padding:18px 16px}
+  .ts-row .ts-btn{flex:1 1 42%;padding:11px 10px}
+}
+
+/* FAQ */
+.ts-faq details{border-top:1px solid var(--line);padding:12px 2px}
+.ts-faq details:first-of-type{border-top:0}
+.ts-faq summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.ts-faq p{margin:8px 0 2px;color:var(--muted);line-height:1.65}

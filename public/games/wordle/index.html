@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wordle 猜词 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/wordle/"><meta property="og:type" content="website"><meta property="og:title" content="Wordle 猜词 - Free Online Game | droid10"><meta property="og:description" content="Guess the hidden five-letter word in six tries. Green means right letter, right place; yellow means right letter, wrong place; grey means the letter is not in the word."><meta property="og:url" content="https://droid10.com/games/wordle/"><meta property="og:image" content="https://droid10.com/images/wordle.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Wordle", "alternateName": "猜词", "description": "Guess the hidden five-letter word in six tries. Green means right letter, right place; yellow means right letter, wrong place; grey means the letter is not in the word.", "url": "https://droid10.com/games/wordle/", "image": "https://droid10.com/images/wordle.jpg", "genre": "Word", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Guess the hidden five-letter word in six tries. Green means right letter, right place; yellow means right letter, wrong place; grey means the letter is not in the word.">
+<link rel="stylesheet" href="../../styles.css"><style>
+/* ---- tokens: warm paper + green + gold + brown ---- */
+:root{--bg:#fffdf5;--card:#fff;--text:#5a3d0a;--sub:#7a5f2e;--blue:#0071e3;--line:#eadfc4;--tbg:rgba(255,255,255,.8);--tbd:#d9ccae;--tfb:#9a8a62;--tfg:#5a3d0a;--key:#efe7cc;--keyfg:#5a3d0a;--gold:#ffd24a;--gold2:#ffc933;--golddark:#c98a12;--halo:#fff;--lock:rgba(90,61,10,.08);--n:548px;--min:200px;--kh:46px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#c7c7cc;--blue:#0a84ff;--line:#38383a;--tbg:#2c2c2e;--tbd:#48484a;--tfb:#98989d;--tfg:#f5f5f7;--key:#3a3a3c;--keyfg:#f5f5f7;--halo:#000;--lock:rgba(255,255,255,.1)}
+body::before{filter:brightness(.55)}}
+html,body{overscroll-behavior-y:none;overflow-x:clip}
+html{background:var(--bg)}
+[hidden]{display:none!important}
+/* shared styles.css traps: #status flex, canvas background (no canvas on this page: DOM board, rule not applicable), #score pill, button min sizes/colour */
+#status{flex:none}
+canvas{background:transparent}
+button{min-height:0;min-width:0;color:var(--text);font-family:inherit}
+body{margin:0;padding:0;max-width:none;display:block;background:transparent;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#fffdf5 url(images/bg-wordle.webp) center/cover no-repeat}
+@media (prefers-color-scheme:dark){body::before{background-color:#1a1710}}
+img{max-width:none}
+.wd-fb{font-weight:800}
+/* ---- shared bits ---- */
+.wd-halo{text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+.wd-coin{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 5px;border-radius:999px;border:2px solid #8a5a12;background:linear-gradient(180deg,#ffe58a,#ffc933);color:#5a3d0a;font-size:14px;font-weight:800;box-sizing:border-box;white-space:nowrap}
+.wd-coin img{width:20px;height:20px;display:block}
+.wd-gold,.wd-white{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-sizing:border-box;color:#5a3d0a}
+.wd-gold{border:0;border-bottom:4px solid var(--golddark);background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 6px 16px rgba(201,138,18,.3)}
+.wd-gold:active{transform:translateY(2px);border-bottom-width:2px}
+.wd-white{background:#fff;border:2px solid var(--gold2);box-shadow:0 2px 8px rgba(60,70,50,.13)}
+.wd-gold img{width:20px;height:20px}
+/* ---- level screen ---- */
+.wd-lscreen{min-height:100vh;min-height:100dvh}
+.wd-ltop{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;height:48px;margin:0;padding:0 10px;box-sizing:border-box;background:none;border:0;box-shadow:none;align-self:stretch}
+.wd-back{color:var(--text);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
+.wd-ttl{font-weight:800;margin:0;pointer-events:none;color:var(--text)}
+.wd-ltop .wd-ttl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px}
+.wd-rt{display:flex;align-items:center;gap:8px;margin-left:auto}
+.wd-ltop .auth-area{display:flex;align-items:center}
+.wd-ltop .auth-area [data-auth-action="register"]{display:none}
+.wd-lwrap{max-width:560px;margin:0 auto;padding:0 12px 30px;box-sizing:border-box}
+.wd-name{font-size:42px;line-height:1.1;font-weight:900;letter-spacing:-1px;text-align:center;margin:14px 0 6px;color:var(--text)}
+.wd-intro{max-width:440px;margin:0 auto 14px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--text);font-weight:600}
+.wd-eline{display:flex;justify-content:center;margin-bottom:6px}
+#endlessBtn.lock{background:#e9e2c8;border-bottom-color:#b9ad85;box-shadow:none;color:#6b5a30}
+.wd-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.wd-tier{grid-column:1/-1;font-size:14px;font-weight:800;margin:10px 2px 0;color:var(--text);text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+.wd-tier span{font-weight:600;font-size:12px;color:var(--sub);margin-left:4px}
+.wd-lv{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:7px 2px 6px;border-radius:14px;background:var(--card);color:var(--text);border:2px solid #5fae63;cursor:pointer;box-shadow:0 2px 8px rgba(60,70,50,.13);font:inherit;text-align:center;overflow:hidden}
+.wd-lv.y{border-color:#e0a82a}.wd-lv.o{border-color:#ff7a45}.wd-lv.r{border-color:#e0594b}
+.wd-lv:active{transform:scale(.97)}
+.wd-lv.lock{background:var(--lock);box-shadow:none;cursor:default;opacity:.7;border-color:transparent}
+.wd-lvn{font-size:18px;line-height:20px;font-weight:800;color:var(--text)}
+.wd-lvname{font-size:9.5px;line-height:11px;height:22px;font-weight:700;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;overflow-wrap:anywhere}
+.wd-lvs{display:flex;gap:0;justify-content:center;height:15px;align-items:center}
+.wd-lvs img{width:14px;height:14px;display:block}
+.wd-lvb{font-size:9.5px;line-height:11px;color:var(--sub);font-weight:700}
+.wd-sum{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:800;color:var(--text);text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+.wd-sum img{width:20px;height:20px}
+@media (min-width:520px){.wd-lvname{font-size:11px;line-height:13px;height:26px}.wd-lvs img{width:17px;height:17px}.wd-lvs{height:18px}.wd-lvb{font-size:11px}.wd-lvn{font-size:21px}}
+@media (max-width:380px){.wd-ltop .wd-ttl{display:none}.wd-name{font-size:36px}}
+/* ---- gameplay screen ---- */
+.wd-gscreen{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;max-width:500px;margin:0 auto;padding:0 10px 8px;box-sizing:border-box}
+.wd-gtop{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;margin:0;align-self:stretch;box-sizing:border-box;padding:0 2px;background:none;border:0;box-shadow:none;max-width:none}
+.wd-gtop .wd-ttl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 290px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+.wd-round{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;color:var(--text);font-weight:800}
+@media (prefers-color-scheme:dark){.wd-round{background:rgba(0,0,0,.4)}}
+.wd-round img{width:30px;height:30px;display:block}
+.wd-gtop .wd-coin{text-shadow:none}
+@media (max-width:480px){.wd-gtop{margin-bottom:38px}.wd-gtop .wd-ttl{top:calc(100% + 2px);transform:translateX(-50%);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+.wd-stack{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:0}
+.wd-hud{display:flex;align-items:center;gap:16px;height:40px}
+.wd-stat{display:flex;flex-direction:column;align-items:flex-start;padding:0;margin:0}
+.wd-stat small{font-size:11px;line-height:12px;color:var(--sub);font-weight:700;text-shadow:0 0 4px var(--halo)}
+#score,#best{font-size:28px;line-height:28px;font-weight:800;color:var(--text);background:none;border:0;padding:0;border-radius:0;text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+.wd-hud-btns{margin-left:auto;display:flex;gap:8px}
+.wd-ibtn{width:36px;height:36px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.6);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;cursor:pointer}
+@media (prefers-color-scheme:dark){.wd-ibtn{background:rgba(0,0,0,.45)}}
+.wd-info{display:flex;align-items:center;gap:6px;margin:4px 0 6px;font-size:13.5px;font-weight:700;color:var(--text);min-height:16px;text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+.wd-heart{width:16px;height:16px}
+.wd-board-wrap{position:relative;margin:0 auto;width:min(100%,max(var(--min),calc((100vh - var(--n)) / 1.22)));width:min(100%,max(var(--min),calc((100dvh - var(--n)) / 1.22)));touch-action:manipulation}
+#board{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);gap:6px;width:100%;aspect-ratio:5/6;container-type:inline-size}
+.tile{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-size:10.5cqw;font-weight:800;border:2px solid var(--tbd);border-radius:10px;background:var(--tbg);color:var(--tfg);text-transform:uppercase;box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tile.filled{border-color:var(--tfb)}
+.tile.current{border-color:var(--blue)}
+.tile.dead{opacity:.3}
+.tile.green{--c:#15803d;background:var(--c);border-color:var(--c);color:#fff}
+.tile.yellow{--c:#ca8a04;background:var(--c);border-color:var(--c);color:#fff}
+.tile.grey{--c:#334155;background:var(--c);border-color:var(--c);color:#fff}
+.tile.pop{animation:pop .14s ease-out}
+.tile.flip{animation:flip .5s ease both}
+.tile.shake{animation:shake .4s ease}
+.tile.bounce{animation:bounce .6s ease both}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes flip{0%{transform:perspective(400px) rotateX(0);background:var(--tbg);border-color:var(--tfb);color:var(--tfg)}49%{transform:perspective(400px) rotateX(90deg);background:var(--tbg);border-color:var(--tfb);color:var(--tfg)}50%{transform:perspective(400px) rotateX(90deg);background:var(--c);border-color:var(--c);color:#fff}100%{transform:perspective(400px) rotateX(0);background:var(--c);border-color:var(--c);color:#fff}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}65%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes kpop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes cf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(var(--dy)) rotate(720deg);opacity:0}}
+#startBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:60px;min-width:0;min-height:0;padding:0;border:0;border-radius:20px;background:var(--blue);color:#fff;font-size:21px;font-weight:700;box-shadow:0 8px 22px rgba(0,113,227,.35);cursor:pointer;z-index:2}
+#confetti{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:3}
+.cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf 1.6s ease-in forwards}
+/* result cards float over the lower board, never over HUD or status */
+.wd-end{position:absolute;left:50%;top:40%;transform:translateX(-50%);width:94%;z-index:5;background:var(--card);border:2px solid var(--gold2);border-radius:18px;padding:10px 12px;box-sizing:border-box;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.22);color:var(--text)}
+.wd-et{font-size:17px;font-weight:800}
+.wd-ea{font-size:24px;font-weight:900;letter-spacing:4px;margin:0 0 2px}
+.wd-es{font-size:12.5px;color:var(--sub);line-height:1.45;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
+.wd-es img{width:16px;height:16px}
+.wd-nb{color:#b45309;font-weight:800;font-size:13px}
+.wd-stars{display:flex;justify-content:center;gap:6px;margin:2px 0 3px}
+.wd-st{position:relative;width:34px;height:34px}
+.wd-st img{position:absolute;inset:0;width:34px;height:34px;transition:opacity .25s,transform .25s}
+.wd-st .on{opacity:0;transform:scale(.4)}
+.wd-st .on.lit{opacity:1;transform:scale(1)}
+.wd-btns{display:flex;gap:6px;margin-top:8px}
+.wd-btns button{flex:1;height:38px;padding:0 6px;font-size:13px;border-radius:12px}
+.wd-btns .wd-gold{border-bottom-width:3px}
+.wd-pbtn{height:36px;padding:0 16px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.wd-sbtn{height:36px;padding:0 16px;border:0;border-radius:12px;background:var(--key);color:var(--keyfg);font-size:14px;font-weight:700;cursor:pointer}
+/* modals */
+.wd-modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(60,40,10,.5);padding:12px;box-sizing:border-box}
+.wd-mcard{background:var(--card);color:var(--text);border-radius:22px;padding:18px;width:min(310px,100%);max-height:88vh;max-height:88dvh;overflow:auto;box-sizing:border-box;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.wd-mcard h3{margin:0 0 10px;font-size:19px;text-align:center;font-weight:800}
+.wd-mcard .wd-gold,.wd-mcard .wd-white{display:flex;width:100%;margin:8px 0}
+.wd-swrow{display:flex;align-items:center;justify-content:space-between;margin:10px 4px 2px;font-size:15px;font-weight:700}
+.wd-sw{position:relative;width:50px;height:28px;padding:0;border:0;border-radius:999px;background:#cfc6a8;cursor:pointer}
+.wd-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.wd-sw[aria-pressed="true"]{background:var(--gold2)}
+.wd-sw[aria-pressed="true"]::after{left:25px}
+#help .wd-mcard{font-size:13px;line-height:1.45;text-align:left}
+#help ul{margin:0 0 10px;padding-left:18px}
+#help li{margin-bottom:3px}
+#help .wd-pbtn{display:block;margin:0 auto}
+/* keyboard */
+#keyboard{margin-top:8px;touch-action:manipulation}
+.kb-row{display:flex;gap:5px;justify-content:center;margin-bottom:5px}
+.kb-row.r2{padding:0 5%}
+.kb-row button{flex:1;min-width:0;min-height:0;height:var(--kh);padding:0 1px;border:0;border-radius:9px;background:var(--key);color:var(--keyfg);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.kb-row button.wide{flex:1.55;font-size:12px}
+.kb-row button.green{background:#15803d;color:#fff}
+.kb-row button.yellow{background:#ca8a04;color:#fff}
+.kb-row button.grey{background:#334155;color:#fff}
+.kb-row button.kpop{animation:kpop .22s ease-out}
+.kb-row button:active{opacity:.75}
+.kb-row button:disabled{cursor:default}
+#keyboard.off button{opacity:.45}
+#status{margin-top:2px;text-align:center;font-size:13px;line-height:18px;min-height:18px;color:var(--text);font-weight:700;text-shadow:0 0 6px var(--halo),0 0 3px var(--halo)}
+#wdToast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;max-width:86vw;padding:10px 16px;border-radius:999px;background:#5a3d0a;color:#fff;font-size:14px;font-weight:700;text-align:center}
+@media (max-height:700px){:root{--n:410px;--min:190px;--kh:44px}.wd-gtop{height:40px}.kb-row{margin-bottom:4px}.wd-gscreen{padding-bottom:6px}}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script></head><body>
+
+<!-- ===== Level page (first screen) ===== -->
+<div id="levelScreen" class="wd-lscreen">
+<header class="wd-ltop"><a class="wd-back wd-halo" href="/games/" data-i18n="back">‹ All games</a><span class="wd-ttl wd-halo" data-i18n="title">Wordle</span>
+<div class="wd-rt"><div class="auth-area"></div><div class="wd-coin"><img src="images/ui/coin.webp" alt="" data-fb="¢"><span id="coinVal" class="wd-coinval">0</span></div></div></header>
+<main class="wd-lwrap">
+<h1 class="wd-name wd-halo" data-i18n="title">Wordle</h1>
+<p class="wd-intro wd-halo" data-i18n="intro">Guess the hidden five-letter word in six tries.</p>
+<div class="wd-eline"><button id="endlessBtn" class="wd-gold" type="button"></button></div>
+<div id="levelGrid" class="wd-grid"></div>
+<div id="levelSum" class="wd-sum"></div>
+</main>
+</div>
+
+<!-- ===== Gameplay page ===== -->
+<div id="gameScreen" class="wd-gscreen" hidden>
+<header class="wd-gtop">
+<button id="pauseBtn" class="wd-round" type="button" data-i18n-aria="pause" aria-label="Pause"><img src="images/ui/pause.webp" alt="" data-fb="II"></button>
+<span id="levelName" class="wd-ttl"></span>
+<div class="wd-rt"><div class="wd-coin"><img src="images/ui/coin.webp" alt="" data-fb="¢"><span class="wd-coinval">0</span></div><button id="muteBtn" class="wd-round" type="button" data-i18n-aria="mute" aria-label="Sound"></button></div>
+</header>
+<div class="wd-stack">
+<div class="wd-hud">
+<div class="wd-stat"><span id="score">0/6</span><small id="guessesLeft"></small></div>
+<div class="wd-stat"><span id="best">0</span><small data-i18n="best">Best streak</small></div>
+<div class="wd-hud-btns">
+<button id="restartBtn" class="wd-ibtn" type="button" data-i18n-aria="restart" aria-label="Restart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+<button id="helpBtn" class="wd-ibtn" type="button" data-i18n-aria="help" aria-label="Help">?</button>
+</div></div>
+<div class="wd-info"><span id="infoTxt"></span><svg id="fire" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" hidden><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.2" stroke-linejoin="round"/></svg><img id="wdHeart" class="wd-heart" src="images/ui/heart.webp" alt="" hidden data-fb="♥"></div>
+<div class="wd-board-wrap" id="wrap">
+<div id="board" data-i18n-aria="aboard" aria-label="Wordle board"></div>
+<button id="startBtn" type="button" data-i18n="start">Start</button>
+<div id="confetti"></div>
+<div id="endCard" class="wd-end" hidden><div class="wd-et" id="endTitle"></div><div class="wd-ea" id="endAnswer"></div><div class="wd-es" id="endTries"></div><div class="wd-es" id="endCoin"></div><div class="wd-es" id="endStats"></div><div class="wd-nb" id="endBest" hidden data-i18n="newBest">New best streak!</div><div class="wd-btns"><button id="newBtn" class="wd-gold" type="button" data-i18n="newRound">New round</button><button id="closeBtn" class="wd-white" type="button" data-i18n="close">Close</button></div></div>
+<div id="clearPanel" class="wd-end" hidden><div id="clearText"></div><div class="wd-btns"><button id="nextBtn" class="wd-gold" type="button"></button><button id="replayBtn" class="wd-white" type="button" data-i18n="replay">Replay</button><button id="levelsBtn" class="wd-white" type="button" data-i18n="toLevels">Back to Levels</button></div></div>
+</div>
+<div id="keyboard" data-i18n-aria="akb" aria-label="On-screen keyboard"></div>
+<div id="status"></div>
+</div>
+
+<div id="pauseMenu" class="wd-modal" hidden role="dialog"><div class="wd-mcard"><h3 data-i18n="paused">Paused</h3>
+<button id="resumeBtn" class="wd-gold" type="button" data-i18n="resume">Resume</button>
+<button id="pauseRestartBtn" class="wd-white" type="button" data-i18n="restartL">Restart</button>
+<button id="pauseLevelsBtn" class="wd-white" type="button" data-i18n="toLevels">Back to Levels</button>
+<div class="wd-swrow"><span data-i18n="music">Music</span><button id="musicTog" class="wd-sw" type="button" aria-pressed="true" data-i18n-aria="music" aria-label="Music"></button></div>
+<div class="wd-swrow"><span data-i18n="sound">Sound</span><button id="soundTog" class="wd-sw" type="button" aria-pressed="true" data-i18n-aria="sound" aria-label="Sound"></button></div>
+</div></div>
+<div id="help" class="wd-modal" hidden role="dialog"><div class="wd-mcard"><h3 id="helpTitle"></h3><ul id="helpList"></ul><button id="gotBtn" class="wd-pbtn" type="button" data-i18n="gotIt">Got it</button></div></div>
+</div>
+<div id="wdToast" hidden></div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=4"></script></body></html>

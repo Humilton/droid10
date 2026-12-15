@@ -1,0 +1,214 @@
+/* PlayMini — White light theme. Dependency-free, system fonts only, no external URLs. */
+:root{
+  --bg:#ffffff; --bg2:#f6f7f9; --panel:#ffffff; --panel-soft:#f6f7f9;
+  --text:#111827; --muted:#5b6472; --faint:#9aa3b2;
+  --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#eff4ff; --blue-line:#c7d7fe;
+  --hairline:#e5e7eb; --hairline-strong:#d1d5db;
+  --good:#15803d; --bad:#dc2626; --radius:18px; --radius-sm:14px;
+  --shadow:0 10px 30px rgba(17,24,39,.10); --shadow-sm:0 4px 16px rgba(17,24,39,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;color:var(--text);line-height:1.6;background:var(--bg);overscroll-behavior-y:auto;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,a{-webkit-tap-highlight-color:transparent}
+/* Page scroll must work on mobile: only the swipe/drag boards themselves
+   block scrolling. Everything else (game-area padding, banner, bar, footer)
+   uses pan-y so a vertical swipe scrolls the page. */
+main, .game-page{touch-action:pan-y}
+a{color:var(--blue)}
+header,main,footer{max-width:1120px;margin:0 auto;padding:0 20px}
+/* ---- Sticky site header (in normal flow, so it never covers controls) ---- */
+.site-head{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 20px;margin:0 auto;background:#ffffff;border-bottom:1px solid var(--hairline)}
+.logo{font-size:26px;font-weight:800;letter-spacing:-.4px;text-decoration:none;color:var(--text);white-space:nowrap}
+.logo span{color:var(--blue)}
+.tag{color:var(--muted);margin:0;font-size:14px}
+.top-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.top-nav a,.footer-nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+.top-nav a:hover,.footer-nav a:hover{background:var(--blue-soft);color:var(--blue-dark)}
+.top-nav a.active,.footer-nav a.active{background:var(--blue);color:#fff}
+.auth-area{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.auth-greeting{font-weight:700;color:var(--text);text-decoration:none}
+input[type=search],input[type=text],input[type=password],select{flex:1;min-width:210px;padding:14px 18px;border-radius:12px;border:1px solid var(--hairline-strong);background:#fff;color:var(--text);font-size:16px;outline:none;min-height:48px}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.18)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--bg2);border:1px solid var(--hairline);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.badge{background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+/* ---- Game pages ---- */
+.game-header{position:sticky;top:0;z-index:20;max-width:1120px;margin:0 auto;padding:12px 20px;
+  background:#ffffff;border-bottom:1px solid var(--hairline)}
+.game-header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.game-header-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.game-header-title{font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);font-weight:700}
+.related{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.related a{color:var(--blue-dark);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.related a:hover{background:var(--blue-soft)}
+.game-page{padding:28px 20px 48px}
+.game-page h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.02em;line-height:1.1;margin:18px 0 6px}
+.game-page h1+p{color:var(--muted);max-width:680px}
+.game-banner{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--hairline);border-radius:20px;margin:20px 0;box-shadow:var(--shadow-sm);background:var(--bg2)}
+.game-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg2);border:1px solid var(--hairline);border-radius:var(--radius);padding:14px;margin:20px 0}
+button,.btn{appearance:none;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:16px;padding:14px 22px;border-radius:12px;cursor:pointer;min-height:52px;min-width:52px;box-shadow:0 4px 14px rgba(37,99,235,.25);transition:transform .15s ease,filter .15s ease}
+button:hover{filter:brightness(1.07)}
+button:active{transform:scale(.97)}
+button.secondary{background:#fff;color:var(--text);border:1px solid var(--hairline-strong);box-shadow:none}
+button.auth-btn{background:#fff;color:var(--blue-dark);border:1px solid var(--blue-line);box-shadow:none;min-height:48px;padding:10px 16px}
+#score{font-weight:800;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-dark);border-radius:999px;padding:8px 14px}
+#status{color:var(--muted);font-weight:600}
+.game-area{background:#fff;border:1px solid var(--hairline);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:16px;touch-action:pan-y;box-shadow:var(--shadow-sm)}
+@media(max-width:640px){
+  .game-area::after{content:"↕ Swipe outside the board to scroll the page";color:var(--muted);font-size:13px;text-align:center}
+}
+canvas{max-width:100%;height:auto;background:#f8fafc;border:1px solid var(--hairline);border-radius:16px;display:block;touch-action:none}
+.board{touch-action:pan-y}
+.board{display:grid;gap:8px;width:100%;max-width:420px;margin:0 auto}
+.cell,.tile,.mole,.pad{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--bg2);border-radius:16px;font-size:24px;font-weight:800;cursor:pointer;user-select:none;min-height:56px;border:1px solid var(--hairline);transition:transform .12s ease,border-color .12s ease}
+.cell:hover,.tile:hover{border-color:var(--blue)}
+.cell:active,.tile:active,.mole:active,.pad:active{transform:scale(.96)}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.dpad button{width:64px;height:56px;padding:0}
+.dpad .spacer{background:transparent;box-shadow:none}
+.keys{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hint{color:var(--muted);text-align:center}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.letters button{min-width:48px;padding:12px}
+.word{font-size:clamp(28px,6vw,44px);letter-spacing:.3em;text-align:center}
+.segmented{display:inline-flex;background:var(--bg2);border:1px solid var(--hairline);border-radius:999px;padding:4px;gap:4px}
+.segmented button{background:transparent;color:var(--muted);box-shadow:none;min-height:48px}
+.segmented button.active,.segmented button[aria-pressed="true"]{background:var(--blue);color:#fff}
+/* ---- Footer ---- */
+footer{padding:32px 20px 44px;color:var(--muted);border-top:1px solid var(--hairline);background:var(--bg2)}
+.footer-nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.footer-note{font-weight:700;color:var(--text)}
+/* ---- Auth modal ---- */
+.auth-modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;background:rgba(17,24,39,.55)}
+.auth-modal.open{display:flex}
+.auth-dialog{background:#fff;border-radius:20px;box-shadow:var(--shadow);width:100%;max-width:420px;padding:24px;margin-top:8vh}
+.auth-dialog h2{margin:0 0 6px;font-size:24px}
+.auth-dialog p{color:var(--muted);margin:0 0 16px}
+.auth-dialog label{display:block;font-weight:700;margin:12px 0 6px}
+.auth-dialog input{width:100%}
+.auth-msg{min-height:24px;font-weight:700;margin:10px 0}
+.auth-msg.error{color:var(--bad)}
+.auth-msg.success{color:var(--good)}
+.auth-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.auth-row button{flex:1}
+.auth-note{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:640px){
+  header,main,footer{padding-left:16px;padding-right:16px}
+  button{box-shadow:none}
+  /* Headers are NOT sticky on phone: they scroll away, leaving the full
+     screen for the game, and the double sticky header no longer eats ~110px. */
+  .site-head,.game-header{position:static;padding:14px 16px 10px;gap:8px;background:#fff;border-bottom:1px solid var(--hairline)}
+  .site-head{flex-wrap:wrap}
+  .logo{font-size:21px;letter-spacing:-.3px}
+  .tag{display:none}
+  .auth-area{flex-wrap:nowrap;gap:6px;margin-left:auto}
+  button.auth-btn{min-height:40px;padding:8px 14px;font-size:14px;border-radius:999px}
+  .top-nav{order:3;flex:0 0 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:2px;margin:10px -16px 0;padding:0 16px}
+  .top-nav::-webkit-scrollbar{display:none}
+  .top-nav a{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:10px 10px;font-size:15px;font-weight:600;color:var(--muted);border-radius:0}
+  .top-nav a:hover{background:transparent;color:var(--text)}
+  .top-nav a.active{color:var(--blue-dark);background:transparent;box-shadow:inset 0 -2px 0 var(--blue)}
+  .game-header-top{flex-wrap:wrap}
+  .game-header-top .top-nav{margin:10px -16px 0}
+  .back{background:transparent;border:0;box-shadow:none;padding:8px 0;color:var(--blue-dark)}
+  .game-header-sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+  .game-header-sub::-webkit-scrollbar{display:none}
+  .game-header-title{font-size:15px}
+  .related{flex-wrap:nowrap;white-space:nowrap;font-size:13px}
+  .related a{flex:0 0 auto;background:var(--bg2);border-radius:999px}
+  .meta .pill{background:var(--bg2);border:0}
+  /* Game page: flat bar, full-width Start, status on its own line */
+  .game-page{padding:20px 16px 40px}
+  .game-page h1{font-size:28px;line-height:1.15;margin:14px 0 6px}
+  .game-page h1+p{font-size:15px;line-height:1.6}
+  .game-banner{margin:14px 0;border-radius:16px;box-shadow:none;aspect-ratio:21/9;object-fit:cover;max-height:160px}
+  .game-bar{padding:12px;gap:8px;background:#fff;box-shadow:none}
+  .game-bar button{flex:1 1 40%;min-height:48px;border-radius:12px}
+  #score{border:0}
+  #status{flex:0 0 100%;text-align:center;font-size:13px}
+  .game-area{padding:16px 12px;gap:12px;border-radius:20px;box-shadow:none}
+  .cell,.tile{font-size:20px;border-radius:12px}
+  .board{gap:6px}
+  .dpad{grid-template-columns:repeat(3,56px);gap:8px}
+  .dpad button{width:56px;height:52px;background:#fff;color:var(--blue-dark);border:1px solid var(--blue-line);box-shadow:none}
+  .letters button{min-width:44px}
+  .hint{font-size:13px}
+  footer{padding:24px 16px 32px}
+  .footer-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px 12px;padding:2px 16px;gap:2px}
+  .footer-nav::-webkit-scrollbar{display:none}
+  .footer-nav a{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:10px 10px;font-size:14px;color:var(--muted)}
+  .footer-nav a.active{background:transparent;color:var(--blue-dark)}
+}
+
+/* =====================================================================
+   Homepage (body.home): iOS style, sidebar nav, compact 2-col card grid.
+   Scoped so game pages keep their own look.
+   ===================================================================== */
+body.home{--blue:#0071e3;--blue-dark:#0062c4;--blue-soft:#e8f2fd;--blue-line:#b9d8fa;--side:248px;background:#f2f2f7}
+body.home.nav-open{overflow:hidden}
+.pm-app{min-height:100vh;overflow-x:clip}
+.pm-logo{font-size:22px;font-weight:800;letter-spacing:-.3px;text-decoration:none;color:var(--text);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.pm-logo span{color:var(--blue)}
+/* Sidebar / drawer */
+.pm-side{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(300px,86vw);background:#fff;padding:10px 12px 24px;overflow-y:auto;
+  border-right:1px solid var(--hairline);display:flex;flex-direction:column;gap:6px;
+  transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.pm-side.open{transform:none;visibility:visible;transition:transform .25s ease}
+.pm-side-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.pm-close{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;background:#f2f2f7;color:var(--text);box-shadow:none;font-size:26px;line-height:1}
+.pm-side input.pm-search{flex:none;width:100%;min-width:0;min-height:44px;margin:4px 0 8px;padding:10px 14px;background:#f2f2f7;border:0;border-radius:12px;font-size:16px}
+.pm-nav{display:flex;flex-direction:column;gap:2px}
+.pm-nav-item{display:flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:16px}
+.pm-nav-item:hover{background:#f2f2f7}
+.pm-nav-item.active{background:var(--blue-soft);color:var(--blue)}
+.pm-sep{height:1px;background:var(--hairline);margin:8px 6px}
+.pm-overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+.pm-overlay.open{opacity:1;pointer-events:auto}
+/* Top bar */
+.pm-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;min-height:56px;padding:6px 8px 6px 4px;
+  background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--hairline)}
+.pm-burger{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:transparent;color:var(--text);box-shadow:none;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
+.pm-top .pm-logo{font-size:20px}
+.lang-toggle{margin-left:auto;cursor:pointer;font:inherit;font-weight:600;font-size:14px;min-height:44px;min-width:44px;padding:6px 10px;border-radius:999px;border:1px solid var(--hairline-strong);background:#fff;color:var(--text);box-shadow:none}
+select.lang-toggle{max-width:118px}
+.pm-top .auth-area{flex-wrap:nowrap;gap:6px;min-width:0}
+.pm-top button.auth-btn{min-height:44px;padding:8px 12px;font-size:14px;border-radius:999px;white-space:nowrap}
+.pm-top .auth-greeting{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+/* Content */
+body.home .pm-main{max-width:1400px;margin:0 auto;padding:6px 12px 0}
+.pm-title{display:flex;align-items:baseline;gap:8px;margin:8px 0 10px;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.2px}
+.pm-count{font-size:14px;font-weight:500;color:var(--muted)}
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 20px}
+.pm-card{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .15s ease,box-shadow .15s ease}
+.pm-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.pm-card:active{transform:scale(.98)}
+.pm-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#f2f2f7}
+.pm-card-body{padding:8px 10px 10px;min-height:44px}
+.pm-card h3{margin:0;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-meta{display:flex;align-items:center;gap:6px;margin-top:2px;min-height:18px}
+.pm-cat{font-size:12px;color:var(--muted)}
+.pm-badge{background:var(--blue);color:#fff;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:800;line-height:1.5}
+.pm-empty{text-align:center;color:var(--muted);padding:32px 0}
+body.home .pm-foot{max-width:none;margin:0;padding:14px 16px 24px;border:0;background:transparent;text-align:center;font-size:13px;color:var(--muted)}
+.pm-foot p{margin:0}
+@media(min-width:600px){
+  .pm-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  body.home .pm-main{padding:6px 20px 0}
+}
+@media(min-width:1024px){
+  .pm-side{transform:none;visibility:visible;width:var(--side);transition:none}
+  .pm-content{margin-left:var(--side)}
+  .pm-burger,.pm-close,.pm-overlay,.pm-top .pm-logo{display:none}
+  .pm-top{position:static;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;justify-content:flex-end;padding:12px 24px 0}
+  .lang-toggle{margin-left:0}
+  .pm-top .auth-greeting{max-width:200px}
+  body.home .pm-main{padding:6px 24px 0}
+  .pm-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .pm-card h3{font-size:15px}
+  .pm-title{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

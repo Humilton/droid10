@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找回密码 · 安卓第十站</title>
+<meta name="description" content="找回安卓第十站账号密码：重置成功后，其它设备上的登录会全部退出。">
+<link rel="canonical" href="https://droid10.com/login/reset">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="stylesheet" href="/static/hub.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+</head>
+<body data-page="reset">
+<header class="top">
+  <a class="brand" href="/"><i class="mark" aria-hidden="true"></i><span data-i="brand">安卓第十站</span></a>
+  <nav class="links" aria-label="主导航"><a href="/login" data-i="nav_login">登录</a><a href="/login/register" data-i="nav_register">注册</a></nav>
+  <button type="button" class="pill" id="lang" aria-label="切换语言 / Switch language"><span data-l="zh">中</span><span data-l="en">EN</span></button>
+</header>
+<main class="stage" id="main">
+  <div class="scene" aria-hidden="true"><p>安卓第十站<span>droid10</span></p></div>
+  <section class="auth-card">
+    <h1 data-i="reset_title">找回密码</h1>
+    <p class="sub" data-i="reset_sub">重置成功后，其它设备上的登录会全部退出</p>
+    <form id="f-reset" novalidate>
+      <div class="field">
+        <label for="email" data-i="email">邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="cap" data-i="cap_label">图形验证码</label>
+        <div class="cap-row">
+          <div class="cap-img" id="cap-img" role="img" aria-label="图形验证码"></div>
+          <input id="cap" name="cap" type="text" autocomplete="off" maxlength="6" autocapitalize="characters" spellcheck="false" required>
+        </div>
+        <button type="button" class="linkbtn" id="cap-refresh" data-i="cap_refresh">看不清？换一张</button>
+      </div>
+      <button type="button" class="btn ghost" id="send-code" data-i="send_code">发送邮箱验证码</button>
+      <div class="field">
+        <label for="code" data-i="email_code">邮箱验证码（6 位）</label>
+        <input id="code" name="code" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>
+      </div>
+      <div class="field">
+        <label for="pw" data-i="new_password">新密码（至少 8 位）</label>
+        <input id="pw" name="pw" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="field">
+        <label for="pw2" data-i="confirm">确认密码</label>
+        <input id="pw2" name="pw2" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn primary" id="btn-submit" data-i="btn_reset">重置密码</button>
+    </form>
+  </section>
+</main>
+<script src="/login/app.js?v=5"></script>
+</body>
+</html>

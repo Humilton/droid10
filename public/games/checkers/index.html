@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checkers 西洋跳棋 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/checkers/"><meta property="og:type" content="website"><meta property="og:title" content="Checkers 西洋跳棋 - Free Online Game | droid10"><meta property="og:description" content="Jump your opponent&#x27;s pieces, get crowned King on the far side, and capture every enemy piece. Captures are mandatory; play against the computer or a friend."><meta property="og:url" content="https://droid10.com/games/checkers/"><meta property="og:image" content="https://droid10.com/images/checkers.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Checkers", "alternateName": "西洋跳棋", "description": "Jump your opponent's pieces, get crowned King on the far side, and capture every enemy piece. Captures are mandatory; play against the computer or a friend.", "url": "https://droid10.com/games/checkers/", "image": "https://droid10.com/images/checkers.jpg", "genre": "Strategy", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Jump your opponent&#x27;s pieces, get crowned King on the far side, and capture every enemy piece. Captures are mandatory; play against the computer or a friend.">
+<link rel="stylesheet" href="../../styles.css"><style>
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--card:#fff;--text:#5a3d0a;--ink:#5a3d0a;--gold:#ffd24a;--gold2:#ffc933;--gd:#c98a12;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--gg:#6f8a64;--soft:rgba(90,61,10,.68);--shadow:rgba(60,70,50,.16);--halo:rgba(255,253,245,.95);--blue:#0071e3;--veil:rgba(0,0,0,0)}
+@media (prefers-color-scheme:dark){:root{--card:#2b2418;--text:#f6ead0;--soft:rgba(246,234,208,.75);--halo:rgba(20,14,4,.92);--paper2:#1d1810;--veil:rgba(10,8,2,.5)}}
+html, body { overscroll-behavior-y: none; overflow-x: clip; }
+html,body{margin:0;padding:0;background:transparent;color:var(--text);min-height:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{min-height:0;min-width:0}
+#status{flex:none}
+canvas{background:transparent}
+#score{background:none;border:0;padding:0}
+.ck-bg{position:fixed;inset:0;z-index:-1;background:var(--paper2) url(images/bg-checkers.webp) center/cover no-repeat}
+.ck-bg::after{content:"";position:absolute;inset:0;background:var(--veil)}
+.ck-screen{position:relative;width:100%;box-sizing:border-box}
+.ck-halo{text-shadow:0 0 6px var(--halo),0 0 2px var(--halo),0 0 12px var(--halo)}
+/* ---------- coin pill / icon buttons ---------- */
+.ck-coin{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 4px;border-radius:14px;border:2px solid #8a5a14;background:linear-gradient(180deg,#ffe58a,#ffc933);color:#5a3d0a;font-weight:800;font-size:14px;box-sizing:border-box;white-space:nowrap}
+.ck-coin img,.ck-coin .ck-fb{width:20px;height:20px;display:block;font-size:14px;line-height:20px;text-align:center}
+.ck-ic{width:36px;height:36px;min-width:36px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:#5a3d0a;font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;flex:none}
+.ck-ic img{width:22px;height:22px;display:block}
+.ck-ic:disabled{opacity:.35;cursor:default}
+.ck-btn{display:block;min-height:0;height:48px;padding:0 22px;border-radius:999px;border:0;font-size:16px;font-weight:800;color:#5a3d0a;cursor:pointer;box-sizing:border-box;box-shadow:none}
+.ck-btn1{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gd);box-shadow:0 6px 16px rgba(201,138,18,.3)}
+.ck-btn1:active{transform:translateY(2px);border-bottom-width:2px}
+.ck-btn2{background:#fff;border:2px solid var(--gold2);color:#5a3d0a}
+/* ---------- mode page ---------- */
+.ck-modes{max-width:520px;margin:0 auto;padding:6px 14px 40px}
+.ck-mtop{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;margin:0}
+.ck-back{color:var(--text);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ck-mtitle{flex:1;min-width:0;text-align:center;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-mright{display:flex;align-items:center;gap:6px;flex:none}
+.ck-mright .auth-area{display:flex;align-items:center;margin:0;padding:0}
+.ck-mright .auth-area [data-auth-action="register"]{display:none}
+.ck-mright .auth-area button,.ck-mright .auth-area a{min-height:0;height:28px;padding:0 10px;border-radius:14px;font-size:13px;line-height:28px}
+.ck-banner{text-align:center;margin:26px 0 20px}
+.ck-banner h1{margin:0 0 8px;font-size:44px;font-weight:900;letter-spacing:-1px;color:var(--text)}
+.ck-banner p{margin:0 auto;max-width:420px;font-size:14.5px;line-height:1.45;color:var(--text);font-weight:600}
+.ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:14px 8px 12px;border-radius:20px;background:var(--card);color:var(--text);border:3px solid transparent;box-shadow:0 2px 8px var(--shadow);cursor:pointer;text-align:center;font-family:inherit}
+.ck-card:active{transform:translateY(1px)}
+.ck-card.easy{border-color:var(--green)}.ck-card.normal{border-color:var(--gold2)}.ck-card.hard{border-color:var(--orange)}.ck-card.p2{border-color:#8b5a2b}
+.ck-cn{font-size:20px;font-weight:900}
+.ck-card.easy .ck-cn{color:var(--gg)}.ck-card.normal .ck-cn{color:var(--gd)}.ck-card.hard .ck-cn{color:var(--red)}.ck-card.p2 .ck-cn{color:#8b5a2b}
+.ck-cr{font-size:12px;line-height:1.3;color:var(--soft);font-weight:600;min-height:32px}
+.ck-cs{display:flex;gap:3px;align-items:center;justify-content:center;height:26px}
+.ck-star{width:24px;height:24px;display:block;font-size:22px;line-height:24px;color:#ffc933;text-align:center}
+.ck-star:not(.on){opacity:.3;filter:grayscale(1)}
+.ck-cs .ck-star,.ck-rs.on .ck-star{opacity:1;filter:none}
+.ck-cs .ck-star.off,.ck-rs:not(.on) .ck-star{opacity:.3;filter:grayscale(1)}
+.ck-cb{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--soft)}
+.ck-cb img,.ck-cb .ck-fb{width:16px;height:16px;font-size:12px}
+.ck-mp{display:inline-block;width:22px;height:22px;border-radius:50%;margin:0 2px;box-shadow:inset -2px -3px 4px rgba(255,255,255,.35),inset 2px 3px 4px rgba(0,0,0,.4)}
+.ck-mp.r{background:#dc2626}.ck-mp.b{background:#111827}
+.ck-foot{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.ck-total{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 14px;border-radius:20px;background:var(--card);color:var(--text);font-weight:800;font-size:15px;box-shadow:0 2px 8px var(--shadow)}
+.ck-total img,.ck-total .ck-fb{width:20px;height:20px;font-size:16px}
+/* ---------- play page ---------- */
+.ck-play{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+.ck-col{width:100%;max-width:480px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:6px 12px 12px;box-sizing:border-box}
+.ck-top{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0;align-self:stretch;width:100%;box-sizing:border-box;height:48px;padding:0;background:none;border:0;box-shadow:none}
+.ck-tr{display:flex;align-items:center;gap:6px}
+.ck-title{position:absolute;left:50%;transform:translateX(-50%);top:0;height:48px;line-height:48px;max-width:calc(100% - 330px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800;text-align:center;color:var(--text);text-shadow:0 0 6px var(--halo),0 0 2px var(--halo),0 0 12px var(--halo);pointer-events:none}
+.ck-stage{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding-top:10px}
+#score{display:flex;gap:10px;justify-content:center}
+.ck-stat{display:flex;flex-direction:column;align-items:center;min-width:66px;padding:5px 12px 6px;border-radius:999px;background:var(--card);box-shadow:0 2px 8px var(--shadow)}
+.ck-stat b{font-size:26px;font-weight:900;line-height:1;color:var(--gd)}
+.ck-stat span{margin-top:2px;font-size:11px;font-weight:700;color:var(--text);line-height:1}
+.bwrap{position:relative;margin:0 auto;width:min(100%,max(220px,calc(100vh - 410px)));width:min(100%,max(220px,calc(100dvh - 410px)));touch-action:none}
+@media (min-width:700px){.bwrap{width:min(100%,max(220px,calc(100vh - 450px)));width:min(100%,max(220px,calc(100dvh - 450px)))}}
+#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:0;background:#5b3a1e;padding:6px;border-radius:14px;aspect-ratio:1/1;width:100%;box-sizing:border-box;touch-action:none}
+.checkers-cell{border:0;border-radius:0;cursor:pointer;padding:0;margin:0;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;position:relative;box-shadow:none;transform:none;filter:none}
+.checkers-cell:hover{transform:none;filter:none}
+.checkers-cell.light{background:#f0d9b5;cursor:default}
+.checkers-cell.dark{background:#8b5a2b}
+.checkers-cell.cursor{outline:3px solid #facc15;outline-offset:-2px;z-index:1}
+.checkers-cell.selected{box-shadow:inset 0 0 0 5px #ffc933;outline:3px solid #c98a12;outline-offset:-3px;z-index:1}
+.checkers-cell.target::after{content:"";position:absolute;width:40%;height:40%;border-radius:50%;background:#ffc933;border:3px solid #fff3b0;box-shadow:0 0 8px 3px rgba(255,201,51,.8);z-index:1}
+.checkers-cell.target-capture::after{width:54%;height:54%;background:radial-gradient(circle,#e0594b 40%,#ffc933 42%);border:3px solid #fff3b0;box-shadow:0 0 10px 4px rgba(224,89,75,.7)}
+.checkers-cell.last::before{content:"";position:absolute;inset:3px;border:2px solid rgba(255,210,74,.95);border-radius:5px;pointer-events:none;z-index:1}
+.checkers-cell.pulse{animation:ckPulse .6s ease-out}
+@keyframes ckPulse{0%{box-shadow:inset 0 0 0 0 rgba(255,210,74,0)}30%{box-shadow:inset 0 0 0 14px rgba(255,210,74,.85)}100%{box-shadow:inset 0 0 0 0 rgba(255,210,74,0)}}
+.checkers-cell .piece{width:78%;height:78%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(14px,4vw,22px);z-index:2}
+.checkers-cell .piece.red{background:#dc2626;color:#fff;box-shadow:inset -2px -3px 4px rgba(255,255,255,.35),inset 2px 3px 4px rgba(0,0,0,.4)}
+.checkers-cell .piece.black{background:#111827;color:#f8fafc;box-shadow:inset -2px -3px 4px rgba(255,255,255,.25),inset 2px 3px 4px rgba(0,0,0,.6)}
+.checkers-cell .piece.ghost{position:absolute;left:11%;top:11%;z-index:3;pointer-events:none;animation:ckFade .45s ease-out forwards}
+@keyframes ckFade{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.6)}}
+.checkers-cell:disabled{cursor:default;opacity:1}
+.start-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:60px;min-height:0;min-width:0;padding:0;border:0;border-radius:20px;background:var(--blue);color:#fff;font-size:21px;font-weight:700;box-shadow:0 10px 24px rgba(0,113,227,.35);z-index:5;cursor:pointer}
+.ck-float{position:absolute;left:50%;top:26%;transform:translateX(-50%);z-index:8;pointer-events:none;font-size:28px;font-weight:900;color:#c98a12;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 10px #fff3b0;animation:ckFloat 1.4s ease-out forwards}
+@keyframes ckFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+#status{display:flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:0;background:none;border:0;font-size:14px;font-weight:700;line-height:20px;text-align:center;color:var(--text);text-shadow:0 0 6px var(--halo),0 0 2px var(--halo),0 0 12px var(--halo)}
+.ck-tools{display:flex;gap:12px;justify-content:center}
+.ck-tools .ck-ic{width:42px;height:42px;min-width:42px;background:var(--card);box-shadow:0 2px 8px var(--shadow);color:var(--text);font-size:20px}
+/* result */
+.ck-res{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,300px);box-sizing:border-box;padding:14px;border-radius:22px;background:var(--card);color:var(--text);box-shadow:0 12px 32px rgba(0,0,0,.3);text-align:center;z-index:6}
+.ck-res h3{margin:0;font-size:22px;font-weight:900;color:var(--gd)}
+.ck-res p{margin:3px 0 0;font-size:12.5px;color:var(--soft);font-weight:600}
+.ck-rstars{display:flex;gap:8px;justify-content:center;margin:10px 0 4px}
+.ck-rs{display:flex;flex-direction:column;align-items:center;width:72px}
+.ck-rs .ck-star{width:34px;height:34px;font-size:30px;line-height:34px}
+.ck-rs small{font-size:10px;line-height:1.15;color:var(--soft);font-weight:700;margin-top:2px}
+.ck-rs.on .ck-star{animation:ckPop .4s ease-out}
+@keyframes ckPop{0%{transform:scale(.3)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.ck-rl{font-size:13px;font-weight:800;color:var(--text);margin:2px 0}
+.ck-rl b{color:var(--gd)}
+.ck-rbtns{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.ck-rbtns .ck-btn{height:42px;font-size:15px;width:100%}
+/* overlays */
+.ck-ov{position:fixed;inset:0;z-index:50;background:rgba(60,40,10,.5);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.ck-pcard{width:min(100%,340px);max-height:100%;overflow:auto;box-sizing:border-box;padding:20px 18px;border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.ck-pcard h2{margin:0 0 14px;text-align:center;font-size:24px;font-weight:900;color:var(--text)}
+.ck-pcard .ck-btn{width:100%;margin:8px 0}
+.ck-trow{display:flex;align-items:center;justify-content:space-between;margin:10px 2px;font-weight:800;font-size:15px}
+.ck-tg{min-height:0;min-width:64px;height:32px;padding:0 14px;border-radius:16px;border:2px solid var(--gold2);background:#fff;color:#5a3d0a;font-weight:800;font-size:13px;cursor:pointer;box-shadow:none}
+.ck-tg.on{background:linear-gradient(180deg,var(--gold),var(--gold2));border-color:var(--gd)}
+.ck-help ul{margin:0 0 6px;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--text)}
+.ck-help li{margin-bottom:5px}
+.ck-fb{display:inline-block;text-align:center}
+@media (max-width:480px){
+.ck-top{margin-bottom:38px}
+.ck-title{top:calc(100% + 2px);height:auto;line-height:1.15;width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ck-top .ck-ic{min-width:36px;min-height:36px}
+.ck-banner h1{font-size:38px}
+.ck-cn{font-size:18px}
+.ck-stat{min-width:58px;padding:5px 9px 6px}
+.ck-tools{gap:9px}
+}
+@media (min-width:481px){
+.ck-title{max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+.ck-stage{justify-content:center;padding-top:0}
+}
+@media (min-width:700px){.ck-bg{background-size:auto 100%;background-position:center top}}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script></head><body>
+<div class="ck-bg" aria-hidden="true"></div>
+
+<main id="modeScreen" class="ck-screen ck-modes">
+<div class="ck-mtop">
+<a class="ck-back ck-halo" href="/games/" data-i18n="back">‹ All games</a>
+<span class="ck-mtitle ck-halo" data-i18n="title">Checkers</span>
+<div class="ck-mright"><div class="auth-area"></div><span class="ck-coin"><img src="images/ui/coin.webp" data-fb="●" alt=""><b class="ck-coin-n">0</b></span></div>
+</div>
+<section class="ck-banner"><h1 class="ck-halo" data-i18n="title">Checkers</h1><p class="ck-halo" data-i18n="intro">Jump your opponent's pieces, get crowned King on the far side, and capture every enemy piece. Captures are mandatory; play against the computer or a friend.</p></section>
+<div class="ck-grid" id="modeGrid">
+<button type="button" class="ck-card easy" data-lv="easy"></button>
+<button type="button" class="ck-card normal" data-lv="normal"></button>
+<button type="button" class="ck-card hard" data-lv="hard"></button>
+<button type="button" class="ck-card p2" data-lv="2p"></button>
+</div>
+<div class="ck-foot"><button id="howBtn" type="button" class="ck-btn ck-btn2" data-i18n="howto">How to play</button><span class="ck-total" id="totalStars"></span></div>
+</main>
+
+<main id="playScreen" class="ck-screen ck-play" hidden>
+<div class="ck-col">
+<header class="ck-top">
+<button id="pauseBtn" class="ck-ic" type="button" data-i18n-aria="pause" aria-label="Pause"><img src="images/ui/pause.webp" data-fb="⏸" alt=""></button>
+<span class="ck-title" id="playTitle"></span>
+<div class="ck-tr"><span class="ck-coin"><img src="images/ui/coin.webp" data-fb="●" alt=""><b class="ck-coin-n">0</b></span><button id="muteBtn" class="ck-ic" type="button" data-i18n-aria="mute" aria-label="Sound"></button></div>
+</header>
+<div class="ck-stage">
+<div id="score"><div class="ck-stat"><b id="sw">0</b><span id="lw">Wins</span></div><div class="ck-stat"><b id="sl">0</b><span id="ll">Losses</span></div><div class="ck-stat"><b id="sd">0</b><span id="ld">Draws</span></div></div>
+<div class="bwrap"><div id="board" role="grid" data-i18n-aria="boardAria" aria-label="Checkers board"></div>
+<button id="startBtn" class="start-btn" type="button" data-i18n="start">Start</button>
+<div id="res" class="ck-res" hidden><h3 id="resTitle"></h3><p id="resMoves"></p><div id="resStars" class="ck-rstars"></div><div id="resInfo"></div>
+<div class="ck-rbtns"><button id="resNew" class="ck-btn ck-btn1" type="button" data-i18n="playAgain">Play Again</button><button id="resClose" class="ck-btn ck-btn2" type="button" data-i18n="backModes">Back to Modes</button></div></div>
+</div>
+<p id="status" aria-live="polite"></p>
+<div class="ck-tools">
+<button id="restartBtn" class="ck-ic" type="button" data-i18n-aria="restart" aria-label="Restart">↻</button>
+<button id="modeBtn" class="ck-ic" type="button" data-i18n-aria="switchMode" aria-label="Switch mode">⇄</button>
+<button id="undoBtn" class="ck-ic" type="button" data-i18n-aria="undo" aria-label="Undo">↩</button>
+<button id="resignBtn" class="ck-ic" type="button" data-i18n-aria="resign" aria-label="Resign">🏳</button>
+<button id="helpBtn" class="ck-ic" type="button" data-i18n-aria="help" aria-label="Help">?</button>
+</div>
+</div>
+</div>
+</main>
+
+<div id="pauseEl" class="ck-ov" hidden><div class="ck-pcard"><h2 data-i18n="paused">Paused</h2>
+<button id="pResume" class="ck-btn ck-btn1" type="button" data-i18n="resume">Resume</button>
+<button id="againBtn" class="ck-btn ck-btn2" type="button" data-i18n="restartMenu">Restart</button>
+<button id="pBack" class="ck-btn ck-btn2" type="button" data-i18n="backModes">Back to Modes</button>
+<div class="ck-trow"><span data-i18n="music">Music</span><button id="pMusic" class="ck-tg" type="button"></button></div>
+<div class="ck-trow"><span data-i18n="sound">Sound</span><button id="pSound" class="ck-tg" type="button"></button></div>
+</div></div>
+
+<div id="helpPanel" class="ck-ov ck-help" hidden><div class="ck-pcard"><h2 data-i18n="helpTitle">How to play</h2><ul>
+<li data-i18n="h1">Tap one of your pieces, then a highlighted square to move. Jump over an enemy piece to capture it; captures are mandatory.</li>
+<li data-i18n="h2">Reach the far side to be crowned King ♛. Capture or block every enemy piece to win; 80 moves with no capture is a draw.</li>
+<li data-i18n="h3">Desktop: arrow keys + Enter move; Esc pauses; U undoes; R resigns.</li>
+<li data-i18n="h4">Your record is saved on this device. ↻ only starts a new game and never clears your record, stars or coins.</li>
+<li data-i18n="h5">AI: Easy plays randomly (captures when forced), Normal scores positions with a heuristic, Hard looks two moves ahead.</li>
+<li data-i18n="h6">Stars (3 per level): first win, a 3-win streak, and a win within 30 turns. Win +10 coins, first win +5 × level, draw +2. 2 Players earns no stars or coins.</li>
+<li data-i18n="h7">Undo: vs Computer takes back 2 turns, 2 Players takes back 1. Not available mid-jump or after the game ends. Resigning counts as a loss.</li>
+<li data-i18n="h8">A man that reaches the far side by a capture is crowned and its turn ends; a King keeps jumping while it can.</li>
+</ul><button id="helpOk" class="ck-btn ck-btn1" type="button" data-i18n="gotIt">Got it</button></div></div>
+
+<script src="../../auth.js?v=10"></script>
+<script src="game.js?v=4"></script></body></html>

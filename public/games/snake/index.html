@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snake 贪吃蛇 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/snake/"><meta property="og:type" content="website"><meta property="og:title" content="Snake 贪吃蛇 - Free Online Game | droid10"><meta property="og:description" content="Eat the food, grow longer, and don&#x27;t hit the wall or yourself. A fast, clean take on the arcade classic."><meta property="og:url" content="https://droid10.com/games/snake/"><meta property="og:image" content="https://droid10.com/images/snake.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Snake", "alternateName": "贪吃蛇", "description": "Eat the food, grow longer, and don't hit the wall or yourself. A fast, clean take on the arcade classic.", "url": "https://droid10.com/games/snake/", "image": "https://droid10.com/images/snake.jpg", "genre": "Arcade", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<meta name="description" content="Eat the food, grow longer, and don&#x27;t hit the wall or yourself. A fast, clean take on the arcade classic.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+:root{color-scheme:light dark;--paper:#fffdf5;--card:#ffffff;--gold:#ffd24a;--gold2:#ffc933;--gd:#c98a12;--brown:#5a3d0a;--soft:rgba(90,61,10,.65);--halo:rgba(255,253,245,.95);--sh:rgba(60,70,50,.18);--line:rgba(90,61,10,.12)}
+@media (prefers-color-scheme:dark){:root{--paper:#2a2418;--card:#352e1f;--brown:#f6e9c6;--soft:rgba(246,233,198,.72);--halo:rgba(20,16,8,.9);--sh:rgba(0,0,0,.4);--line:rgba(246,233,198,.14)}}
+html,body{overscroll-behavior-y:none}
+html,body{margin:0;height:100%;overflow-x:hidden;background:#cfe3b6;background-image:none;color:var(--brown);
+ font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.scr{display:none;position:fixed;inset:0}.scr.show{display:block}
+.bgimg{position:fixed;inset:0;z-index:0;background:#cfe3b6 url(images/bg-garden.webp) center/cover no-repeat}
+@media (prefers-color-scheme:dark){.bgimg::after{content:"";position:absolute;inset:0;background:rgba(10,14,8,.5)}}
+.halo{color:var(--brown);text-shadow:0 0 6px var(--halo),0 0 2px var(--halo),0 0 12px var(--halo)}
+img{-webkit-user-drag:none;user-select:none}
+/* buttons */
+.b{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:999px;font-weight:800;font-size:17px;margin:8px 0 0;cursor:pointer;touch-action:manipulation;color:var(--brown);-webkit-tap-highlight-color:transparent;text-align:center}
+.b:active{transform:translateY(2px)}.b:focus-visible,.card:focus-visible,.ib:focus-visible{outline:3px solid #ff7a45;outline-offset:2px}
+.bp{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gd);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.bs{background:var(--card);border:2px solid var(--gold2)}
+.b:disabled{opacity:.45;cursor:default;transform:none}
+.b img{width:24px;height:24px}.pr{font-weight:900}.pr.red{color:#e0594b}
+.ib{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;background:rgba(255,253,245,.38);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;font-weight:900;touch-action:manipulation;color:var(--brown)}
+@media (prefers-color-scheme:dark){.ib{background:rgba(0,0,0,.3)}}
+.ib img{width:28px;height:28px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px 3px 6px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid #8a5a12;color:#5a3d0a;font-weight:900;font-size:16px;flex:none}
+.pill img{width:22px;height:22px}
+/* level page */
+#lv{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lin{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+.r1,.r3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back{color:var(--brown);font-weight:800;text-decoration:none;white-space:nowrap;padding:8px 0}
+.auth-area{display:flex;align-items:center;gap:8px;color:var(--brown);font-size:14px;margin-left:auto}
+.auth-area button,.auth-area a{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;background:rgba(255,253,245,.7);color:var(--brown);font:700 14px/1.2 inherit;font-family:inherit}
+.auth-area [data-auth-action="register"]{display:none}
+.ban{margin:4px 0 8px;text-align:center;font-size:40px;font-weight:900;letter-spacing:-1px}
+.r3 .b{width:auto;padding:0 18px;min-height:46px;margin:0;font-size:16px}
+.grp{position:relative;display:flex;flex-direction:column;gap:12px;margin:6px 0 14px}
+.grp::before{content:"";position:absolute;left:50%;top:30px;bottom:30px;border-left:4px dotted rgba(255,253,245,.85)}
+.tier{align-self:center;position:relative;z-index:1;padding:6px 16px;border-radius:999px;background:rgba(255,253,245,.72);font-weight:900;font-size:15px;color:#5a3d0a;text-align:center;max-width:100%}
+.card{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:72%;min-height:60px;padding:8px 12px;border-radius:20px;background:var(--card);border:2px solid var(--gold2);box-shadow:0 3px 0 var(--sh),0 6px 14px var(--sh);cursor:pointer;position:relative;z-index:1;color:var(--brown);touch-action:manipulation}
+.card.z1{margin-left:auto}.card.z0{margin-left:0}
+.card.lock{background:rgba(255,253,245,.55);border-color:transparent;opacity:.8;box-shadow:none;cursor:default;color:#5a3d0a}
+.card.cur{border-color:#ff7a45}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#ffe58a,#ffc933);display:flex;align-items:center;justify-content:center;font-weight:900;color:#5a3d0a}
+.nm{flex:1;min-width:0;font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sts{display:flex;gap:1px;flex:none}.sts img,.sts>span{width:17px;height:17px;font-size:15px;line-height:17px;color:#ffc933}.sts .off{filter:grayscale(1);opacity:.3}
+.card>img{width:22px;height:22px;flex:none}
+/* game page */
+.col{position:relative;z-index:1;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);touch-action:none}
+.gtop{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;height:56px;flex:none;background:none;border:0;box-shadow:none}
+.gtitle{flex:1;text-align:center;font-weight:900;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gr{display:flex;align-items:center;gap:6px;flex:none}
+.hud{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 6px;flex:none}
+.hud .sc small{display:block;font-size:12px;font-weight:800;opacity:.85}.hud .sc b{font-size:36px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.hud .gl{text-align:right;font-weight:800;font-size:15px;min-width:0}
+.gbar{height:8px;border-radius:999px;background:rgba(90,61,10,.2);margin-top:4px;overflow:hidden;width:120px;margin-left:auto}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .2s}
+.bw{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+#cv{display:block;border:0;border-radius:0;box-shadow:none;touch-action:none;background:transparent;max-width:100%}
+.shake{animation:shk .4s}@keyframes shk{20%{transform:translate(-8px,3px)}40%{transform:translate(8px,-3px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+#cd{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:96px;font-weight:900;display:none;pointer-events:none;color:#fff;text-shadow:0 0 14px #c98a12,0 3px 0 #c98a12}#cd.show{display:block}
+.hint{flex:none;margin:0 0 8px;font-size:13px;font-weight:700;text-align:center}
+.mask{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(60,45,10,.45);padding:16px}.mask.show{display:flex}
+.mc{width:min(92vw,340px);background:var(--card);border-radius:28px;padding:20px;text-align:center;position:relative;overflow:hidden;max-height:94dvh;overflow-y:auto;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.mc h2{margin:0 0 6px;padding:0;font-size:28px;font-weight:900;color:var(--brown);background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+.mc p{margin:4px 0;color:var(--soft);font-weight:700}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid var(--line);font-weight:700;cursor:pointer;text-align:left}
+.sw{position:relative;width:51px;height:31px;flex:none}.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:999px;background:rgba(120,120,128,.35);transition:background .2s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked+i{background:var(--gold2)}.sw input:checked+i::after{transform:translateX(20px)}
+.strs{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.strs span{width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;font-size:42px;color:#ffc933;filter:grayscale(1);opacity:.3;transform:scale(.6);transition:all .3s}
+.strs span.on{filter:none;opacity:1;transform:scale(1.1)}.strs img{width:100%;height:100%}
+.nb{display:inline-block;margin:4px 0;padding:4px 12px;border-radius:999px;background:var(--gold);color:#5a3d0a;font-weight:900;font-size:14px}.nb[hidden]{display:none}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-14px;width:8px;height:12px;animation:fall 1.9s linear forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:.2}}
+@media (max-width:360px){.ban{font-size:34px}.card{width:80%}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script></head><body>
+<!-- Level page -->
+<div id="lv" class="scr show">
+<div class="bgimg"></div>
+<div class="lin">
+<div class="r1"><a class="back halo" href="/games/" data-i18n="back" data-sfx="back">‹ All games</a><div class="auth-area"></div></div>
+<h1 class="ban halo" data-i18n="title">Snake</h1>
+<div class="r3"><button type="button" class="b bp" id="endBtn"><img src="images/ui/trophy.webp" alt="" data-fb="★" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))"><span data-i18n="endless">Endless Mode</span></button><div class="pill" id="lvCoin"></div></div>
+<div id="path"></div>
+</div>
+</div>
+<!-- Game page -->
+<div id="gm" class="scr">
+<div class="bgimg"></div>
+<div class="col">
+<div class="gtop"><button type="button" class="ib" id="pauseBtn"></button><div class="gtitle halo" id="gTitle"></div><div class="gr"><div class="pill" id="gCoin"></div><button type="button" class="ib" id="muteBtn"></button></div></div>
+<div class="hud halo"><div class="sc"><small data-i18n="score">Score</small><b id="score">0</b></div><div class="gl"><div id="goal"></div><div class="gbar"><i id="gfill"></i></div></div></div>
+<div class="bw" id="bw"><canvas id="cv" width="400" height="400"></canvas><div id="cd"></div></div>
+<p class="hint halo" data-i18n="hint">Swipe or use arrow keys / WASD to turn</p>
+</div>
+<div class="mask" id="pauseM"><div class="mc"><h2 data-i18n="paused">Paused</h2>
+<button type="button" class="b bp" id="pResume" data-i18n="resume">Resume</button>
+<button type="button" class="b bs" id="pRestart" data-i18n="restart">Restart</button>
+<button type="button" class="b bs" id="pBack" data-sfx="back" data-i18n="toLevels">Back to Levels</button>
+<div style="margin-top:10px">
+<label class="rw"><span data-i18n="music">Music</span><span class="sw"><input type="checkbox" id="swMus"><i></i></span></label>
+<label class="rw"><span data-i18n="sound">Sound</span><span class="sw"><input type="checkbox" id="swSnd"><i></i></span></label>
+<label class="rw"><span data-i18n="wrap">Wall wrap</span><span class="sw"><input type="checkbox" id="swWrap"><i></i></span></label></div></div></div>
+<div class="mask" id="resM"><div class="mc"><div class="conf" id="conf"></div>
+<h2 id="rT"></h2><div class="strs" id="rS"></div><p id="rSc"></p><p id="rCo"></p><div class="nb" id="rNb" hidden></div>
+<button type="button" class="b bp" id="rMain"></button>
+<button type="button" class="b bs" id="rRev"></button>
+<button type="button" class="b bs" id="rBack" data-sfx="back" data-i18n="toLevels">Back to Levels</button></div></div>
+</div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=6"></script></body></html>

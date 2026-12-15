@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tower Defense 塔防 - Free Online Game | droid10</title>
+<meta name="description" content="Build 6 towers along the path, cast 3 skills, stop the waves of enemies, and protect the windmill. Earn gold, upgrade towers, and clear all 50 levels plus Endless mode."><link rel="canonical" href="https://droid10.com/games/tower-defense/"><meta property="og:type" content="website"><meta property="og:title" content="Tower Defense 塔防 - Free Online Game | droid10"><meta property="og:description" content="Build 6 towers along the path, cast 3 skills, stop the waves of enemies, and protect the windmill. Earn gold, upgrade towers, and clear all 50 levels plus Endless mode."><meta property="og:url" content="https://droid10.com/games/tower-defense/"><meta property="og:image" content="https://droid10.com/images/tower-defense.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tower Defense", "alternateName": "塔防", "description": "Build 6 towers along the path, cast 3 skills, stop the waves of enemies, and protect the windmill. Earn gold, upgrade towers, and clear all 50 levels plus Endless mode.", "url": "https://droid10.com/games/tower-defense/", "image": "https://droid10.com/images/tower-defense.jpg", "genre": "Strategy", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--gold:#ffd24a;--gold2:#ffc933;--gd:#c98a12;--brown:#5a3d0a;--orange:#ff7a45;--red:#e0594b;--green:#c3dccd;--gdk:#6f8a64;--soft:rgba(90,61,10,.65);--sh:rgba(60,70,50,.13)}
+html,body{overscroll-behavior-y:none;margin:0;height:100%;overflow-x:hidden}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--brown);background:linear-gradient(180deg,#fffdf5 0%,#f6f1d6 78%,#e9e2c0 100%)}
+#status{flex:none}
+canvas{background:transparent;border:0;border-radius:0;box-shadow:none}
+#score{background:none;border:0;border-radius:0;padding:0}
+[hidden]{display:none!important}
+button{font-family:inherit;color:var(--brown);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* level map */
+.fd-map{min-height:100%;position:relative;padding-bottom:56px}
+.fd-map::before{content:"";position:fixed;top:-90px;right:-70px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,229,138,.55),rgba(255,229,138,0) 70%);pointer-events:none}
+.fd-map::after{content:"";position:fixed;left:0;right:0;bottom:0;height:26px;pointer-events:none;background:repeating-linear-gradient(90deg,#9fcf8f 0 46px,#8fbf7f 46px 92px);opacity:.85}
+.fd-top{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;padding:14px 16px 0;min-height:52px}
+.fd-back{font-weight:800;font-size:15px;color:var(--brown);text-decoration:none;background:#fff;border:2px solid var(--gold2);border-radius:999px;padding:8px 14px}
+.fd-wrap{max-width:520px;margin:0 auto;padding:6px 16px;position:relative;z-index:1}
+.fd-wrap h1{font-size:40px;font-weight:900;letter-spacing:-1px;text-align:center;margin:10px 0 4px}
+.fd-sub{text-align:center;color:var(--soft);font-size:15px;margin:0 0 4px}
+.fd-help{text-align:center;color:var(--soft);font-size:12px;margin:0 0 14px}
+.fd-stat{display:flex;gap:10px;justify-content:center;margin:8px 0 14px}
+.fd-stat span{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 2px 8px var(--sh);font-weight:800}
+.fd-stat img{width:20px;height:20px}
+.fd-btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;cursor:pointer;font-size:18px;font-weight:800;margin:8px 0}
+.fd-pri{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gd);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.fd-pri:active{transform:translateY(2px);border-bottom-width:2px}
+.fd-sec{background:#fff;border:2px solid var(--gold2);box-shadow:0 2px 8px var(--sh)}
+.fd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fd-lc{border-radius:20px;background:#fff;padding:10px 4px;text-align:center;cursor:pointer;box-shadow:0 2px 8px var(--sh);border:2px solid transparent;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fd-lc b{font-size:22px;line-height:1.1}
+.fd-lc em{font-style:normal;font-size:11px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.fd-lc .d{font-size:11px;font-weight:800}
+.fd-lc .s{display:flex;gap:1px;height:15px}.fd-lc .s img{width:15px;height:15px}
+.fd-lc.e1{border-color:var(--green)}.fd-lc.e1 .d{color:var(--gdk)}
+.fd-lc.e2{border-color:var(--gold2)}.fd-lc.e2 .d{color:var(--gd)}
+.fd-lc.e3{border-color:var(--orange)}.fd-lc.e3 .d{color:var(--orange)}
+.fd-lc.e4{border-color:var(--red)}.fd-lc.e4 .d{color:var(--red)}
+.fd-lc.lk{background:rgba(90,61,10,.07);color:rgba(90,61,10,.4);box-shadow:none;cursor:default;border-color:transparent}
+.fd-lc.lk img{width:22px;height:22px;opacity:.6}
+/* stage */
+.fd-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,#c9e6b3 0 60px,#bfdfa8 60px 120px);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.fd-gm{position:relative;overflow:hidden}
+.fd-gm canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fd-hud{position:absolute;left:0;right:0;top:0;padding:.5em .6em;pointer-events:none;color:var(--brown);text-shadow:0 0 4px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);font-weight:800;font-size:.85em}
+.fd-hud button{pointer-events:auto}
+.fd-gold{display:inline-flex;align-items:center;gap:.4em;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid var(--brown);border-radius:999px;padding:.2em .8em .2em .3em;font-size:1.25em;text-shadow:none;box-shadow:0 2px 0 rgba(90,61,10,.3)}
+.fd-gold img{width:1.5em;height:1.5em}
+.fd-line{margin-top:.5em;display:flex;align-items:center;gap:.4em;flex-wrap:wrap;max-width:75%}
+.fd-line img{width:1.2em;height:1.2em}
+.fd-hr{position:absolute;right:.6em;top:.5em;display:flex;gap:.5em}
+.fd-ib{width:2.9em;height:2.9em;border-radius:50%;border:2px solid rgba(90,61,10,.35);background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.fd-ib img{width:62%;height:62%}
+.fd-skills{position:absolute;left:0;right:0;bottom:.6em;display:flex;justify-content:center;gap:1em;pointer-events:none}
+.fd-sk{pointer-events:auto;position:relative;width:4.4em;height:4.4em;border-radius:50%;border:3px solid var(--gold2);background:#fff;padding:0;cursor:pointer;box-shadow:0 3px 8px rgba(60,70,50,.3)}
+.fd-sk img{width:100%;height:100%;border-radius:50%;display:block}
+.fd-sk i{position:absolute;right:-.2em;top:-.3em;font-style:normal;font-size:.75em;font-weight:900;background:var(--brown);color:#fff;border-radius:999px;padding:.1em .5em}
+.fd-sk u{position:absolute;inset:0;border-radius:50%;background:rgba(90,61,10,.6);color:#fff;font-size:1.4em;font-weight:900;display:none;align-items:center;justify-content:center;text-decoration:none}
+.fd-sk.cd u{display:flex}.fd-sk.cd img{filter:grayscale(1)}
+.fd-sk.on{box-shadow:0 0 0 3px #fff3a0,0 0 16px 6px #ffc933}
+.fd-bn{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:2em;font-weight:900;color:#fff;-webkit-text-stroke:0;text-shadow:0 3px 0 var(--gd),0 0 10px rgba(90,61,10,.6);pointer-events:none;opacity:0}
+.fd-bn.go{animation:fdbn 1.8s ease-out}
+@keyframes fdbn{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.1)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.fd-pp{position:absolute;left:.6em;right:.6em;background:#fffdf5;border:3px solid var(--gold2);border-radius:1.2em;padding:.7em;box-shadow:0 6px 20px rgba(60,70,50,.35);z-index:5}
+.fd-pp.top{top:5.5em}.fd-pp.bot{bottom:5.8em}
+.fd-pp h3{margin:0 0 .4em;font-size:1.05em;text-align:center}
+.fd-row{display:flex;align-items:center;gap:.6em;width:100%;background:#fff;border:2px solid var(--gold2);border-radius:.9em;padding:.3em .6em .3em .3em;margin:.25em 0;cursor:pointer;text-align:left;font-size:1em}
+.fd-row .ic{width:2.6em;height:2.6em;flex:none;border-radius:.6em;overflow:hidden;border:2px solid #fff;box-shadow:0 1px 4px var(--sh);background:#fff7d6}
+.fd-row .ic img{width:100%;height:100%;display:block}
+.fd-row .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.fd-row .tx b{font-size:.95em}.fd-row .tx i{font-style:normal;font-size:.75em;color:var(--soft)}
+.fd-row .pr{display:flex;align-items:center;gap:.2em;font-weight:900}.fd-row .pr img{width:1.1em;height:1.1em}
+.fd-row.no{opacity:.5;filter:grayscale(.7);border-color:#ccc}.fd-row.no .pr{color:var(--red)}
+.fd-dots{display:flex;gap:.3em;justify-content:center;margin:.1em 0 .3em}.fd-dots span{width:.8em;height:.8em;border-radius:50%;background:rgba(90,61,10,.15)}.fd-dots span.f{background:var(--gold2);border:1px solid var(--gd)}
+.fd-pd{text-align:center;font-size:.8em;color:var(--soft);margin:0 0 .4em}
+.fd-two{display:flex;gap:.5em}.fd-two .fd-btn{flex:1;min-height:3em;font-size:.95em;margin:.2em 0}
+.fd-two .fd-btn.no{opacity:.45;filter:grayscale(.7)}
+.fd-ov{position:absolute;inset:0;background:rgba(90,61,10,.4);display:flex;align-items:center;justify-content:center;z-index:9;padding:1em}
+.fd-card{background:#fffdf5;border-radius:1.6em;padding:1.3em;width:100%;max-width:21em;text-align:center;box-shadow:0 10px 30px rgba(60,70,50,.4)}
+.fd-card h2{margin:.1em 0 .5em;font-size:1.6em}
+.fd-card .fd-btn{min-height:3.2em;font-size:1em;margin:.45em 0}
+.fd-sts{display:flex;justify-content:center;gap:.3em;margin:.3em 0}.fd-sts img{width:3em;height:3em}
+.fd-sc{font-size:1.2em;font-weight:900;margin:.3em 0 .6em}
+.fd-tg{display:flex;gap:.5em}.fd-tg .fd-btn{flex:1;min-height:2.6em;font-size:.85em;margin:.2em 0}
+</style></head><body>
+<div class="fd-map" id="map">
+  <div class="fd-top"><a class="fd-back" id="back-home" href="../../"></a><div class="auth-area"></div></div>
+  <div class="fd-wrap">
+    <h1 id="m-title"></h1><p class="fd-sub" id="m-sub"></p><p class="fd-help" id="m-help"></p>
+    <div class="fd-stat"><span><img src="images/ui/star.webp" alt=""><b id="m-stars"></b></span><span id="m-best"></span></div>
+    <button class="fd-btn fd-pri" id="endless" type="button"></button>
+    <div class="fd-grid" id="grid"></div>
+  </div>
+</div>
+<div class="fd-stage" id="stage" hidden>
+  <div class="fd-gm" id="gm">
+    <canvas id="cv"></canvas>
+    <div class="fd-hud">
+      <div class="fd-gold"><img src="images/ui/coin.webp" alt=""><b id="h-gold">150</b></div>
+      <div class="fd-line"><img src="images/ui/heart.webp" alt=""><span id="h-lives"></span><span id="h-info"></span></div>
+    </div>
+    <div class="fd-hr"><button class="fd-ib" id="b-mute" type="button"><img id="i-mute" src="images/ui/sound-on.webp" alt=""></button><button class="fd-ib" id="b-pause" type="button"><img src="images/ui/pause.webp" alt=""></button></div>
+    <div class="fd-skills" id="sk"></div>
+    <div class="fd-bn" id="bn"></div>
+    <div class="fd-pp" id="pp" hidden></div>
+    <div class="fd-ov" id="pause" hidden><div class="fd-card"><h2 id="p-t"></h2>
+      <button class="fd-btn fd-pri" id="p-c" type="button"></button>
+      <button class="fd-btn fd-sec" id="p-r" type="button"></button>
+      <button class="fd-btn fd-sec" id="p-l" type="button"></button>
+      <div class="fd-tg"><button class="fd-btn fd-sec" id="p-m" type="button"></button><button class="fd-btn fd-sec" id="p-s" type="button"></button></div></div></div>
+    <div class="fd-ov" id="settle" hidden></div>
+  </div>
+</div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=9"></script>
+</body></html>

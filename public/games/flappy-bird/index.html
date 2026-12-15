@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flappy Bird Game — Play Flappy Bird Online Free | Droid10</title><meta name="description" content="Play Flappy Bird online free — tap or press Space to flap through the pipes and beat your best score. No download, works on phone and PC."><link rel="canonical" href="https://droid10.com/games/flappy-bird/"><meta property="og:title" content="Flappy Bird Game — Play Flappy Bird Online Free | Droid10"><meta property="og:description" content="Play Flappy Bird online free — tap or press Space to flap through the pipes and beat your best score. No download, works on phone and PC."><meta property="og:url" content="https://droid10.com/games/flappy-bird/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../styles.css"><style>
+/* Flappy Bird redo — StackMatch palette + storybook scenery. Component classes use the .fb- prefix. */
+:root{--fb-paper:#fffdf5;--fb-card:#fff;--fb-brown:#5a3d0a;--fb-sub:rgba(90,61,10,.68);--fb-gold:#ffd24a;--fb-gold2:#ffc933;--fb-gd:#c98a12;--fb-orange:#ff7a45;--fb-green:#9fcf8f;--fb-gdk:#6f8a64;--fb-shadow:rgba(60,70,50,.16);--fb-dim:rgba(0,0,0,0);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fb-paper:#2b2616;--fb-card:#3a3220;--fb-brown:#f6ecd0;--fb-sub:rgba(246,236,208,.72);--fb-shadow:rgba(0,0,0,.4);--fb-dim:rgba(10,12,20,.5)}}
+html,body{overscroll-behavior-y:none;overflow-x:clip}
+body{margin:0;padding:0;background:var(--fb-paper);color:var(--fb-brown);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+#status{flex:none}
+#score{background:none;border:0;border-radius:0;padding:0}
+canvas{background:transparent}
+.fb-shell button,.fb-game button{min-height:0;min-width:0;font-family:inherit}
+.fb-ifb{display:none}.fb-noimg>img{display:none}.fb-noimg>.fb-ifb{display:inline}
+
+/* ---------- mode select ---------- */
+.fb-shell{display:flex;flex-direction:column;align-items:center;width:100%;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:10px 14px 28px;background:linear-gradient(var(--fb-dim),var(--fb-dim)),url(images/bg-flappy-bird.webp) center bottom/cover no-repeat var(--fb-paper)}
+.fb-mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:520px;min-height:0;height:44px;margin:0;padding:0;box-sizing:border-box;background:none;border:0;box-shadow:none}
+.sn-back{color:var(--fb-brown);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;text-shadow:0 0 6px rgba(255,255,255,.9)}
+.fb-mright{display:flex;align-items:center;gap:8px}
+.fb-mright .auth-area{display:flex;align-items:center}
+.fb-mright .auth-area [data-auth-action="register"]{display:none}
+.fb-mright .auth-area a,.fb-mright .auth-area button{min-height:0;min-width:0;height:32px;padding:0 14px;box-sizing:border-box;font-size:14px;font-weight:700;border:0;border-radius:999px;background:linear-gradient(180deg,var(--fb-gold),var(--fb-gold2));color:#5a3d0a;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer}
+.fb-coin{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px 0 6px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid var(--fb-gd);color:#5a3d0a;font-size:15px;font-weight:800;line-height:1}
+.fb-coin img{width:20px;height:20px;display:block}
+.fb-main{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:stretch}
+.fb-name{margin:14px 0 4px;text-align:center;font-size:42px;line-height:1.05;font-weight:900;letter-spacing:-1px;color:var(--fb-brown);text-shadow:0 0 8px rgba(255,255,255,.9),0 2px 0 rgba(255,255,255,.7)}
+.fb-sub{margin:0 auto 18px;max-width:420px;text-align:center;font-size:14.5px;line-height:1.45;color:var(--fb-brown);text-shadow:0 0 6px rgba(255,255,255,.9)}
+.fb-mlist{display:flex;flex-direction:column;gap:12px}
+.fb-mcard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:20px;border:3px solid var(--fb-green);background:var(--fb-card);color:var(--fb-brown);text-align:left;cursor:pointer;box-shadow:0 3px 10px var(--fb-shadow)}
+.fb-mcard:active{transform:translateY(2px)}
+.fb-m1{border-color:var(--fb-gold2)}.fb-m2{border-color:var(--fb-orange)}
+.fb-mi{display:block;min-width:0}
+.fb-mn{display:block;font-size:22px;font-weight:900}
+.fb-m0 .fb-mn{color:var(--fb-gdk)}.fb-m1 .fb-mn{color:var(--fb-gd)}.fb-m2 .fb-mn{color:#e0594b}
+.fb-md{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.fb-mg{display:block;font-size:11.5px;color:var(--fb-sub);margin-top:2px}
+.fb-mr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.fb-stars{display:flex;gap:2px}
+.fb-star{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;font-size:24px;color:#ffc933}
+.fb-star img{width:100%;height:100%;display:block}
+.fb-star.off{opacity:.35;filter:grayscale(1)}
+.fb-mb{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800}
+.fb-mb img{width:16px;height:16px;display:block}
+.fb-sum{margin:14px 0 0;text-align:center;font-size:14px;font-weight:800;color:var(--fb-brown);text-shadow:0 0 6px rgba(255,255,255,.9)}
+
+/* ---------- gameplay ---------- */
+.fb-game{position:fixed;inset:0;display:flex;justify-content:center;overflow:hidden;background:linear-gradient(var(--fb-dim),var(--fb-dim)),url(images/bg-flappy-bird.webp) center bottom/cover no-repeat var(--fb-paper);touch-action:none}
+.fb-col{position:relative;width:min(100vw,calc(100vh * .6667));width:min(100vw,calc(100dvh * .6667));height:100%}
+.fb-stage{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.fb-stage::before{content:"";position:absolute;inset:0;background:var(--fb-dim);pointer-events:none;z-index:1}
+#flappyCanvas{display:block;width:100%;height:auto;aspect-ratio:2/3;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:none;cursor:pointer}
+.fb-gtop{position:absolute;top:0;left:0;right:0;margin:0;align-self:stretch;width:100%;max-width:none;box-sizing:border-box;height:52px;min-height:0;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;background:none;border:0;box-shadow:none;z-index:5;pointer-events:none}
+.fb-gtop>*{pointer-events:auto}
+.fb-gr{display:flex;align-items:center;gap:8px}
+.fb-gtitle{position:absolute;left:50%;transform:translateX(-50%);top:14px;max-width:calc(100% - 320px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800;line-height:24px;color:var(--fb-brown);text-shadow:0 0 4px rgba(255,255,255,.95),0 0 9px rgba(255,255,255,.85);pointer-events:none}
+.fb-ic{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.4);color:#5a3d0a;font-size:18px;font-weight:800;line-height:1;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.fb-ic img{width:30px;height:30px;display:block}
+.fb-ic:active{opacity:.7}
+.fb-hud{position:absolute;top:80px;left:0;right:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.fb-hud #scoreVal{font-size:48px;line-height:52px;font-weight:900;color:#fff;-webkit-text-stroke:4px #5a3d0a;paint-order:stroke fill;text-shadow:0 3px 0 rgba(90,61,10,.5);font-variant-numeric:tabular-nums}
+.fb-best{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--fb-brown);text-shadow:0 0 4px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.85)}
+.fb-best img{width:18px;height:18px;display:block}
+.fb-best i{font-style:normal}
+#status{position:absolute;top:150px;left:0;right:0;z-index:4;display:block;height:20px;line-height:20px;padding:0 12px;text-align:center;font-size:13px;font-weight:700;color:var(--fb-brown);text-shadow:0 0 4px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;background:none;border:0}
+.fb-tools{position:absolute;left:10px;top:94px;z-index:5;display:flex;flex-direction:column;gap:8px}
+#startBtn{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:190px;height:60px;min-height:0;padding:0;border:0;border-bottom:4px solid #005bb5;border-radius:20px;background:#0071e3;color:#fff;font-size:21px;font-weight:800;box-shadow:0 8px 22px rgba(0,113,227,.35);cursor:pointer;z-index:3}
+#startBtn:active{transform:translate(-50%,-50%) scale(.97)}
+.fb-btn{display:block;width:100%;height:46px;min-height:0;padding:0 16px;border:0;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;color:var(--fb-brown)}
+.fb-pri{background:linear-gradient(180deg,var(--fb-gold),var(--fb-gold2));color:#5a3d0a;border-bottom:4px solid var(--fb-gd);box-shadow:0 5px 14px rgba(201,138,18,.3)}
+.fb-pri:active{transform:translateY(2px);border-bottom-width:2px}
+.fb-sec{background:#fff;color:#5a3d0a;border:2px solid var(--fb-gold2);box-shadow:0 2px 8px var(--fb-shadow)}
+.fb-ov{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(40,30,10,.35)}
+.fb-pcard{width:min(300px,86%);max-height:88%;overflow:auto;box-sizing:border-box;padding:18px;border-radius:24px;background:var(--fb-card);color:var(--fb-brown);box-shadow:0 12px 34px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:10px}
+.fb-pt{margin:0;text-align:center;font-size:22px;font-weight:900}
+.fb-tgls{display:flex;gap:8px}
+.fb-tgl{flex:1;height:40px;min-height:0;padding:0 6px;border:2px solid var(--fb-gold2);border-radius:999px;background:var(--fb-gold);color:#5a3d0a;font-size:14px;font-weight:800;cursor:pointer}
+.fb-tgl.off{background:#eee8d6;color:#8a7a55;border-color:#d8cfae}
+.fb-hcard p{margin:0;font-size:13px;line-height:1.45;color:var(--fb-sub)}
+.fb-hcard .fb-pt{font-size:19px}
+.fb-over{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:min(290px,88%);max-height:86%;overflow:auto;box-sizing:border-box;padding:14px 16px;border-radius:24px;background:var(--fb-card);color:var(--fb-brown);box-shadow:0 12px 34px rgba(0,0,0,.28);z-index:6;display:flex;flex-direction:column;gap:8px}
+.fb-ot{text-align:center;font-size:20px;font-weight:900}
+.fb-os{text-align:center;font-size:44px;line-height:46px;font-weight:900;color:var(--fb-gd)}
+.fb-ostars{display:flex;justify-content:center;gap:4px}
+.fb-ostars .fb-star{width:44px;height:44px;line-height:44px;font-size:38px}
+.fb-ostars .fb-star{transition:opacity .3s,filter .3s,transform .3s}
+.fb-ostars .fb-star.on{transform:scale(1.12)}
+.fb-ol{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.fb-ol span{display:inline-flex;align-items:center;gap:4px}
+.fb-ol img{width:18px;height:18px;display:block}
+.fb-ol b{font-weight:900}
+.fb-rec{text-align:center;font-size:15px;font-weight:900;color:#e0594b}
+.fb-ovb{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+@media (max-width:480px){
+.fb-gtop{margin-bottom:38px}
+.fb-gtitle{top:calc(100% + 2px);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fb-name{font-size:36px}
+}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Flappy Bird", "url": "https://droid10.com/games/flappy-bird/", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head><body>
+
+<!-- Mode select (first screen) -->
+<div id="modeScreen" class="fb-shell">
+<header class="fb-mtop"><a class="sn-back" href="/games/" data-i18n="back">‹ All games</a><div class="fb-mright"><div class="auth-area"></div><div class="fb-coin"><img data-ic src="images/ui/coin.webp" alt=""><span class="fb-ifb">●</span><b class="fb-coinN">0</b></div></div></header>
+<main class="fb-main">
+<h1 class="fb-name" data-i18n="title">Flappy Bird</h1>
+<p class="fb-sub" data-i18n="intro">Tap or press Space to flap, fly through the pipe gaps, and beat your best score. One hit and it's over.</p>
+<div id="modeList" class="fb-mlist"></div>
+<p id="modeSum" class="fb-sum"></p>
+</main>
+</div>
+
+<!-- Gameplay (full screen) -->
+<div id="gameScreen" class="fb-game" hidden>
+<div class="fb-col">
+<div class="fb-stage">
+<canvas id="flappyCanvas" width="400" height="600" aria-label="Flappy Bird game canvas" data-i18n-aria="canvasAria"></canvas>
+<button id="startBtn" type="button" data-i18n="start">Start</button>
+<div id="over" class="fb-over" hidden><div id="overText"></div><div class="fb-ovb"><button id="againBtn" class="fb-btn fb-pri" type="button" data-i18n="playAgain">Play again</button><button id="modesBtn" class="fb-btn fb-sec" type="button" data-i18n="toModes">Back to Modes</button></div></div>
+</div>
+<header class="fb-gtop">
+<button id="pauseBtn" class="fb-ic" type="button" aria-label="Pause" data-i18n-aria="pauseAria"><img data-ic src="images/ui/pause.webp" alt=""><span class="fb-ifb">II</span></button>
+<span id="gTitle" class="fb-gtitle"></span>
+<div class="fb-gr"><div class="fb-coin"><img data-ic src="images/ui/coin.webp" alt=""><span class="fb-ifb">●</span><b id="coinVal" class="fb-coinN">0</b></div><button id="muteBtn" class="fb-ic" type="button" aria-label="Mute" data-i18n-aria="muteAria"><img id="muteImg" data-ic src="images/ui/sound-on.webp" alt=""><span id="muteFb" class="fb-ifb">♪</span></button></div>
+</header>
+<div id="score" class="fb-hud"><b id="scoreVal">0</b><span class="fb-best"><span><img data-ic src="images/ui/trophy.webp" alt=""><span class="fb-ifb">★</span></span><i data-i18n="bestL">Best</i> <b id="bestVal">0</b></span></div>
+<div id="status" role="status" aria-live="polite">Press Start</div>
+<div class="fb-tools"><button id="restartBtn" class="fb-ic" type="button" aria-label="Restart" data-i18n-aria="restartAria">↻</button><button id="helpBtn" class="fb-ic" type="button" aria-label="Help" data-i18n-aria="helpAria">?</button></div>
+<div id="help" class="fb-ov" hidden><div class="fb-pcard fb-hcard"><h2 class="fb-pt" data-i18n="helpTitle">How to play</h2><p data-i18n="help1"></p><p data-i18n="help2"></p><p data-i18n="help3"></p><p data-i18n="help4"></p><p data-i18n="help5"></p><button id="gotItBtn" class="fb-btn fb-pri" type="button" data-i18n="gotIt">Got it</button></div></div>
+<div id="pauseMenu" class="fb-ov" hidden><div class="fb-pcard"><h2 class="fb-pt" data-i18n="paused">Paused</h2>
+<button id="resumeBtn" class="fb-btn fb-pri" type="button" data-i18n="resume">Resume</button>
+<button id="pauseRestartBtn" class="fb-btn fb-sec" type="button" data-i18n="restartL">Restart</button>
+<button id="pauseModesBtn" class="fb-btn fb-sec" type="button" data-i18n="backModes">Back to Modes</button>
+<div class="fb-tgls"><button id="musicBtn" class="fb-tgl" type="button"></button><button id="soundBtn" class="fb-tgl" type="button"></button></div></div></div>
+</div>
+</div>
+<script src="../../auth.js?v=10"></script>
+<script src="game.js?v=4"></script></body></html>

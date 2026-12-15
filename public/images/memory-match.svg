@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Memory Match</title>
+  <desc id="d">Four playing cards: two face-down blue cards and a matching pair of fox cards, on a soft light background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#e6eefc"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ec5ff"/>
+      <stop offset="1" stop-color="#5aa9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="130" cy="90" r="70" fill="#ffffff" opacity=".6"/>
+  <circle cx="690" cy="370" r="90" fill="#ffffff" opacity=".55"/>
+  <circle cx="680" cy="80" r="26" fill="#0a84ff" opacity=".1"/>
+  <circle cx="115" cy="355" r="34" fill="#34c759" opacity=".1"/>
+  <ellipse cx="400" cy="372" rx="260" ry="16" fill="#000" opacity=".07"/>
+
+  <!-- card 1: face-down -->
+  <g transform="rotate(-8 168 225)">
+    <rect x="103" y="140" width="130" height="170" rx="24" fill="url(#back)"/>
+    <rect x="115" y="152" width="106" height="146" rx="16" fill="none" stroke="#ffffff" stroke-width="4" opacity=".7"/>
+    <path d="M168 200 L190 225 L168 250 L146 225 Z" fill="#ffffff" opacity=".85"/>
+  </g>
+
+  <!-- card 2: fox -->
+  <g transform="rotate(-3 322 225)">
+    <rect x="257" y="140" width="130" height="170" rx="24" fill="#ffffff"/>
+    <rect x="257" y="140" width="130" height="170" rx="24" fill="none" stroke="#dde5f3" stroke-width="3"/>
+    <path d="M287 200 L296 168 L318 188 Z" fill="#ff9f43"/>
+    <path d="M357 200 L348 168 L326 188 Z" fill="#ff9f43"/>
+    <circle cx="322" cy="228" r="38" fill="#ff9f43"/>
+    <path d="M322 232 L292 240 Q322 270 352 240 Z" fill="#ffffff"/>
+    <circle cx="308" cy="222" r="5" fill="#1c1c1e"/>
+    <circle cx="336" cy="222" r="5" fill="#1c1c1e"/>
+    <ellipse cx="322" cy="238" rx="6" ry="4.5" fill="#1c1c1e"/>
+  </g>
+
+  <!-- card 3: fox (matching) -->
+  <g transform="rotate(3 478 225)">
+    <rect x="413" y="140" width="130" height="170" rx="24" fill="#ffffff"/>
+    <rect x="413" y="140" width="130" height="170" rx="24" fill="none" stroke="#bfe9cb" stroke-width="3"/>
+    <path d="M443 200 L452 168 L474 188 Z" fill="#ff9f43"/>
+    <path d="M513 200 L504 168 L482 188 Z" fill="#ff9f43"/>
+    <circle cx="478" cy="228" r="38" fill="#ff9f43"/>
+    <path d="M478 232 L448 240 Q478 270 508 240 Z" fill="#ffffff"/>
+    <circle cx="464" cy="222" r="5" fill="#1c1c1e"/>
+    <circle cx="492" cy="222" r="5" fill="#1c1c1e"/>
+    <ellipse cx="478" cy="238" rx="6" ry="4.5" fill="#1c1c1e"/>
+    <circle cx="526" cy="158" r="12" fill="#34c759"/>
+    <path d="M520 158 L525 163 L533 153" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- card 4: face-down -->
+  <g transform="rotate(8 632 225)">
+    <rect x="567" y="140" width="130" height="170" rx="24" fill="url(#back)"/>
+    <rect x="579" y="152" width="106" height="146" rx="16" fill="none" stroke="#ffffff" stroke-width="4" opacity=".7"/>
+    <path d="M632 200 L654 225 L632 250 L610 225 Z" fill="#ffffff" opacity=".85"/>
+  </g>
+</svg>

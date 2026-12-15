@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2048 Game — Play 2048 Online Free | Droid10</title><meta name="description" content="Play 2048 online free — slide and merge tiles to reach the 2048 tile in this classic puzzle game. No download, works on phone and PC."><link rel="canonical" href="https://droid10.com/games/2048/"><meta property="og:title" content="2048 Game — Play 2048 Online Free | Droid10"><meta property="og:description" content="Play 2048 online free — slide and merge tiles to reach the 2048 tile in this classic puzzle game. No download, works on phone and PC."><meta property="og:url" content="https://droid10.com/games/2048/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+:root{
+  color-scheme:light dark;
+  --gold:#ffd24a;--gold2:#ffc933;--gdk:#c98a12;--brown:#5a3d0a;--green:#c3dccd;--gd:#6f8a64;--orange:#ff7a45;--red:#e0594b;
+  --pill:#fffdf5;--lkbg:#ebe3c6;--lktx:#9c8c6a;
+  --ink:#5a3d0a;--soft:rgba(90,61,10,.7);--glow:rgba(255,253,245,.95);--card:#fff;--cardtx:#5a3d0a;
+  --plate:rgba(255,255,255,.5);--empty:rgba(90,61,10,.1);--ibbg:rgba(255,255,255,.45);--ibbd:rgba(90,61,10,.25);--shade:rgba(60,70,50,.16);
+  --ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--pill:#2e2819;--lkbg:#3a3322;--lktx:#8f836a;--ink:#fff3d6;--soft:rgba(255,243,214,.75);--glow:rgba(20,14,4,.9);--card:#2e2819;--cardtx:#fff3d6;
+    --plate:rgba(0,0,0,.35);--empty:rgba(255,255,255,.08);--ibbg:rgba(255,255,255,.16);--ibbd:rgba(255,243,214,.3);--shade:rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow:hidden;overscroll-behavior-y:none;background:#f6f1d6 none;color:var(--ink);
+  font:16px/1.4 var(--ff);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;z-index:0;background:#f6f1d6 url(images/bg-2048.webp) center top/cover no-repeat;border:0;border-radius:0;box-shadow:none}
+#bg::after{content:"";position:absolute;inset:0;background:rgba(20,14,4,0)}
+@media (prefers-color-scheme:dark){#bg::after{background:rgba(20,14,4,.55)}}
+.screen{position:fixed;inset:0;z-index:1;display:none}
+.screen.on{display:block}
+.col{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:0 12px env(safe-area-inset-bottom,0px)}
+.glow{color:var(--ink);text-shadow:0 0 6px var(--glow),0 0 2px var(--glow),0 0 14px var(--glow)}
+/* 顶栏：完全透明 */
+.top{display:flex;align-items:center;gap:8px;min-height:56px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 6px;margin:0;background:none;border:0;box-shadow:none;max-width:none;width:auto}
+.top.lt{display:grid;grid-template-columns:1fr auto 1fr}
+.back{justify-self:start;color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 0;text-shadow:0 0 6px var(--glow),0 0 2px var(--glow),0 0 14px var(--glow)}
+.ttl{font-weight:900;letter-spacing:-.02em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lt .ttl{font-size:26px}
+.ptop .ttl{flex:1;font-size:15px}
+.rt{display:flex;align-items:center;gap:8px;flex:none;justify-self:end}
+.top .auth-area{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+.top .auth-area button,.top .auth-area a{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;
+  background:var(--ibbg);border:2px solid var(--gold2);color:var(--ink);font:700 14px/1.2 var(--ff);touch-action:manipulation}
+.top .auth-area [data-auth-action="register"]{display:none}
+/* 图标 */
+.ic{width:1.3em;height:1.3em;object-fit:contain;vertical-align:middle;flex:none;-webkit-user-drag:none;user-select:none}
+.fbk{display:inline-flex;align-items:center;justify-content:center;font-weight:900;line-height:1;width:auto;height:auto}
+.ib{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  background:var(--ibbg);border:2px solid var(--ibbd);color:var(--ink);font:900 15px/1 var(--ff);touch-action:manipulation}
+.ib .ic{width:24px;height:24px}
+.ib:focus-visible,.btn:focus-visible,.lc:focus-visible,.tool:focus-visible{outline:3px solid var(--gdk);outline-offset:2px}
+.coin{display:inline-flex;align-items:center;gap:5px;padding:4px 12px 4px 7px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);
+  border:2px solid #8a5a12;color:#5a3d0a;font:800 15px/1.2 var(--ff);font-variant-numeric:tabular-nums}
+.coin .ic{width:22px;height:22px}
+.coin .fbk{color:#c98a12}
+/* 按钮 */
+.btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;
+  font:800 17px/1.1 var(--ff);cursor:pointer;color:#5a3d0a;user-select:none;-webkit-user-select:none;touch-action:manipulation;text-align:center}
+.btn:active{transform:translateY(2px)}
+.btn.pri{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gdk);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.btn.sec{background:#fff;border:2px solid var(--gold2)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+.btn .ic{width:22px;height:22px}
+/* 关卡页 */
+.sub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 4px}
+.map{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 0 28px}
+.tier{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%;margin:16px 0 8px;padding:5px 14px;border-radius:999px;background:var(--pill);
+  border:2px solid rgba(201,138,18,.4);font-weight:900;font-size:17px;text-shadow:none}
+.tier small{font-weight:700;font-size:12px;color:var(--soft);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.lc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 8px;min-height:122px;
+  border-radius:20px;background:var(--card);border:2px solid var(--bc,var(--gold2));box-shadow:0 2px 8px var(--shade);text-align:center;color:var(--cardtx);touch-action:manipulation}
+.lc b{font-size:22px;line-height:1}
+.lc .nm{font-size:12px;font-weight:700;line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.lc .st{display:flex;gap:2px;min-height:18px}
+.lc .st .ic{width:18px;height:18px}
+.lc .st .dim,.rs .dim{filter:grayscale(1);opacity:.3}
+.lc small{font-size:11px;font-weight:700;color:var(--gdk)}
+.lc.lk{background:var(--lkbg);color:var(--lktx);box-shadow:none;cursor:default;border-color:transparent}
+.lc.lk small,.lc.lk .nm{color:var(--lktx)}
+.lc.lk .ic{width:26px;height:26px}
+/* 玩法页 */
+.hud{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:2px 4px}
+.hud .n span{display:block;font-size:12px;font-weight:700}
+.hud .n b{display:block;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+.hud .big b{font-size:36px}
+.hud .r{display:flex;gap:18px}
+.tgt{margin:6px auto 0;width:min(100%,360px);padding:6px 14px;border-radius:999px;background:var(--pill);border:2px solid var(--ibbd);text-align:center;font-weight:800;font-size:14px;color:var(--ink)}
+.tgt i{display:block;height:6px;margin-top:4px;border-radius:999px;background:rgba(90,61,10,.15);overflow:hidden}
+.tgt i s{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .25s}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#bw{--bs:min(94vw,440px,calc(100vh - 320px));width:var(--bs);height:var(--bs);position:relative;container-type:inline-size;touch-action:none;border:0;border-radius:0;box-shadow:none}
+@supports (height:100dvh){#bw{--bs:min(94vw,440px,calc(100dvh - 320px))}}
+#board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2.4cqw;padding:2.4cqw;width:100%;height:100%;margin:0;
+  border:0;border-radius:0;box-shadow:none;background:var(--plate);touch-action:none}
+.c{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:14%;background:var(--empty);
+  font-weight:900;font-size:10cqw;line-height:1;font-variant-numeric:tabular-nums;color:#776e65}
+.c[data-d="2"]{font-size:9.5cqw}.c[data-d="3"]{font-size:8cqw}.c[data-d="4"]{font-size:6.4cqw}.c[data-d="5"]{font-size:5cqw}
+.c[data-v]{background:var(--t);box-shadow:0 .9cqw 0 rgba(0,0,0,.2),inset 0 0 0 .5cqw rgba(255,255,255,.88)}
+.c[data-v]::after{content:"";position:absolute;left:12%;right:12%;top:7%;height:20%;border-radius:999px;background:rgba(255,255,255,.42)}
+.c.new{animation:fin .22s ease-out}
+.c.pop{animation:pop .26s ease-out}
+@keyframes fin{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.28)}100%{transform:scale(1)}}
+.t2{--t:#eee4da}.t4{--t:#ede0c8}
+.t8{--t:#f2b179;color:#fff}.t16{--t:#f59563;color:#fff}.t32{--t:#f67c5f;color:#fff}.t64{--t:#f65e3b;color:#fff}
+.t128{--t:#edcf72;color:#fff}.t256{--t:#edcc61;color:#fff}.t512{--t:#edc850;color:#fff}.t1024{--t:#edc53f;color:#fff}.t2048{--t:#edc22e;color:#fff}.tx{--t:#3c3a32;color:#fff}
+.t8,.t16,.t32,.t64,.t128,.t256,.t512,.t1024,.t2048,.tx{text-shadow:0 .4cqw 0 rgba(0,0,0,.22)}
+@media (prefers-color-scheme:dark){
+  .t2{--t:#3b3b40;color:#e5e5ea}.t4{--t:#4a4a52;color:#f2f2f7}.t8{--t:#b45f1a}.t16{--t:#c2551a}.t32{--t:#c8402d}.t64{--t:#c92a1c}
+  .t128{--t:#a8891a}.t256{--t:#8f9a1a}.t512{--t:#4d9e3a}.t1024{--t:#1f8f9c}.t2048{--t:#6d5bd0}.tx{--t:#4b3a9e}
+}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.fl{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:6cqw;color:#fff;-webkit-text-stroke:.5cqw #c98a12;paint-order:stroke fill;text-shadow:0 0 8px #ffe58a;animation:fl .85s ease-out forwards}
+@keyframes fl{from{opacity:1;transform:translate(-50%,-50%) scale(.8)}to{opacity:0;transform:translate(-50%,-190%) scale(1.25)}}
+.ring{position:absolute;width:22cqw;height:22cqw;margin:-11cqw 0 0 -11cqw;border-radius:50%;border:1.4cqw solid var(--gold);animation:ring .9s ease-out forwards}
+@keyframes ring{from{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(3)}}
+.flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,229,138,.85),rgba(255,229,138,0) 70%);animation:flash .9s ease-out forwards}
+@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tools{display:flex;gap:10px;justify-content:center;width:min(94vw,440px)}
+.tool{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 14px;min-height:50px;border-radius:16px;cursor:pointer;
+  background:rgba(255,255,255,.92);border:2px solid var(--gold2);color:#5a3d0a;font:800 15px/1.2 var(--ff);touch-action:manipulation}
+.tool:active{transform:translateY(2px)}
+.tool i{font-style:normal;font-size:12px;color:var(--gd)}
+.tool .pr{display:inline-flex;align-items:center;gap:3px;font-weight:900}
+.tool .pr .ic{width:18px;height:18px}
+.tool .pr.bad{color:var(--red)}
+.tool:disabled{opacity:.5;cursor:default;filter:grayscale(.6);transform:none}
+.hint{margin:0;font-size:12.5px;font-weight:700;text-align:center}
+/* 弹层 */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(60,45,15,.5);touch-action:none}
+.ov.show{display:flex}
+.card{width:min(100%,360px);max-height:100%;overflow-y:auto;background:var(--card);color:var(--cardtx);border-radius:24px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;padding:0;font-size:26px;font-weight:900;color:var(--cardtx);background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+.card .btn.sec{background:transparent;color:var(--cardtx)}
+.sw{display:flex;align-items:center;justify-content:space-between;font-weight:800;padding:4px 2px}
+.sw button{all:unset;cursor:pointer;min-width:64px;text-align:center;padding:7px 14px;border-radius:999px;background:rgba(90,61,10,.15);color:var(--cardtx);font:800 14px/1 var(--ff);touch-action:manipulation}
+.sw button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#5a3d0a}
+.rs{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}
+.rs .ic{width:56px;height:56px;transition:filter .3s,opacity .3s}
+.rs .fbk{font-size:44px;color:#999}
+.rs .lit{filter:none;opacity:1;animation:pop .45s}
+.rs .fbk.lit{color:#ffc933}
+.row{display:flex;justify-content:space-between;font-weight:700;font-size:16px;padding:3px 4px}
+.row b{font-variant-numeric:tabular-nums}
+.nb{color:var(--orange);font-weight:900}
+#confetti{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;top:-24px;font-style:normal;font-size:16px;font-weight:900;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:25;padding:10px 20px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid #8a5a12;
+  color:#5a3d0a;font-weight:900;display:none;white-space:nowrap;max-width:92vw}
+#toast.show{display:block;animation:fin .25s}
+@media (prefers-reduced-motion:reduce){.c.new,.c.pop,.shake{animation:none}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "2048", "url": "https://droid10.com/games/2048/", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head><body>
+<div id="bg"></div>
+
+<div id="lv" class="screen on"><div class="col">
+  <div class="top lt">
+    <a class="back" href="/games/" data-i18n="back">‹ All games</a>
+    <h1 class="ttl glow" style="margin:0;font-size:inherit">2048</h1>
+    <div class="rt"><div class="auth-area"></div></div>
+  </div>
+  <div class="sub">
+    <button type="button" class="btn pri sm" id="endlessBtn"><span data-i18n="endless">Endless Mode</span></button>
+    <div class="coin"><b class="cv">0</b></div>
+  </div>
+  <div class="map" id="map"></div>
+</div></div>
+
+<div id="pl" class="screen" style="touch-action:none"><div class="col">
+  <div class="top ptop">
+    <button type="button" class="ib" id="pauseBtn" aria-label="Pause" data-i18n-aria="pauseA"></button>
+    <span class="ttl glow" id="plTitle"></span>
+    <div class="rt"><div class="coin"><b class="cv">0</b></div><button type="button" class="ib" id="muteBtn" aria-label="Sound" data-i18n-aria="muteA"></button></div>
+  </div>
+  <div class="hud glow">
+    <div class="n big"><span data-i18n="score">Score</span><b id="sc">0</b></div>
+    <div class="r"><div class="n"><span data-i18n="best">Best</span><b id="bs">0</b></div><div class="n"><span data-i18n="moves">Moves</span><b id="mv">0</b></div></div>
+  </div>
+  <div class="tgt" id="tgt"><span id="tgtT"></span><i><s id="tgtB"></s></i></div>
+  <div class="stage">
+    <div id="bw"><div id="board" role="img" aria-label="2048 game board" data-i18n-aria="boardLabel"></div><div id="fx"></div></div>
+    <div class="tools">
+      <button type="button" class="tool" id="undoBtn"><span><span data-i18n="undo">Undo</span> <i class="left"></i></span><span class="pr"><b>10</b></span></button>
+      <button type="button" class="tool" id="shufBtn"><span><span data-i18n="shuffle">Shuffle</span> <i class="left"></i></span><span class="pr"><b>15</b></span></button>
+    </div>
+    <p class="hint glow" data-i18n="hint">Swipe to merge · Arrow keys / WASD</p>
+  </div>
+</div>
+  <div class="ov" id="pauseOv"><div class="card" role="dialog" aria-modal="true">
+    <h2 data-i18n="paused">Paused</h2>
+    <button type="button" class="btn pri" id="resumeBtn"><span data-i18n="resume">Resume</span></button>
+    <button type="button" class="btn sec" id="restartBtn"><span data-i18n="restart">Restart</span></button>
+    <button type="button" class="btn sec" id="toLvBtn"><span data-i18n="toLevels">Back to Levels</span></button>
+    <div class="sw"><span data-i18n="music">Music</span><button type="button" id="musicT" role="switch"></button></div>
+    <div class="sw"><span data-i18n="sound">Sound</span><button type="button" id="soundT" role="switch"></button></div>
+  </div></div>
+  <div class="ov" id="resOv"><div class="card" role="dialog" aria-modal="true">
+    <h2 id="resT"></h2><div class="rs" id="resS"></div><div id="resR"></div><div id="resB" style="display:flex;flex-direction:column;gap:10px;margin-top:6px"></div>
+  </div></div>
+  <div id="confetti"></div><div id="toast"></div>
+</div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=6"></script></body></html>

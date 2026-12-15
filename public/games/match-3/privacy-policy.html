@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // 优先读 URL 参数（App 内打开时会带 ?lang=），其次存档里的语言，最后看系统语言。
+    (function () {
+      var match = /[?&]lang=(en|zh)(?:&|$)/.exec(location.search);
+      var lang = match && match[1];
+      if (!lang) {
+        try {
+          var saved = localStorage.getItem('stackmatch.web.lang.v1');
+          if (saved === 'en' || saved === 'zh') lang = saved;
+        } catch (error) {
+          // ignore
+        }
+      }
+      if (!lang) {
+        lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      }
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.className = 'lang-' + lang;
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fruit Match Farm — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 64px;
+      background: #f6f4e9;
+      color: #33412f;
+      font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.3; }
+    h2 { margin: 36px 0 10px; font-size: 20px; }
+    h3 { margin: 22px 0 6px; font-size: 16px; }
+    p, li { margin: 8px 0; }
+    ul { padding-left: 22px; }
+    .meta { color: #6c7866; font-size: 13px; }
+    .card {
+      margin: 18px 0 8px;
+      padding: 16px 18px;
+      background: #fffdf5;
+      border: 1px solid #e2ddc9;
+      border-radius: 14px;
+    }
+    a { color: #2f6b4c; }
+    .top-nav { margin: 10px 0 24px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .lang-btn {
+      padding: 6px 14px;
+      border: 1px solid #c9c3ab;
+      border-radius: 999px;
+      background: #fffdf5;
+      color: #33412f;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    html.lang-en .lang-btn[data-set-lang="en"],
+    html.lang-zh .lang-btn[data-set-lang="zh"] {
+      background: #46775a;
+      border-color: #46775a;
+      color: #fff;
+    }
+    /* 一次只显示一种语言。 */
+    html.lang-en #zh,
+    html.lang-zh #en { display: none; }
+    footer { margin-top: 40px; color: #6c7866; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top-nav" role="group" aria-label="Language / 语言">
+    <button class="lang-btn" type="button" data-set-lang="en">English</button>
+    <button class="lang-btn" type="button" data-set-lang="zh">中文</button>
+  </div>
+
+  <section id="en" lang="en">
+    <h1>Fruit Match Farm — Privacy Policy</h1>
+    <p class="meta">Effective date: <time datetime="2026-11-19">November 19, 2026</time> · Version 1.0</p>
+
+    <div class="card">
+      <strong>Short version:</strong> Fruit Match Farm does not collect, transmit, sell or share
+      personal data. The game has no account system, no advertising SDK, no analytics SDK and no
+      third-party tracking. Your progress is stored only on your own device.
+    </div>
+
+    <h2>1. Information we collect</h2>
+    <p>We do not collect any personal information. We do not ask for your name, email address,
+      phone number, contacts, photos, location, or any device identifier.</p>
+    <p>The game does not create a user account and does not require a network connection after
+      it has been loaded.</p>
+
+    <h2>2. Data stored on your device</h2>
+    <p>To let you continue where you left off, the game saves the following data locally, in your
+      browser's or app's local storage:</p>
+    <ul>
+      <li>Unlocked levels, stars earned per level, total coins, chests and best score;</li>
+      <li>Music and sound on/off settings;</li>
+      <li>Your language choice (English or Chinese).</li>
+    </ul>
+    <p>This data never leaves your device. It is not sent to us or to any third party. You can
+      erase it at any time by clearing the app's storage or the browser's site data.</p>
+
+    <h2>3. Advertising and in-app purchases</h2>
+    <p>The game contains no advertising, no ad SDKs and no in-app purchases. It does not use the
+      advertising identifier (AD ID).</p>
+
+    <h2>4. Children's privacy</h2>
+    <p>The game is suitable for a general audience and does not knowingly collect any information
+      from children. Because no personal data is collected at all, no special parental consent is
+      required for data processing.</p>
+
+    <h2>5. Distribution platforms</h2>
+    <p>If you installed the game from an app store such as Google Play, the store itself may
+      collect information (for example install and crash statistics) under its own privacy
+      policy. That collection is performed by the store, not by this game. Please refer to
+      <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>
+      for details.</p>
+    <p>If you play the web version, the website host may keep standard server access logs
+      (such as IP address and requested file) as part of normal web hosting. Those logs are
+      controlled by the hosting provider and are not used by us to identify players.</p>
+
+    <h2>6. Security</h2>
+    <p>Because the game does not transmit data, there is no server-side database of player data
+      that could be breached. Local game data is protected by your device's normal app and
+      browser sandboxing.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>If the game's data practices change (for example, if a future version adds online
+      features), this policy will be updated before that version is released, and the effective
+      date above will change.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions about this policy: <a href="mailto:time88ai@gmail.com">time88ai@gmail.com</a></p>
+    <p>Developer: Qian Ye</p>
+  </section>
+
+  <section id="zh" lang="zh-CN">
+    <h1>乐消消蔬果 — 隐私政策</h1>
+    <p class="meta">生效日期：<time datetime="2026-11-19">2026 年 11 月 19 日</time> · 版本 1.0</p>
+
+    <div class="card">
+      <strong>简要说明：</strong>《乐消消蔬果》不收集、不上传、不出售、不共享任何个人数据。
+      游戏没有账号系统，没有广告 SDK，没有统计 SDK，也没有第三方追踪。游戏进度只保存在你自己的设备上。
+    </div>
+
+    <h2>1. 我们收集哪些信息</h2>
+    <p>我们不收集任何个人信息，不会索取你的姓名、邮箱、电话号码、通讯录、照片、位置或任何设备标识符。</p>
+    <p>游戏不需要创建账号，加载完成后也不需要联网即可游玩。</p>
+
+    <h2>2. 保存在设备上的数据</h2>
+    <p>为了让你下次继续玩，游戏会在浏览器或应用的本机存储中保存以下内容：</p>
+    <ul>
+      <li>已解锁关卡、每关星级、累计金币、宝箱和最高分；</li>
+      <li>音乐与音效的开关设置；</li>
+      <li>你选择的语言（中文或英文）。</li>
+    </ul>
+    <p>这些数据不会离开你的设备，不会发送给我们或任何第三方。你可以随时通过清除应用存储
+      或浏览器站点数据删除这些内容。</p>
+
+    <h2>3. 广告与内购</h2>
+    <p>游戏不含广告、不含广告 SDK，也不含应用内购买，不使用广告标识符（AD ID）。</p>
+
+    <h2>4. 儿童隐私</h2>
+    <p>游戏适合普通用户，不会有意收集儿童的任何信息。由于完全不收集个人数据，
+      不涉及针对儿童的数据处理或监护人同意问题。</p>
+
+    <h2>5. 分发平台</h2>
+    <p>如果你通过 Google Play 等应用商店安装本游戏，商店本身可能依据其隐私政策收集信息
+      （例如安装与崩溃统计）。这类收集由商店完成，与本游戏无关，详见
+      <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a>。</p>
+    <p>如果你玩的是网页版，网站托管服务商可能保留常规的服务器访问日志（如 IP 地址、
+      请求的文件），这属于正常的网站托管行为，由托管服务商控制，我们不会用它识别玩家。</p>
+
+    <h2>6. 安全</h2>
+    <p>由于游戏不上传数据，服务器端不存在可被攻击的玩家数据库。本机数据受设备正常的
+      应用与浏览器沙箱保护。</p>
+
+    <h2>7. 政策更新</h2>
+    <p>如果未来版本改变了数据处理方式（例如加入联网功能），我们会在发布该版本前更新本政策，
+      并修改上方的生效日期。</p>
+
+    <h2>8. 联系方式</h2>
+    <p>隐私相关问题请联系：<a href="mailto:time88ai@gmail.com">time88ai@gmail.com</a></p>
+    <p>千叶</p>
+  </section>
+
+  <footer>
+    <p>Fruit Match Farm · <a id="backToGame" href="./index.html">Back to game</a></p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var TITLES = {
+      en: 'Fruit Match Farm — Privacy Policy',
+      zh: '乐消消蔬果 — 隐私政策'
+    };
+    var BACK = { en: 'Back to game', zh: '返回游戏' };
+
+    function apply(lang) {
+      var isZh = lang === 'zh';
+      document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+      document.documentElement.className = 'lang-' + lang;
+      document.title = TITLES[lang];
+      var back = document.getElementById('backToGame');
+      if (back) {
+        back.textContent = BACK[lang];
+      }
+    }
+
+    apply(document.documentElement.className.indexOf('lang-zh') !== -1 ? 'zh' : 'en');
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set-lang]'), function (button) {
+      button.addEventListener('click', function () {
+        apply(button.getAttribute('data-set-lang'));
+      });
+    });
+
+    // 在 App 内嵌打开时，不跳转页面，通知外层关闭浮层。
+    if (window.self !== window.top) {
+      var back = document.getElementById('backToGame');
+      if (back) {
+        back.addEventListener('click', function (event) {
+          event.preventDefault();
+          try {
+            window.parent.postMessage({ type: 'stackmatch-close-privacy' }, '*');
+          } catch (error) {
+            // ignore
+          }
+        });
+      }
+    }
+  })();
+</script>
+</body>
+</html>

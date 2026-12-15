@@ -1,0 +1,16 @@
+# 安卓第十站 / droid10
+> droid10.com 的 Android 总站。游戏、工具、漏洞库都在同一域名的子目录下。中英文双语。
+> The main hub of droid10: free browser games, Android screen/DPI tools and a CVE database, all under one domain. Bilingual (zh/en).
+
+## Sections
+- [Games 游戏](/games): 42 free casual browser games (Snake, 2048, Minesweeper, Pac-Man, Sokoban, Blackjack...). No download, phone and PC. Single game pages: /games/<slug>/.
+- [Tools 工具](/tools): Android screen density (DPI), resolution, dp/px/sp and density-bucket converters.
+- [Phone tests 手机体检中心](/tests/): 12 free in-browser hardware tests — microphone, keyboard, battery, camera, dead pixels, headphones, speaker, touchscreen, screen, refresh rate, vibration, sensors. Single tests: /tests/<slug>-test/.
+- [CVE 漏洞库](/cve): 6657 public Android Security Bulletin entries, 2015-08 to present (131 months), from ASB, OSV and NVD.
+- [Sign in 登录](/login): optional; syncs game progress across devices. Accounts are separate from aizhizi.
+
+## Notes
+- Game list data: /games.json
+- Language: stored client-side; add ?lang=en or ?lang=zh to force a language.
+
+- [Android Tools Downloads](https://droid10.com/downloads/): Latest Android Studio, SDK, Gradle, OpenJDK, scrcpy and AOSP source download commands with official and Tsinghua mirror links.

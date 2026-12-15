@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fishing Farm 钓鱼农场 - Free Online Game | droid10</title>
+<meta name="description" content="Cast your line into the farm pond and hook fish before time runs out. 50 levels across 5 waters plus endless mode — dodge boots and sharks, catch the golden koi, open treasure chests."><link rel="canonical" href="https://droid10.com/games/fishing/"><meta property="og:type" content="website"><meta property="og:title" content="Fishing Farm 钓鱼农场 - Free Online Game | droid10"><meta property="og:description" content="Cast your line into the farm pond and hook fish before time runs out. 50 levels across 5 waters plus endless mode — dodge boots and sharks, catch the golden koi, open treasure chests."><meta property="og:url" content="https://droid10.com/games/fishing/"><meta property="og:image" content="https://droid10.com/images/fishing.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Fishing Farm", "alternateName": "钓鱼农场", "description": "Cast your line into the farm pond and hook fish before time runs out. 50 levels across 5 waters plus endless mode — dodge boots and sharks, catch the golden koi, open treasure chests.", "url": "https://droid10.com/games/fishing/", "image": "https://droid10.com/images/fishing.jpg", "genre": "Arcade", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<style>
+html, body { overscroll-behavior-y: none; }
+/* shared-stylesheet trap overrides */
+#status{flex:none;font-size:38px;color:var(--brown,#5a3d0a)}
+canvas{background:transparent}
+#score{background:none;border:0;border-radius:0;padding:0;color:var(--brown,#5a3d0a)}
+/* fi- component styles */
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;color:#5a3d0a;
+  background:linear-gradient(rgba(255,253,245,.9),rgba(246,241,214,.92)),#fffdf5 url(images/bg.webp?v=1) center/cover fixed}
+#fi-map{display:none;min-height:100vh}
+.fi-wrap{max-width:520px;margin:0 auto;padding:14px 16px 60px}
+.fi-top{display:flex;align-items:center;gap:10px}
+.fi-top #authSlot{margin-left:auto}
+.fi-back{color:#5a3d0a;text-decoration:none;font-weight:800;background:#fff;border:2px solid #ffc933;border-radius:999px;padding:8px 14px;box-shadow:0 2px 8px rgba(60,70,50,.13)}
+.fi-coin{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#5a3d0a;background:linear-gradient(180deg,#ffe58a,#ffc933);border:2px solid #8a5a1c;border-radius:999px;padding:3px 12px 3px 8px;margin-left:auto}
+.fi-top .fi-coin{margin-left:auto}.fi-top #authSlot{margin-left:0}
+.fi-name{font-size:42px;font-weight:900;letter-spacing:-1px;text-align:center;margin:18px 0 2px}
+.fi-name span{color:#c98a12}
+.fi-sub{text-align:center;color:rgba(90,61,10,.7);font-size:14px;margin:0 0 16px}
+.fi-btn{display:block;width:100%;min-height:54px;border:0;border-radius:999px;cursor:pointer;font-size:17px;font-weight:800;color:#5a3d0a;margin:9px 0;font-family:inherit}
+.fi-btn.p{background:linear-gradient(180deg,#ffd24a,#ffc933);border-bottom:4px solid #c98a12;box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.fi-btn.p:active{transform:translateY(2px);border-bottom-width:2px}
+.fi-btn.s{background:#fff;border:2px solid #ffc933;box-shadow:0 2px 8px rgba(60,70,50,.13)}
+.fi-sec{font-size:20px;font-weight:800;margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.fi-sec small{font-size:12px;font-weight:700;color:rgba(90,61,10,.6)}
+.fi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fi-lv{border-radius:20px;background:#fff;padding:12px 8px 10px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 8px rgba(60,70,50,.13);color:#5a3d0a;font-family:inherit;min-width:0}
+.fi-lv b{display:block;font-size:24px}
+.fi-lv span{display:block;font-size:13px;font-weight:700;margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi-lv em{display:block;font-style:normal;font-size:11px;font-weight:800;margin-bottom:4px}
+.fi-lv i{display:flex;justify-content:center;gap:2px}
+.fi-lv.d0{border-color:#c3dccd}.fi-lv.d0 em{color:#6f8a64}
+.fi-lv.d1{border-color:#ffc933}.fi-lv.d1 em{color:#c98a12}
+.fi-lv.d2{border-color:#ff7a45}.fi-lv.d2 em{color:#e0594b}
+.fi-lv.d3{border-color:#e0594b}.fi-lv.d3 em{color:#a8322a}
+.fi-lv.lock{background:rgba(90,61,10,.07);color:rgba(90,61,10,.4);box-shadow:none}
+#fi-game{display:none;position:fixed;inset:0;z-index:50;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;
+  background:#e9e2c0 url(images/bg.webp?v=1) center/cover}
+.fi-stage{position:relative;height:100%;width:min(100vw,calc(100vh*.62));margin:0 auto;touch-action:none}
+#fi-cv{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;border-radius:0;box-shadow:none;background:transparent}
+#fi-hud{position:absolute;inset:0;pointer-events:none;color:#5a3d0a;font-weight:800;
+  text-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}
+#fi-hud .r1,#fi-hud .r2,#fi-hud .r3{position:absolute;left:12px;right:12px;display:flex;align-items:center;gap:10px}
+#fi-hud .r1{top:calc(10px + env(safe-area-inset-top,0px))}
+#fi-hud .r2{top:calc(58px + env(safe-area-inset-top,0px));justify-content:space-between}
+#fi-hud .r3{top:calc(88px + env(safe-area-inset-top,0px))}
+#fi-hud .nm{flex:1;text-align:center;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fi-hud .sc{font-size:20px}
+#fi-hud .hr{display:flex;gap:3px}.hr img{filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}.hr img.off{opacity:.3;filter:grayscale(1)}
+#fi-hud .tb{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.35)}
+#fi-hud .tb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffd24a,#ffc933)}
+#fi-hud .r3 span{font-size:13px;min-width:70px;text-align:right}
+.fi-ib{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.fi-ib img{width:22px;height:22px}
+#fi-hud .fi-coin{margin:0;text-shadow:none;font-size:15px}
+.fi-bait{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;
+  border:2px solid #8a5a1c;border-radius:999px;padding:9px 16px;font:800 14px inherit;font-family:inherit;color:#5a3d0a;cursor:pointer;text-shadow:none;white-space:nowrap;
+  background:linear-gradient(180deg,#ffe58a,#ffc933)}
+.fi-bait.off{background:rgba(160,160,160,.55);border-color:rgba(90,61,10,.35);color:rgba(60,50,30,.6);filter:grayscale(1);cursor:not-allowed}
+.fi-bait .red{color:#d0281c}.fi-bait u{text-decoration:none;color:#8a5a1c}
+#fi-pop{position:fixed;inset:0;z-index:100;background:rgba(60,50,20,.45);display:flex;align-items:center;justify-content:center;touch-action:none}
+#fi-pop[hidden]{display:none}
+.fi-card{background:#fffdf5;border-radius:26px;padding:22px 20px;width:min(88vw,360px);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 12px 40px rgba(60,50,20,.35);color:#5a3d0a}
+.fi-card h2{margin:0 0 10px;font-size:26px}
+.fi-stars{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.fi-big{font-size:20px;font-weight:800;margin:6px 0;display:flex;align-items:center;justify-content:center;gap:6px}
+.fi-note{font-size:13px;color:rgba(90,61,10,.7);margin:8px 0}
+.fi-row{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;background:#fff;border:2px solid #f0e3b0;border-radius:18px;padding:6px 14px;margin:8px 0;font:800 16px inherit;font-family:inherit;color:#5a3d0a;cursor:pointer}
+.fi-row span{flex:1;text-align:left}.fi-row em{font-style:normal;color:#c98a12}
+#fi-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(90,61,10,.9);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
+</style></head>
+<body>
+<div id="fi-map"></div>
+<div id="fi-game"><div class="fi-stage"><canvas id="fi-cv"></canvas><div id="fi-hud"></div></div></div>
+<div id="fi-pop" hidden><div class="fi-card" id="fi-card"></div></div>
+<div id="fi-toast"></div>
+<script src="/auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=2"></script>
+</body></html>

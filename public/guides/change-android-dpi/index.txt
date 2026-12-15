@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3g91j1srhm7wa.js"
+3:I[33499,["$2"],"LangProvider"]
+4:I[4121,["$2"],"default"]
+5:I[13642,["$2"],"default"]
+6:I[39756,["$2"],"default"]
+7:I[37457,["$2"],"default"]
+8:"/_next/static/chunks/379joz852d_72.js"
+9:I[29306,["$2","$8"],"default"]
+e:"/_next/static/chunks/22rba-3w2x_47.js"
+f:I[12471,["$2","$e"],"default"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+19:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/2ehe2pk_vm_er.css","style"]
+b:X
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lf",null,{}],[["$","script","script-0",{"src":"/_next/static/chunks/22rba-3w2x_47.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"change-android-dpi","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qd"}]]
+a:[["children",{"s":"guides","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
+0:{"P":null,"c":["","guides","change-android-dpi",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ehe2pk_vm_er.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3g91j1srhm7wa.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","script",null,{"async":true,"src":"https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');"}}]]}],["$","body",null,{"children":["$","$L3",null,{"children":["$","$L4",null,{"name":"Droid10","footer":["$","$L5",null,{}],"children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L9",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}],null]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":"$L15"}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":"$L18"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$19",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ehe2pk_vm_er.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"GsUiP-MWrUUQHoeBkv_CD"}
+b:C
+15:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1a:I[27201,["$2"],"IconMark"]
+12:null
+18:[["$","title","0",{"children":"How to change Android DPI with adb (and reset it) | Droid10"}],["$","meta","1",{"name":"description","content":"Change Android screen density with adb shell wm density, pick a safe value, and reset it if the UI breaks. Includes wireless debugging steps."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://tool.droid10.com/guides/change-android-dpi/"}],["$","meta","4",{"property":"og:title","content":"Droid10 — Android Screen Density, DPI & Resolution Tools"}],["$","meta","5",{"property":"og:description","content":"Free Android screen tools: DPI and resolution lookup for a curated set of phones, a density bucket calculator, dp/px converter and aspect-ratio helper. Nothing is uploaded — every calculation runs in your browser."}],["$","meta","6",{"property":"og:url","content":"https://tool.droid10.com/"}],["$","meta","7",{"property":"og:site_name","content":"Droid10"}],["$","meta","8",{"property":"og:image","content":"https://tool.droid10.com/assets/droidtools-hero.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Droid10 — Android Screen Density, DPI & Resolution Tools"}],["$","meta","14",{"name":"twitter:description","content":"Free Android screen tools: DPI and resolution lookup for a curated set of phones, a density bucket calculator, dp/px converter and aspect-ratio helper. Nothing is uploaded — every calculation runs in your browser."}],["$","meta","15",{"name":"twitter:image","content":"https://tool.droid10.com/assets/droidtools-hero.jpg"}],["$","link","16",{"rel":"icon","href":"/assets/droidtools-logo.png"}],["$","link","17",{"rel":"apple-touch-icon","href":"/assets/droidtools-logo.png"}],["$","$L1a","18",{}]]

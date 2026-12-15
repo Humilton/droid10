@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zombie Shooter 僵尸射手 - Free Online Game | droid10</title>
+<meta name="description" content="Survive 75 seconds per level across 5 maps — farm, graveyard, corn maze, swamp and ruined town. Weapons auto-fire and level up as you collect XP gems; zombies get tougher every level. Clear all 50 levels."><link rel="canonical" href="https://droid10.com/games/zombie-shooter/"><meta property="og:type" content="website"><meta property="og:title" content="Zombie Shooter 僵尸射手 - Free Online Game | droid10"><meta property="og:description" content="Survive 75 seconds per level across 5 maps — farm, graveyard, corn maze, swamp and ruined town. Weapons auto-fire and level up as you collect XP gems; zombies get tougher every level. Clear all 50 levels."><meta property="og:url" content="https://droid10.com/games/zombie-shooter/"><meta property="og:image" content="https://droid10.com/images/zombie-shooter.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Zombie Shooter", "alternateName": "僵尸射手", "description": "Survive 75 seconds per level across 5 maps — farm, graveyard, corn maze, swamp and ruined town. Weapons auto-fire and level up as you collect XP gems; zombies get tougher every level. Clear all 50 levels.", "url": "https://droid10.com/games/zombie-shooter/", "image": "https://droid10.com/images/zombie-shooter.jpg", "genre": "Arcade", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+html,body{overscroll-behavior-y:none;height:100%;overflow:hidden;margin:0}
+:root{--paper:#fffdf5;--paper2:#f6f1d6;--card:#fff;--gold:#ffd24a;--gold2:#ffc933;--gold-dark:#c98a12;--brown:#5a3d0a;--red:#e0594b;--green:#c3dccd;--green-dark:#6f8a64;--forest:#2f6b3f;--soft:rgba(90,61,10,.65);--shadow:rgba(60,70,50,.15)}
+*{box-sizing:border-box}
+button{min-height:0;min-width:0;font-family:inherit}
+body{color:var(--brown);background:linear-gradient(180deg,var(--paper),var(--paper2));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+/* shared styles.css traps overridden */
+#status{flex:0 0 auto}
+canvas{background:transparent;border-radius:0;box-shadow:none}
+#score{background:none;border:0;padding:0;border-radius:0}
+.off{display:none!important}
+.zs-scr{position:fixed;inset:0}
+.zs-btn{border:0;border-radius:999px;cursor:pointer;font-weight:800;color:#5a3d0a;font-size:16px;padding:0 16px;height:46px}
+.zs-pri{background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid var(--gold-dark);box-shadow:0 6px 16px rgba(201,138,18,.35)}
+.zs-pri:active{transform:translateY(2px);border-bottom-width:2px}
+.zs-sec{background:var(--card);border:2px solid var(--gold2);box-shadow:0 2px 8px var(--shadow)}
+.zs-dan{background:linear-gradient(180deg,#f07a6c,var(--red));color:#fff;border-bottom:4px solid #a83a30}
+.zs-gh{background:transparent;color:var(--soft);font-size:12px;height:30px}
+.zs-row{display:flex;gap:8px;justify-content:center}.zs-row .zs-btn{flex:1}
+/* level page */
+#zsMenu{overflow-y:auto;overscroll-behavior:contain;background:url(images/level-bg.webp?v=1) center bottom/cover no-repeat}
+.zs-hd{position:relative;height:120px;background:linear-gradient(180deg,#bfe0a8,#e8f1c8);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.zs-bk{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid #fff;color:#5a3d0a;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.zs-hd .auth-area{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px}
+.zs-hd .auth-area [data-auth-action="register"]{display:none}
+.zs-ti{background:linear-gradient(180deg,#b07a36,#8b5a1e);border:3px solid #5e3c12;border-bottom-width:6px;border-radius:16px;padding:6px 26px;text-align:center;color:#fff3d6;font-size:28px;font-weight:900}
+.zs-mb{max-width:520px;margin:0 auto;padding:12px 12px 30px}
+.zs-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zs-sc{background:var(--card);border-radius:16px;padding:8px 4px;text-align:center;box-shadow:0 2px 8px var(--shadow)}
+.zs-sc b{display:block;font-size:22px;color:var(--gold-dark)}.zs-sc small{font-size:11px;color:var(--soft)}
+.zs-pg{margin:12px 0 8px;font-size:13px;font-weight:800;text-align:center}
+.zs-pb{height:10px;border-radius:99px;background:rgba(90,61,10,.12);overflow:hidden;margin-top:4px}
+.zs-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.zs-zone{margin-top:18px}
+.zs-zt{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-radius:14px;background:var(--forest);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.zs-zt small{font-weight:700;opacity:.85}
+.zs-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zs-lc{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;border:0;background:var(--card);color:var(--brown);text-align:left;cursor:pointer;box-shadow:0 2px 8px var(--shadow)}
+.zs-lc .no{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;border:3px solid var(--green-dark);background:rgba(90,61,10,.06)}
+.zs-lc.normal .no{border-color:var(--gold2)}.zs-lc.hard .no{border-color:#ff7a45}.zs-lc.expert .no{border-color:var(--red)}
+.zs-lc .nm{flex:1;min-width:0;font-weight:800;font-size:13px;line-height:1.2}
+.zs-lc .ss{display:flex;gap:1px;margin-top:3px}.zs-lc .ss img{width:13px;height:13px}
+.zs-lc.lk{cursor:default;box-shadow:none;background:#f3ead2;color:#8a7a5a}.zs-lc img.lkI{width:18px;height:18px}
+/* game */
+#zsGame{overflow:hidden;touch-action:none;background:#2b3a2a;color:#fff}
+#zsCv{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;border-radius:0;box-shadow:none;touch-action:none}
+.zs-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;background:transparent;pointer-events:none;text-shadow:0 0 6px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9)}
+.zs-top>*{pointer-events:auto}
+.zs-ib{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none}
+.zs-ib img{width:20px;height:20px}
+.zs-ct{flex:1;min-width:0;text-align:center;pointer-events:none}
+.zs-ct b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zs-ct span{font-size:22px;font-weight:900;line-height:1.1}
+.zs-pill{display:flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:99px;font-weight:900;font-size:14px;flex:none;text-shadow:none}
+.zs-coin{background:linear-gradient(180deg,var(--gold),var(--gold2));border:2px solid #8b5a1e;color:#5a3d0a}
+.zs-hp{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.5);color:#fff}
+.zs-pill img{width:16px;height:16px}
+#zsXp{position:absolute;left:0;top:0;height:4px;width:0;background:var(--gold2);z-index:6}
+#zsBoss{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(300px,70vw);height:14px;border-radius:8px;background:rgba(0,0,0,.4);border:2px solid #fff;overflow:hidden;z-index:5}
+#zsBoss i{display:block;height:100%;width:100%;background:#c0463f}
+#zsW{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.zs-wi{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);font-size:11px;font-weight:800;line-height:1.15;text-shadow:none}
+.zs-wi img{width:34px;height:34px;border-radius:9px;background:#fff}
+.zs-wi i{display:block;font-style:normal;color:var(--gold);letter-spacing:1px;font-size:10px}
+#zsBn{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 3px 0 #c98a12,0 0 14px rgba(0,0,0,.5);pointer-events:none;opacity:0;z-index:5}
+#zsBn.show{animation:zsf 1.6s ease-out}
+@keyframes zsf{0%{opacity:0;transform:scale(.8)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+/* panels */
+.zs-pn{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,16,10,.55)}
+.zs-pn.on{display:flex}
+.zs-cd{background:var(--card);color:var(--brown);text-shadow:none;border-radius:20px;padding:16px;max-height:100%;overflow:auto;width:100%;max-width:400px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.zs-cd h2{margin:0 0 8px;font-size:20px}.zs-cd p{margin:4px 0;font-size:14px}
+.zs-col{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.zs-ups{display:flex;gap:8px;margin-top:8px}
+.zs-up{flex:1;min-width:0;border:2px solid var(--gold2);border-bottom-width:4px;border-radius:16px;background:#fffaf0;color:var(--brown);padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.zs-up .ic{width:48px;height:48px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+.zs-up .ic img{width:100%;height:100%;border-radius:12px}
+.zs-up b{font-size:13px}.zs-up small{font-size:11px;line-height:1.25;color:var(--soft)}.zs-up i{font-style:normal;color:var(--gold-dark);font-size:11px;letter-spacing:1px}
+.zs-stars img{width:38px;height:38px;margin:4px 2px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=7"></script>
+</head><body>
+<div id="zsMenu" class="zs-scr">
+<div class="zs-hd"><a class="zs-bk" href="/games/" data-i18n-aria="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></a><div class="auth-area"></div><div class="zs-ti" data-i18n="title">Zombie Shooter</div></div>
+<div class="zs-mb">
+<div class="zs-st"><div class="zs-sc"><b id="stCoins">0</b><small data-i18n="coinsT"></small></div><div class="zs-sc"><b id="stKills">0</b><small data-i18n="killsT"></small></div><div class="zs-sc"><b id="stBest">0</b><small data-i18n="bestT"></small></div></div>
+<div class="zs-pg"><span id="zsPg"></span><div class="zs-pb"><i id="zsPb"></i></div></div>
+<div class="zs-row"><button class="zs-btn zs-pri" id="contBtn" type="button" data-i18n="cont"></button><button class="zs-btn zs-sec" id="endlessBtn" type="button" data-i18n="endless"></button></div>
+<div id="zsZones"></div>
+</div></div>
+<div id="zsGame" class="zs-scr off">
+<canvas id="zsCv"></canvas><div id="zsXp"></div>
+<div class="zs-top"><button class="zs-ib" id="pauseBtn" type="button" data-i18n-aria="pause"><img src="images/pause.webp" alt=""></button><div class="zs-ct"><b id="zsName"></b><span id="zsTime">1:15</span></div><div class="zs-pill zs-hp"><img src="images/heart.webp" alt=""><span id="zsHp">100</span></div><div class="zs-pill zs-coin"><img src="images/coin.webp" alt=""><span id="zsCoin">0</span></div><button class="zs-ib" id="muteBtn" type="button" data-i18n-aria="mute"><img id="muteImg" src="images/sound-on.webp" alt=""></button></div>
+<div id="zsBoss" class="off"><i id="zsBossF"></i></div>
+<div id="zsBn"></div><div id="zsW"></div>
+</div>
+<div class="zs-pn" id="pausePanel"><div class="zs-cd"><h2 data-i18n="paused"></h2><div class="zs-col"><button class="zs-btn zs-pri" id="resBtn" type="button" data-i18n="resume"></button><button class="zs-btn zs-dan" id="restartBtn" type="button" data-i18n="restart"></button><button class="zs-btn zs-sec" id="backBtn" type="button" data-i18n="backMenu"></button></div><div class="zs-row"><button class="zs-btn zs-gh mbtn" type="button"></button><button class="zs-btn zs-gh sbtn" type="button"></button></div></div></div>
+<div class="zs-pn" id="upPanel"><div class="zs-cd"><h2 data-i18n="lvlup"></h2><p data-i18n="pick"></p><div class="zs-ups" id="zsUps"></div></div></div>
+<div class="zs-pn" id="endCard"><div class="zs-cd"><h2 id="endTitle"></h2><div class="zs-stars" id="endStars"></div><p id="endInfo"></p><div class="zs-col"><button class="zs-btn zs-pri" id="nextBtn" type="button" data-i18n="next"></button><button class="zs-btn zs-sec" id="replayBtn" type="button" data-i18n="replay"></button><button class="zs-btn zs-gh" id="endBack" type="button" data-i18n="backMenu"></button></div></div></div>
+<div class="zs-pn" id="errPanel"><div class="zs-cd"><h2>Image missing</h2><p id="errTxt"></p><div class="zs-col"><button class="zs-btn zs-sec" id="errBack" type="button" data-i18n="backMenu"></button></div></div></div>
+</body>
+</html>

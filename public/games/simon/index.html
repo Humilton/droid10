@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simon 西蒙记忆 - Free Online Game | droid10</title><link rel="canonical" href="https://droid10.com/games/simon/"><meta property="og:type" content="website"><meta property="og:title" content="Simon 西蒙记忆 - Free Online Game | droid10"><meta property="og:description" content="Watch the colour sequence, then repeat it back. Each round adds one more step."><meta property="og:url" content="https://droid10.com/games/simon/"><meta property="og:image" content="https://droid10.com/images/simon.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Simon", "alternateName": "西蒙记忆", "description": "Watch the colour sequence, then repeat it back. Each round adds one more step.", "url": "https://droid10.com/games/simon/", "image": "https://droid10.com/images/simon.jpg", "genre": "Memory", "gamePlatform": ["Web Browser", "Android", "PC"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "droid10", "url": "https://droid10.com/"}}</script><meta name="description" content="Watch the colour sequence, then repeat it back. Each round adds one more step.">
+<link rel="stylesheet" href="../../styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<style>
+:root{--gold:#ffd24a;--gold2:#ffc933;--gd:#c98a12;--brown:#5a3d0a;--gdk:#6f8a64;--red:#e0594b;--sh:rgba(60,70,50,.13);--halo:0 0 4px #fffdf5,0 0 8px #fffdf5,0 1px 2px #fffdf5}
+html,body{overscroll-behavior-y:none;overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;color:var(--brown);background:linear-gradient(180deg,#fffdf5 0%,#f6f1d6 78%,#e9e2c0 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+@media (prefers-color-scheme:dark){body{background:#1f261a}#bg::after{content:"";position:absolute;inset:0;background:rgba(10,14,8,.5)}}
+#bg{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;z-index:-1;background:#f6f1d6 url(images/bg-simon.webp) center/cover no-repeat}
+body.playing #bg{max-width:560px}
+button{font-family:inherit}
+.coin{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 8px;border:2px solid #8a5a12;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffc933);font-weight:800;font-size:15px;color:var(--brown)}
+.coin img{width:20px;height:20px}
+/* levels */
+#lv{max-width:760px;margin:0 auto;padding:0 12px 40px;box-sizing:border-box}
+body.playing #lv{display:none}
+.lvtop{position:relative;display:flex;align-items:center;justify-content:space-between;height:52px;margin:0;width:100%;max-width:none;padding:0;box-sizing:border-box;background:none;border:0;box-shadow:none}
+.lvtop .back{color:var(--brown);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;text-shadow:var(--halo)}
+.lvtop .ttl{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:52px;font-size:22px;font-weight:900;white-space:nowrap;text-shadow:var(--halo)}
+.lvtop .auth-area{display:flex;align-items:center}
+.lvtop .auth-area [data-auth-action="register"]{display:none}
+.bar2{display:flex;align-items:center;justify-content:space-between;margin:4px 0}
+.endless{display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;min-width:0;padding:0 16px;border:0;border-bottom:4px solid var(--gd);border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--brown);font-size:15px;font-weight:800;box-shadow:0 6px 16px rgba(201,138,18,.35);cursor:pointer}
+.endless img{width:24px;height:24px}
+.tier{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:22px 4px 8px;font-size:17px;font-weight:900;text-shadow:var(--halo)}
+.tier small{font-size:12px;font-weight:700;color:var(--gdk)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;min-height:0;padding:10px 4px 8px;border:2px solid var(--gold2);border-radius:18px;background:#fff;color:var(--brown);box-shadow:0 2px 8px var(--sh);cursor:pointer;text-align:center;box-sizing:border-box}
+.card:active{transform:translateY(1px)}
+.card .n{font-size:22px;font-weight:900;line-height:1}
+.card .nm{font-size:12px;font-weight:700;line-height:1.2;min-height:29px;overflow-wrap:anywhere}
+.card .stc{display:flex;gap:2px;align-items:center;justify-content:center;min-height:16px;font-size:13px;color:var(--gd)}
+.card .stc img{width:16px;height:16px}
+.card .stc img.off{filter:grayscale(1);opacity:.3}
+.card small{font-size:11px;color:var(--gdk);font-weight:700}
+.card.locked{background:rgba(255,253,245,.7);border-color:rgba(90,61,10,.15);color:rgba(90,61,10,.45);box-shadow:none;cursor:default}
+.card.locked .stc img{filter:none;opacity:.7}
+/* play */
+#pv{display:none;flex-direction:column;height:100vh;height:100dvh;max-width:560px;margin:0 auto;position:relative;overflow:hidden}
+body.playing #pv{display:flex}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0;align-self:stretch;width:100%;box-sizing:border-box;height:56px;padding:0 10px;background:none;border:0;border-radius:0;box-shadow:none}
+.top .ttl{position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:calc(100% - 330px);line-height:56px;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:var(--halo);pointer-events:none}
+.top .rt{display:flex;align-items:center;gap:6px}
+.ib{width:44px;height:44px;min-width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:var(--brown);font-size:20px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ib img{width:26px;height:26px}
+.ib.sm{width:36px;height:36px}
+@media (max-width:480px){
+ .top{margin-bottom:38px}
+ .top .ttl{top:calc(100% + 2px);width:calc(100% - 16px);max-width:none;text-align:center;font-size:14px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .top .ib{width:36px;height:36px;min-width:36px;min-height:36px}
+}
+.hud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 16px;padding:0 10px;font-size:15px;font-weight:800;text-shadow:var(--halo)}
+.liv{font-size:20px;color:var(--red);letter-spacing:2px}
+.liv i{font-style:normal}.liv i.x{color:rgba(90,61,10,.25)}
+.rprow{display:flex;justify-content:center;margin:8px 0 0}
+.rp{display:inline-flex;align-items:center;gap:8px;min-width:0;min-height:40px;height:40px;padding:0 16px;border:2px solid var(--gold2);border-radius:999px;background:#fff;color:var(--brown);font-size:15px;font-weight:800;box-shadow:0 2px 8px var(--sh);cursor:pointer}
+.rp .pr{display:inline-flex;align-items:center;gap:3px}.rp .pr img{width:18px;height:18px}
+.rp:disabled{opacity:.55;cursor:default}
+.rp.poor .pr{color:var(--red)}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.bwrap{position:relative;width:min(92vw,calc(100vh - 260px),460px);width:min(92vw,calc(100dvh - 260px),460px);min-width:200px;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;height:100%}
+.bwrap.shake{animation:shake .25s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pad{position:relative;border:0;border-radius:0;background:none;box-shadow:none;padding:0;margin:0;min-width:0;min-height:0;opacity:.55;transition:opacity .1s,transform .1s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.pad img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.pad .num{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 26px/1 sans-serif;color:#fff;-webkit-text-stroke:4px rgba(50,30,5,.85);paint-order:stroke fill;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
+.pad.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 0 4px rgba(255,210,74,.9),0 0 24px rgba(255,210,74,.8)}
+.pad.lit img{filter:drop-shadow(0 0 10px rgba(255,210,74,.95))}
+.pad.bad{opacity:1;box-shadow:0 0 0 4px rgba(224,89,75,.95),0 0 24px rgba(224,89,75,.9)}
+.pad.fb{border-radius:50%;background:var(--c)}.pad.fb img{display:none}
+.ov0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:transparent}
+.ov0 button{pointer-events:auto;width:190px;height:60px;border:0;border-radius:20px;background:#0071e3;color:#fff;font-size:21px;font-weight:700;box-shadow:0 8px 22px rgba(0,113,227,.35);cursor:pointer}
+.status{margin:0;padding:6px 10px calc(14px + env(safe-area-inset-bottom));text-align:center;min-height:22px;font-weight:800;text-shadow:var(--halo)}
+#status{flex:none} /* shared styles.css has #status{flex:0 0 100%} under <=640px; in column flex #pv that makes status 100vh tall and collapses the stage (word-guessing lesson) */
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(40,30,10,.45)}
+.box{position:relative;width:min(340px,100%);max-height:90vh;max-height:90dvh;overflow:auto;box-sizing:border-box;padding:20px;border-radius:24px;background:#fff;color:var(--brown);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.box h3{margin:0 0 10px;font-size:20px}
+.box p{margin:0 0 10px;font-size:14px;line-height:1.5;text-align:left}
+.b1,.b2{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:0 16px;border-radius:999px;color:var(--brown);font-size:16px;font-weight:800;cursor:pointer}
+.b1{border:0;border-bottom:4px solid var(--gd);background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 6px 16px rgba(201,138,18,.3)}
+.b2{border:2px solid var(--gold2);background:#fff}
+.tg{display:flex;gap:8px}.tg .b2{min-width:0;font-size:14px;padding:0 6px}
+.tg .b2.on{background:#fff6cf}
+.res{display:flex;justify-content:space-between;gap:16px;margin:6px 0;font-size:15px}
+.nb{margin:8px 0 0;color:var(--gd);font-weight:900;font-size:17px}
+.rs{display:flex;justify-content:center;gap:8px;margin:6px 0 10px}
+.rs span{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:36px;color:var(--gd);opacity:.25;filter:grayscale(1);transform:scale(.8);transition:all .3s}
+.rs span.on{opacity:1;filter:none;transform:scale(1.15)}
+.rs img{width:100%;height:100%}
+#conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.pop{position:absolute;left:0;right:0;top:18%;text-align:center;font-size:30px;font-weight:900;color:#fff;-webkit-text-stroke:5px var(--gd);paint-order:stroke fill;animation:pop 1.6s ease-out forwards;pointer-events:none}
+@keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.7)}25%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-50px)}}
+</style></head>
+<body>
+<div id="bg"></div>
+<main id="lv">
+ <header class="lvtop"><a class="back" href="/games/" data-i18n="back">‹ All games</a><span class="ttl" data-i18n="title">Simon</span><div class="auth-area"></div></header>
+ <div class="bar2"><button class="endless" id="endBtn" type="button"><img src="images/ui/trophy.webp" alt="" onerror="this.style.display='none'"><span data-i18n="endless">Endless Mode</span></button><span class="coin"><img src="images/ui/coin.webp" alt="" onerror="this.style.display='none'"><b class="coinN">0</b></span></div>
+ <div id="lvGrid"></div>
+</main>
+<section id="pv">
+ <header class="top"><button class="ib" id="pauseBtn" type="button" data-i18n-aria="pauseA" aria-label="Pause"></button><span class="ttl" id="pTtl"></span><div class="rt"><span class="coin"><img src="images/ui/coin.webp" alt="" onerror="this.style.display='none'"><b class="coinN">0</b></span><button class="ib" id="muteBtn" type="button" data-i18n-aria="muteA" aria-label="Mute"></button></div></header>
+ <div class="hud"><span id="tgt"></span><span id="stp"></span><span class="liv" id="liv"></span><button class="ib sm" id="helpBtn" type="button" data-i18n-aria="helpA" aria-label="Help">?</button></div>
+ <div class="rprow"><button class="rp" id="rpBtn" type="button"><span data-i18n="replay">Replay</span><span id="rpN"></span><span class="pr"><img src="images/ui/coin.webp" alt="" onerror="this.style.display='none'">10</span></button></div>
+ <div class="stage"><div class="bwrap" id="bwrap"><div class="board" id="board"></div><div class="ov0" id="startOv"><button id="startBtn" type="button" data-i18n="start">Start</button></div></div></div>
+ <p class="status" id="status" aria-live="polite"></p>
+</section>
+<div class="ov" id="pauseOv" hidden><div class="box"><h3 data-i18n="paused">Paused</h3>
+ <button class="b1" type="button" data-act="resume" data-i18n="resume">Resume</button>
+ <button class="b2" type="button" data-act="restart" data-i18n="restart">Restart</button>
+ <button class="b2" type="button" data-act="lv" data-i18n="toLevels">Back to Levels</button>
+ <div class="tg" style="margin-top:8px"><button class="b2" id="mBtn" type="button" data-act="music"></button><button class="b2" id="sBtn" type="button" data-act="sound"></button></div></div></div>
+<div class="ov" id="helpOv" hidden><div class="box"><h3 data-i18n="helpTitle">How to play</h3>
+ <p data-i18n="help1"></p><p data-i18n="help2"></p><p data-i18n="help3"></p><p data-i18n="help4"></p><p data-i18n="help5"></p><p data-i18n="help6"></p>
+ <button class="b1" type="button" data-act="close" data-i18n="gotIt">Got it</button></div></div>
+<div class="ov" id="resOv" hidden><div id="conf"></div><div class="box" id="resBox"></div></div>
+<script src="../../auth.js?v=10"></script>
+<script src="/shared/progress.js?v=2"></script>
+<script src="game.js?v=4"></script>
+</body></html>

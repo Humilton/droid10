@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 安卓第十站</title>
+<meta name="description" content="登录安卓第十站：一个账号，通行安卓第十站。">
+<link rel="canonical" href="https://droid10.com/login">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="stylesheet" href="/static/hub.css?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+</head>
+<body data-page="login">
+<header class="top">
+  <a class="brand" href="/"><i class="mark" aria-hidden="true"></i><span data-i="brand">安卓第十站</span></a>
+  <nav class="links" aria-label="主导航"><a href="/login" data-i="nav_login" aria-current="page">登录</a><a href="/login/register" data-i="nav_register">注册</a></nav>
+  <button type="button" class="pill" id="lang" aria-label="切换语言 / Switch language"><span data-l="zh">中</span><span data-l="en">EN</span></button>
+</header>
+<main class="stage" id="main">
+  <div class="scene" aria-hidden="true"><p>安卓第十站<span>droid10</span></p></div>
+  <section class="auth-card">
+    <h1 data-i="login_title">登录</h1>
+    <p class="sub" data-i="login_sub">一个账号，通行安卓第十站</p>
+    <form id="f-login" novalidate>
+      <div class="field">
+        <label for="email" data-i="email">邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="pw" data-i="password">密码</label>
+        <input id="pw" name="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn primary" id="btn-login" data-i="btn_login">登录</button>
+    </form>
+    <p class="aux"><a href="/login/reset" data-i="forgot">忘记密码？</a><span aria-hidden="true"> · </span><a href="/login/register" data-i="auth_register">没有账号？去注册</a></p>
+    <div class="me" id="me-panel" hidden>
+      <p><span data-i="signed_as">已登录：</span><b class="em" id="me-email"></b></p>
+      <div class="field">
+        <label for="username-input" data-i="username_label">显示名字</label>
+        <input id="username-input" name="username" type="text" autocomplete="off" maxlength="20">
+        <p class="sub" data-i="username_hint">各站登录后显示这个名字；留空则显示邮箱 @ 前面的部分</p>
+      </div>
+      <p class="msg" id="msg-username" role="status" aria-live="polite"></p>
+      <button type="button" class="btn primary" id="btn-username" data-i="btn_save_username">保存显示名字</button>
+      <button type="button" class="btn ghost" id="btn-logout" data-i="btn_logout">退出登录</button>
+    </div>
+  </section>
+</main>
+<script src="/login/app.js?v=7"></script>
+</body>
+</html>
