@@ -1,41 +1,43 @@
-# droid10 · 安卓第十站
+# droid10
 
-**👉 在线访问：https://droid10.com**
+**English** | [简体中文](README.zh-CN.md)
 
-人人免费、安全、快乐用好手机。
+**👉 Visit online: https://droid10.com**
 
-droid10 是一个面向所有手机用户的免费站点：不用下载、不用注册，打开网页就能玩游戏、用工具、查漏洞、下载开发软件。免费核心完整，不卖焦虑，不做成瘾设计。
+Free, safe, and happy phone use for everyone.
 
-## 站点内容
+droid10 is a free website for all phone users: no downloads, no sign-up — open the page and play games, use tools, look up vulnerabilities, and download developer software. The free core is complete; we don't sell anxiety and we don't build addictive design.
 
-- **🎮 游戏** — 42 款免费在线小游戏，中英双语，手机电脑都能玩，登录后关卡跨设备同步
+## What's on the site
+
+- **🎮 Games** — 42 free online mini-games in English and Chinese, playable on phone and desktop, with cross-device level sync after login
   https://droid10.com/games/
-- **🧰 工具** — Android 实用工具与指南
+- **🧰 Tools** — Practical Android tools and guides
   https://droid10.com/tools/
-- **📱 机型库** — 主流机型参数与指南
+- **📱 Device library** — Specs and guides for 73 mainstream phones
   https://droid10.com/devices/
-- **🩺 手机体检** — 麦克风、键盘、电池、摄像头、坏点、耳机等 12 项硬件检测，浏览器里直接测
+- **🩺 Phone tests** — 12 hardware tests in your browser: microphone, keyboard, battery, camera, dead pixels, headphones, and more
   https://droid10.com/tests/
-- **⬇️ 下载中心** — Android Studio、SDK、NDK、Gradle、Flutter、VS Code 等开发软件最新版索引，附官方链接、校验值与安装说明
+- **⬇️ Downloads** — Latest-version index for Android Studio, SDK, NDK, Gradle, Flutter, VS Code and other developer software, with official links, checksums, and install notes
   https://droid10.com/downloads/
-- **🛡️ 漏洞库** — 6600+ 条 Android 安全漏洞（CVE），含 CVSS 评分与中文说明
+- **🛡️ Vulnerability library** — 6,600+ Android security vulnerabilities (CVEs) with CVSS scores and Chinese summaries
   https://droid10.com/cve/
-- **📲 应用** — droid10 出品的 Android 应用
+- **📲 Apps** — Android apps by droid10
   https://droid10.com/apps/
 
-英文版：https://droid10.com/en/
+Chinese version: https://droid10.com/ · English version: https://droid10.com/en/
 
-## 技术栈
+## Tech stack
 
 - Cloudflare Pages + Pages Functions + D1
-- 原生 HTML/CSS/JS，游戏图片 WebP、共享音频库、共享游戏库 `/shared/game-lib.js`
-- 中英双语独立 URL + hreflang，sitemap / llms.txt / IndexNow
+- Vanilla HTML/CSS/JS; game images in WebP, shared audio library, shared game library `/shared/game-lib.js`
+- Bilingual with separate URLs + hreflang, sitemap / llms.txt / IndexNow
 
-## 目录
+## Layout
 
-- `public/` — 站点静态文件（首页、游戏、工具、体检、下载、漏洞库等）
-- `functions/` — Pages Functions（登录、关卡同步、匿名测量、中间件）
+- `public/` — static site files (home, games, tools, tests, downloads, CVE library, etc.)
+- `functions/` — Pages Functions (login, level sync, anonymous measurement, middleware)
 
-## 说明
+## Note
 
-本仓库是 https://droid10.com 的站点代码。欢迎访问站点本身，游戏和工具全部免费使用。
+This repository holds the site code for https://droid10.com. Just visit the site — all games and tools are free to use.

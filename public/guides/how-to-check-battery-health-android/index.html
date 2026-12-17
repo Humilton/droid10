@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>安卓怎么查电池健康？没有百分比怎么办 | droid10</title><meta name="description" content="安卓查电池健康的方法：先找系统自带入口，没有百分比时用续航和耗电明细判断，附鼓包安全提醒和换电池时机。">
+<link rel="canonical" href="https://droid10.com/guides/how-to-check-battery-health-android/">
+<link rel="alternate" hreflang="zh-CN" href="https://droid10.com/guides/how-to-check-battery-health-android/"><link rel="alternate" hreflang="en" href="https://droid10.com/en/guides/how-to-check-battery-health-android/"><link rel="alternate" hreflang="x-default" href="https://droid10.com/guides/how-to-check-battery-health-android/">
+<meta property="og:type" content="website"><meta property="og:title" content="安卓怎么查电池健康？没有百分比怎么办 | droid10"><meta property="og:description" content="安卓查电池健康的方法：先找系统自带入口，没有百分比时用续航和耗电明细判断，附鼓包安全提醒和换电池时机。"><meta property="og:url" content="https://droid10.com/guides/how-to-check-battery-health-android/">
+<meta name="twitter:card" content="summary"><style>
+:root{--cream:#FAF6EC;--ink:#1F3A3A;--green:#2E7D5B;--green2:#3FA46F;--gold:#F5B301;--gold2:#FFD24A;--soft:rgba(31,58,58,.66);--line:#DCE5CF;--sh:rgba(46,90,70,.16)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FAF6EC,#F3EEDC 70%,#E7EFD9);min-height:100vh;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}.logo span{color:var(--green)}
+.lang{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px;font-weight:800}
+.hero{text-align:center;padding:18px 0 6px}.kicker{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--green);text-transform:uppercase}
+h1{margin:8px 0;font-size:clamp(28px,6vw,42px);line-height:1.2;letter-spacing:-.5px}.lede{color:var(--soft);max-width:600px;margin:0 auto;font-size:16px}
+.card{background:#fff;border-radius:24px;padding:24px 22px;margin:20px 0;box-shadow:0 10px 30px var(--sh);border-bottom:6px solid var(--green)}
+.card.gold{border-bottom-color:var(--gold)}h2{margin:0 0 12px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+p{margin:8px 0}ol,ul{margin:8px 0;padding-left:22px}li{margin:7px 0}.soft{color:var(--soft)}
+.answer{font-size:17px}.warn{background:#FFF6DE;border:1.5px solid var(--gold2);border-radius:16px;padding:14px 16px;margin:14px 0}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:800;cursor:pointer}
+.rel{display:flex;flex-wrap:wrap;gap:10px}.rel a{padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:800;text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--soft)}
+.calc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:560px){.calc{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:800;color:var(--soft);display:block}input{width:100%;margin-top:5px;padding:13px;border:1.5px solid var(--line);border-radius:14px;font-size:17px;color:var(--ink);background:var(--cream)}
+.result{text-align:center;padding:18px 0 4px}.result .num{font-size:clamp(42px,10vw,64px);font-weight:900;color:var(--green);line-height:1}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.presets button{padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;cursor:pointer;color:var(--ink)}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:22px 0 0}code{background:var(--cream);padding:1px 6px;border-radius:6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "安卓怎么查电池健康", "step": [{"@type": "HowToStep", "text": "设置 → 电池，找电池健康或电池状况入口"}, {"@type": "HowToStep", "text": "没有入口时看电池使用情况与续航表现"}, {"@type": "HowToStep", "text": "鼓包或异常发烫立即停用送修"}]}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="logo" href="/">droid<span>10</span></a><a class="lang" href="/en/guides/how-to-check-battery-health-android/">EN</a></header>
+<section class="hero"><div class="kicker">droid10 指南</div><h1>安卓怎么查电池健康？</h1><p class="lede">安卓没有统一的健康百分比，先找系统入口，找不到就用这几种方法判断。</p></section>
+
+<section class="card"><h2>先给答案</h2><p class="answer">安卓没有像 iPhone 那样全机型统一的「电池健康百分比」。先看<strong>设置 → 电池</strong>里有没有电池健康 / 电池状况入口（部分 Pixel、三星等机型有）；没有的话，用续航表现判断：充满后正常使用明显比新机时少一大截、或电量百分比跳变，就说明电池老化了。</p></section>
+<section class="card"><h2>三种查法，从准到粗</h2><ol>
+<li><strong>系统自带入口（最准）：</strong>设置 → 电池，找「电池健康」「电池状况」或「电池信息」。有百分比就以它为准；不同品牌位置不同，也可能藏在「设备维护 / 设备保养」里。</li>
+<li><strong>看耗电明细：</strong>设置 → 电池 → 电池使用情况。如果没有哪个应用异常耗电，但总续航还是明显变短，多半是电池本身老化。</li>
+<li><strong>第三方应用估算（仅参考）：</strong>这类应用靠充电记录推算容量，需要多次完整充电才有参考价值，数字不要当真，更不要为它付费或开一堆权限。</li></ol>
+<div class="warn"><strong>安全提醒：</strong>如果手机后盖鼓起、屏幕被顶开、或异常发烫，立刻停用并送修，不要继续充电。鼓包电池有起火风险，这不是「健康度低」能形容的。</div></section>
+<section class="card gold"><h2>什么时候该换电池？</h2><ul>
+<li>健康度显示低于约 80%，且续航已经影响日常使用。</li>
+<li>电量从 30% 直接跳到关机，或插电才开得了机。</li>
+<li>换电池前先备份；优先官方或正规维修点，确认是原装 / 合格电池并要保修凭证。</li></ul>
+<p class="soft">延长寿命的简单做法：别长期满电插着不用、别在高温下充电玩游戏、开启系统自带的充电上限 / 电池保护（如果有）。</p></section>
+<section class="card"><h2>常见问题</h2><details><summary>为什么我的安卓找不到电池健康百分比？</summary><p>很多安卓机型系统里根本没这个入口，不是你没找对。用续航表现和耗电明细判断即可，不必为了一个数字装应用。</p></details><details><summary>拨号盘输代码查电池靠谱吗？</summary><p>网上流传的工程代码在很多机型上已失效或只显示电压等原始数据，解读容易出错。能打开也只作参考，不要改里面的设置。</p></details><details><summary>电池健康 85% 还能用吗？</summary><p>能。百分比只是参考，关键看续航够不够你一天用。不够用再考虑换电池，不必一到某个数字就换。</p></details></section>
+<section class="card"><h2>相关页面</h2><div class="rel"><a href="/guides/how-to-clear-cache-android/">安卓怎么清缓存</a><a href="/tools/what-is-my-phone/">我是什么手机</a><a href="/guides/">全部指南</a></div></section>
+
+<footer>人人免费、安全、快乐用好手机 · droid10</footer></div></body></html>

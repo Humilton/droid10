@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://droid10.com/tools/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
-<url><loc>https://droid10.com/devices/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
+<url><loc>https://droid10.com/devices/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://droid10.com/tools/dpi-calculator/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
 <url><loc>https://droid10.com/tools/dp-px-converter/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
 <url><loc>https://droid10.com/tools/dp-px/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
@@ -21,6 +21,16 @@
 <url><loc>https://droid10.com/guides/ppi-vs-dpi/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
 <url><loc>https://droid10.com/guides/smallest-width/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
 <url><loc>https://droid10.com/guides/dp-vs-sp/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
+<url><loc>https://droid10.com/devices/galaxy-s25-ultra/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/galaxy-s25/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/pixel-10-pro-xl/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/pixel-10/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/iphone-17-pro-max/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/xiaomi-15/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/redmi-note-14-pro/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/oneplus-13/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/oppo-find-x8-pro/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://droid10.com/devices/honor-magic-7-pro/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://droid10.com/devices/pixel-9-pro/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
 <url><loc>https://droid10.com/devices/pixel-9/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
 <url><loc>https://droid10.com/devices/pixel-9-pro-xl/</loc><lastmod>2026-12-10T23:40:02.234Z</lastmod></url>
@@ -150,4 +160,10 @@
 <url><loc>https://droid10.com/en/tests/speaker-test/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://droid10.com/en/tests/touch-screen-test/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://droid10.com/en/tests/vibration-test/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://droid10.com/guides/how-to-clear-cache-android/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://droid10.com/en/guides/how-to-clear-cache-android/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://droid10.com/guides/how-to-check-battery-health-android/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://droid10.com/en/guides/how-to-check-battery-health-android/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://droid10.com/tools/ppi-calculator/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://droid10.com/en/tools/ppi-calculator/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PPI Calculator — Pixel Density Calculator | droid10</title><meta name="description" content="Free PPI calculator: enter resolution and diagonal screen size to get pixel density instantly, with a table of common phone screens.">
+<link rel="canonical" href="https://droid10.com/en/tools/ppi-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://droid10.com/tools/ppi-calculator/"><link rel="alternate" hreflang="en" href="https://droid10.com/en/tools/ppi-calculator/"><link rel="alternate" hreflang="x-default" href="https://droid10.com/tools/ppi-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="PPI Calculator — Pixel Density Calculator | droid10"><meta property="og:description" content="Free PPI calculator: enter resolution and diagonal screen size to get pixel density instantly, with a table of common phone screens."><meta property="og:url" content="https://droid10.com/en/tools/ppi-calculator/">
+<meta name="twitter:card" content="summary"><style>
+:root{--cream:#FAF6EC;--ink:#1F3A3A;--green:#2E7D5B;--green2:#3FA46F;--gold:#F5B301;--gold2:#FFD24A;--soft:rgba(31,58,58,.66);--line:#DCE5CF;--sh:rgba(46,90,70,.16)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FAF6EC,#F3EEDC 70%,#E7EFD9);min-height:100vh;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}.logo span{color:var(--green)}
+.lang{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px;font-weight:800}
+.hero{text-align:center;padding:18px 0 6px}.kicker{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--green);text-transform:uppercase}
+h1{margin:8px 0;font-size:clamp(28px,6vw,42px);line-height:1.2;letter-spacing:-.5px}.lede{color:var(--soft);max-width:600px;margin:0 auto;font-size:16px}
+.card{background:#fff;border-radius:24px;padding:24px 22px;margin:20px 0;box-shadow:0 10px 30px var(--sh);border-bottom:6px solid var(--green)}
+.card.gold{border-bottom-color:var(--gold)}h2{margin:0 0 12px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+p{margin:8px 0}ol,ul{margin:8px 0;padding-left:22px}li{margin:7px 0}.soft{color:var(--soft)}
+.answer{font-size:17px}.warn{background:#FFF6DE;border:1.5px solid var(--gold2);border-radius:16px;padding:14px 16px;margin:14px 0}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:800;cursor:pointer}
+.rel{display:flex;flex-wrap:wrap;gap:10px}.rel a{padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:800;text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--soft)}
+.calc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:560px){.calc{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:800;color:var(--soft);display:block}input{width:100%;margin-top:5px;padding:13px;border:1.5px solid var(--line);border-radius:14px;font-size:17px;color:var(--ink);background:var(--cream)}
+.result{text-align:center;padding:18px 0 4px}.result .num{font-size:clamp(42px,10vw,64px);font-weight:900;color:var(--green);line-height:1}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.presets button{padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;cursor:pointer;color:var(--ink)}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:22px 0 0}code{background:var(--cream);padding:1px 6px;border-radius:6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H68S6FECZL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H68S6FECZL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PPI Calculator", "url": "https://droid10.com/en/tools/ppi-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="logo" href="/en/">droid<span>10</span></a><a class="lang" href="/tools/ppi-calculator/">中文</a></header>
+<section class="hero"><div class="kicker">droid10 Tool</div><h1>PPI calculator</h1><p class="lede">Enter a resolution and screen size to see how sharp the display really is.</p></section>
+
+<section class="card"><h2>Enter resolution and screen size</h2>
+<div class="calc">
+<div><label>Width (px)<input id="w" type="number" inputmode="numeric" value="1080" min="1"></label></div>
+<div><label>Height (px)<input id="h" type="number" inputmode="numeric" value="2400" min="1"></label></div>
+<div><label>Diagonal (inches)<input id="d" type="number" inputmode="decimal" value="6.7" min="0.1" step="0.1"></label></div>
+</div>
+<div class="presets">
+<button type="button" data-w="1080" data-h="2400" data-d="6.7">1080×2400 · 6.7"</button>
+<button type="button" data-w="1440" data-h="3120" data-d="6.8">1440×3120 · 6.8"</button>
+<button type="button" data-w="720" data-h="1600" data-d="6.5">720×1600 · 6.5"</button>
+<button type="button" data-w="1920" data-h="1080" data-d="24">1920×1080 · 24"</button>
+</div>
+<div class="result"><div class="num" id="out">—</div><p class="soft" id="note"></p></div>
+<p class="soft">Formula: PPI = √(width² + height²) ÷ diagonal in inches. Calculated locally in your browser; nothing is uploaded.</p></section>
+<section class="card gold"><h2>PPI of common screens</h2>
+<table><tr><th>Resolution</th><th>Size</th><th>PPI</th></tr>
+<tr><td>720 × 1600</td><td>6.5"</td><td>270</td></tr>
+<tr><td>1080 × 2400</td><td>6.7"</td><td>393</td></tr>
+<tr><td>1440 × 3120</td><td>6.8"</td><td>505</td></tr>
+<tr><td>1920 × 1080</td><td>24"</td><td>92</td></tr></table>
+<p>Higher PPI looks sharper at the same distance, but phones are held closer than monitors, so do not compare numbers alone. The dpi Android reports is a density bucket, not the panel’s true PPI.</p></section>
+<section class="card"><h2>FAQ</h2><details><summary>What is the difference between PPI and DPI?</summary><p>PPI is the panel’s real pixels per inch and sets sharpness. Android’s dpi is the density bucket the system reports to apps (such as 420 or 480) for scaling the UI; the two numbers often differ.</p></details><details><summary>How much PPI is sharp enough?</summary><p>On a phone at normal holding distance, around 300 PPI and up makes individual pixels hard to see. Beyond that, gains shrink while power use rises.</p></details></section>
+<section class="card"><h2>Related</h2><div class="rel"><a href="/guides/ppi-vs-dpi/">PPI vs DPI</a><a href="/tools/dpi-calculator/">DPI Calculator</a><a href="/tools/aspect-ratio/">Aspect Ratio</a><a href="/tools/what-is-my-phone/">What phone do I have?</a></div></section>
+<script>
+var W=document.getElementById('w'),H=document.getElementById('h'),D=document.getElementById('d'),O=document.getElementById('out'),N=document.getElementById('note');
+function calc(){var w=parseFloat(W.value),h=parseFloat(H.value),d=parseFloat(D.value);
+if(!(w>0&&h>0&&d>0)){O.textContent='—';N.textContent='';return}
+var ppi=Math.sqrt(w*w+h*h)/d;O.textContent=Math.round(ppi)+' PPI';
+N.textContent='Diagonal pixels: about '+Math.round(Math.sqrt(w*w+h*h))+' px';}
+[W,H,D].forEach(function(el){el.addEventListener('input',calc)});
+document.querySelectorAll('.presets button').forEach(function(b){b.addEventListener('click',function(){W.value=b.dataset.w;H.value=b.dataset.h;D.value=b.dataset.d;calc()})});
+calc();
+</script>
+
+<footer>Everyone uses their phone free, safe, and happy · droid10</footer></div></body></html>
