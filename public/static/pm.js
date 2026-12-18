@@ -158,6 +158,9 @@ if(side)side.addEventListener('click',function(e){var a=e.target.closest&&e.targ
 /* language button */
 var lb=document.getElementById('lang-toggle');
 if(lb)lb.addEventListener('click',function(){lang=lang==='zh'?'en':'zh';setLang(lang);applyLang();
+try{localStorage.setItem('playmini_lang_changed_at',String(Date.now()));}catch(e){}
+/* 手动切换要写回服务端，否则游戏页 auth.js 按服务端旧值同步回来、与本地打架循环刷新。没登录时接口返回未登录，忽略。 */
+try{fetch('/api/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:lang})}).catch(function(){});}catch(e){}
 /* 切换后把地址栏的 ?lang= 也改成新语言：否则带 ?lang=zh 的地址一刷新就按参数翻回中文，像切换没生效。 */
 try{var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u.toString());}catch(e){}});
 /* search */

@@ -64,8 +64,20 @@
           try { changedAt = parseInt(localStorage.getItem('playmini_lang_changed_at') || '0', 10) || 0; } catch (e) {}
           if (Date.now() - changedAt < 15000) return;
           if (cur !== l) {
-            try { localStorage.setItem('playmini_lang', l); } catch (e) {}
-            location.reload();
+            /* 两个 key 一起写：只写 playmini_lang 的话，game-fix 会按 droid10_lang
+               把它翻回去，这里再按服务端值重载，两个脚本互相翻 = 页面无限刷新
+               （2026-12-18 实测：登录+切语言后所有游戏页循环刷新、进关立刻退回）。
+               再加一道保险：同一标签页同一种语言最多自动重载一次。 */
+            var guard = '';
+            try { guard = sessionStorage.getItem('lang_sync_reloaded') || ''; } catch (e) {}
+            try {
+              localStorage.setItem('playmini_lang', l);
+              localStorage.setItem('droid10_lang', l);
+            } catch (e) {}
+            if (guard !== l) {
+              try { sessionStorage.setItem('lang_sync_reloaded', l); } catch (e) {}
+              location.reload();
+            }
           }
         })
         .catch(function () {});
